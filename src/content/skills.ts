@@ -1,12 +1,12 @@
-import bootstrapIcon from '../assets/technologies/bootstrap.png';
-import vscodeIcon from '../assets/technologies/codevs.png';
-import css3Icon from '../assets/technologies/css3.png';
-import githubIcon from '../assets/technologies/github.png';
-import html5Icon from '../assets/technologies/html5.png';
-import jsIcon from '../assets/technologies/js.png';
-import laravelIcon from '../assets/technologies/laravel.png';
-import phpIcon from '../assets/technologies/php.png';
-import pythonIcon from '../assets/technologies/python3.png';
+import bootstrapIcon from '../assets/technologies/bootstrap.webp';
+import vscodeIcon from '../assets/technologies/vscode.webp';
+import css3Icon from '../assets/technologies/css3.webp';
+import githubIcon from '../assets/technologies/github.webp';
+import html5Icon from '../assets/technologies/html5.webp';
+import jsIcon from '../assets/technologies/js.webp';
+import laravelIcon from '../assets/technologies/laravel.webp';
+import phpIcon from '../assets/technologies/php.webp';
+import pythonIcon from '../assets/technologies/python.webp';
 
 export interface Technology {
   /** Nombre en la tarjeta. */

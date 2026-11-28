@@ -1,6 +1,6 @@
-import cluckSysLogo from '../assets/projects/cluck-sys-logo.png';
-import encryptMasterLogo from '../assets/projects/encrypt-master-logo.png';
-import ghostNumberLogo from '../assets/projects/ghost-number-logo.png';
+import cluckSysLogo from '../assets/projects/cluck-sys-logo.webp';
+import encryptMasterLogo from '../assets/projects/encrypt-master-logo.webp';
+import ghostNumberLogo from '../assets/projects/ghost-number-logo.webp';
 import type { TechId } from './skills.ts';
 
 export interface Project {
@@ -26,7 +26,7 @@ export const PROJECTS: readonly Project[] = [
     kind: 'Sistema de información',
     url: 'https://ingdave.github.io/CluckSys',
     accent: 'cluck',
-    logo: { src: cluckSysLogo, width: 900, height: 896 },
+    logo: { src: cluckSysLogo, width: 192, height: 191 },
     technologies: ['html5', 'css3', 'js'],
   },
   {
@@ -35,7 +35,7 @@ export const PROJECTS: readonly Project[] = [
     kind: 'Encriptador de Textos',
     url: 'https://ingdave.github.io/EncryptMaster',
     accent: 'encrypt',
-    logo: { src: encryptMasterLogo, width: 379, height: 379 },
+    logo: { src: encryptMasterLogo, width: 192, height: 192 },
     technologies: ['html5', 'css3', 'js'],
   },
   {
@@ -44,7 +44,7 @@ export const PROJECTS: readonly Project[] = [
     kind: 'the game',
     url: 'https://ingdave.github.io/GhostNumber',
     accent: 'ghost',
-    logo: { src: ghostNumberLogo, width: 759, height: 1110 },
+    logo: { src: ghostNumberLogo, width: 120, height: 175 },
     technologies: ['html5', 'css3', 'js'],
   },
 ];

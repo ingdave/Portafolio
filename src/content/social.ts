@@ -1,10 +1,10 @@
-import profileImage from '../assets/social/bitmap.webp';
+import profileImage from '../assets/profile.webp';
 
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/datejad/';
 export const GITHUB_URL = 'https://github.com/IngDave';
 export const RESUME_URL = 'https://drive.google.com/file/d/1cySfZO1opNzVAqvSeiaHP0IHNfYpk-6X/view';
 
-/** Foto del hero. El archivo mide 800 × 800; en pantalla se muestra más chica (ver `.profile-image`). */
+/** Foto del hero. El archivo mide 640 × 640; en pantalla se muestra a 250–400 px (ver `.profile-image`). */
 export const PROFILE = {
   src: profileImage,
   alt: 'David Tejada',

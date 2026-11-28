@@ -10,51 +10,45 @@
 
 ## Estructura de carpetas
 
-Hoy (Vite):
-
 ```
 /
 ├── docs/                    # este directorio
-├── public/                  # archivos servidos tal cual: /favicon, /social, /projects, /technologies
+├── public/                  # solo lo que necesita una URL fija: el favicon
 ├── src/
-│   ├── main.js              # punto de entrada: solo importa e inicializa módulos
-│   ├── styles/globals.css   # @theme (tokens) + capas base/components
-│   └── scripts/             # un módulo por comportamiento (ver abajo)
+│   ├── main.tsx             # monta <App />
+│   ├── App.tsx              # compone el header y las secciones
+│   ├── components/
+│   │   ├── layout/          # SiteHeader
+│   │   ├── sections/        # una por sección: About, Skills, Projects, Contact
+│   │   ├── skills/          # SkillCard, TechModal
+│   │   ├── projects/        # ProjectCard
+│   │   └── ui/              # piezas sueltas: Typewriter, ExternalLink, icons
+│   ├── hooks/               # useScrollSpy, usePrefersReducedMotion
+│   ├── content/             # navigation, roles, social, skills, projects (datos tipados)
+│   ├── assets/              # imágenes (WebP) y fuentes: Vite las procesa
+│   └── styles/globals.css   # @theme (tokens) + capas base/components
 ├── index.html
-└── vite.config.js
+├── vite.config.ts           # React, Tailwind y la precarga de fuentes y foto
+└── tsconfig*.json           # app (src) y node (vite.config.ts)
 ```
 
-- `main.js` no contiene lógica: importa módulos de `src/scripts/` y los inicializa.
-- Un módulo = un comportamiento (`nav.js`, `typewriter.js`, `modals.js`). Cada uno exporta una función `init…()` y no toca el DOM fuera de su alcance.
-- Destino (React + Vite, ver [migration-plan.md](migration-plan.md)):
-
-```
-src/
-├── main.tsx             # monta <App />
-├── App.tsx              # compone header y secciones
-├── components/{layout, sections, ui, skills, projects}/
-├── hooks/               # useScrollSpy, …
-├── content/             # navigation, roles, social, skills, projects (datos tipados)
-├── assets/              # imágenes importadas: Vite las procesa
-├── lib/                 # utilidades (p. ej. registro de GSAP)
-└── styles/globals.css
-public/                  # solo el favicon
-```
+En la Fase 6 se suma `src/lib/` con el registro de GSAP.
 
 - Un componente por archivo, con su nombre en PascalCase. El estado vive en el componente que lo usa; sin store global ni router (es una sola página).
-- Estas reglas de nombres y de tokens se mantienen respecto a la versión vanilla.
+- Los textos, los enlaces y los datos van en `src/content/`, no dentro de los componentes.
+- Un comportamiento reutilizable que toca el navegador (observar el scroll, leer una preferencia) va en un hook de `src/hooks/`.
 
 ## Nombres
 
 | Qué | Formato | Ejemplo |
 |---|---|---|
-| Archivos de script y CSS | kebab-case | `scroll-spy.js` |
-| Funciones y variables | camelCase | `initNav` |
+| Archivos que no son componentes ni hooks (`content/`, CSS) | kebab-case | `navigation.ts`, `globals.css` |
+| Funciones y variables | camelCase | `getTechnology` |
 | Constantes de módulo | UPPER_SNAKE | `ROLES` |
 | Componentes y hooks (React) | PascalCase / `use…` | `ProjectCard.tsx`, `useScrollSpy.ts` |
 | Clases CSS propias | kebab-case, por rol | `.btn-action`, `.nav-pill-link` |
 | Atributos que enganchan CSS con los datos | `data-*` | `data-tech`, `data-accent`, `data-social` |
-| Imágenes en `src/assets/` | kebab-case, sin espacios ni mayúsculas | `cluck-sys-logo.png` |
+| Imágenes en `src/assets/` | kebab-case, sin espacios ni mayúsculas, el ícono con el nombre de su tecnología | `cluck-sys-logo.webp`, `vscode.webp` |
 
 ## HTML
 
@@ -63,6 +57,15 @@ public/                  # solo el favicon
 - Todo enlace externo: `target="_blank" rel="noopener noreferrer"`.
 - Todo `<img>`: `alt`, `width`/`height` (evita saltos de layout) y `loading="lazy"` si está bajo el pliegue.
 - Sin `onclick`, `style="…"` ni `<script>` inline.
+
+## Imágenes
+
+- **Formato:** WebP (con transparencia si la lleva) o SVG si es vectorial. No se agregan PNG ni JPG nuevos a `src/assets/`.
+- **Tamaño:** el máximo con que se muestra la imagen, multiplicado por 2 si debe verse nítida en pantallas densas. Un ícono de 64 px: de 128 a 256 px; la foto del hero, que llega a 400 px: 640 px. Una imagen que se muestra a 75 px no debe pesar 180 KB.
+- **Calidad:** alrededor de 80. Se prepara con la herramienta que prefieras (Squoosh, sharp…) **antes** de agregarla: el proyecto no tiene optimizador de imágenes y no lo necesita.
+- **Dónde:** `public/` es solo para lo que necesita una URL fija (el favicon). Todo lo demás se importa desde `src/assets/`, para que Vite le ponga hash y respete la ruta base.
+- **Medidas:** `width` y `height` en el `<img>`, con la proporción real, para que la página no salte al cargar. Las imágenes bajo el pliegue llevan `loading="lazy"`.
+- **La foto del hero es la imagen del LCP:** no lleva `lazy`, pide `fetchPriority="high"` y la precarga el plugin de `vite.config.ts` (busca un archivo `assets/profile-*.webp`: si la renombras, ajusta el plugin).
 
 ## CSS / Tailwind
 

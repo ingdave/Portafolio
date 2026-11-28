@@ -11,7 +11,7 @@ Paso el portafolio de **JavaScript vanilla a React**, sobre el mismo **Vite** qu
 - [x] **Fase 2** · Consolidar las fuentes
 - [x] **Fase 3** · Header y menú anclado
 - [x] **Fase 4** · Las cuatro secciones
-- [ ] **Fase 5** · Paridad, limpieza y documentación
+- [x] **Fase 5** · Paridad, limpieza y documentación
 - [ ] **Fase 6** · Animaciones con GSAP
 - [ ] **Fase 7** · Despliegue en GitHub Pages
 - [ ] **Fase 8** · Revisión final
@@ -36,7 +36,7 @@ Las rutas de los `git add` son las previstas. Si una fase termina tocando otro a
 | HTML vacío sin JavaScript | **Aceptado, con mitigación.** Al ser React en el cliente, el HTML llega vacío y se llena con JS. Dejo `<title>`, la descripción y un `<noscript>` estáticos en `index.html`. Si más adelante importan las previsualizaciones en redes o el SEO, se puede prerenderizar en el build (fase aparte, opcional) |
 | Fuentes | **Decidido:** autoalojadas. Los `.woff2` se descargaron al repositorio (`src/assets/fonts/`, con su licencia OFL) y se declaran con `@font-face`: ni Google Fonts ni paquetes ni CDN. Son 4 archivos (42 KB): Poppins 400 y 700 (texto base, menú y títulos de tarjeta), Righteous (el nombre) y Genos (títulos y saludo). **Decidido (Fase 2):** se soltaron Lexend, Gluten y Noto Serif, que eran 3 archivos más (118 KB en total) |
 | Terceros | **Decidido:** cero peticiones a otros orígenes al cargar la página (fuentes locales, sin CDN, sin analítica). Cada petición a un proveedor le entrega la IP del visitante. Los enlaces a LinkedIn, GitHub, Drive y proyectos solo se contactan si el visitante hace clic |
-| Meta de "menos de 10 archivos por carga" | **Abierto (Fase 5).** Vite genera un solo JS y un solo CSS y mete en línea los assets pequeños. Las fuentes locales también cuentan: son 4 desde la Fase 2. Con las cuatro secciones, el build genera hoy 21 archivos: HTML, CSS, JS, 4 fuentes, 13 imágenes (877 KB) y el favicon. Mido al final y, si no se alcanza, revisamos la meta en vez de forzarla |
+| Meta de "menos de 10 archivos por carga" | **Abierto: no se cumple y propongo cambiarla (medida en la Fase 5).** Hoy son 21 peticiones (HTML, CSS, JS, 4 fuentes, 13 imágenes y el favicon), con 246 KB y un LCP de 2,0 s en móvil. Bajar de 10 obliga a pegar los íconos dentro del JavaScript o a quitar el lazy-loading, sin ganancia real. Propuesta: medir **peso y LCP** (menos de 300 KB y LCP por debajo de 2,5 s en móvil), que ya se cumplen. Detalle en la [Fase 5](#fase-5--paridad-limpieza-y-documentación) |
 | ScrollSmoother de GSAP | **Abierto (Fase 6).** Reemplaza el scroll nativo y puede pelear con las anclas del menú y el scrollspy. Empiezo con ScrollTrigger y SplitText, y lo evaluamos aparte |
 | Dónde se despliega | **Decidido: GitHub Pages**, como sitio estático. **Falta:** la URL final: como proyecto en `ingdave.github.io/Portfolio-v.2/` (con `base`), o en la raíz con un repositorio `IngDave.github.io` o dominio propio (sin `base`) |
 | Hablemos | **Decidido:** sin formulario. Un solo botón rojo, "Escríbeme por LinkedIn", que abre tu perfil en otra pestaña. LinkedIn no permite enviar a tu bandeja desde una web, y enviar desde un Outlook propio exigiría servidor |
@@ -182,46 +182,42 @@ Quedan Poppins 400 y 700 (texto base, menú y títulos de tarjeta), Righteous (e
 
 ## Fase 5 · Paridad, limpieza y documentación
 
+**Estado: hecha en el código.** Los 7 commits y sus comandos están en **[commits-fase-5.md](commits-fase-5.md)**.
+
 **Objetivo:** quitar lo que sobra, medir y dejar los docs al día.
 
-**Trabajo:**
-- Borrar el JavaScript vanilla (`src/main.js` y `src/scripts/`) y las banderas de `public/flags/`, que ninguna sección usa.
-- Quitar las 11 imágenes que ninguna sección importa: `social/github.png` y `social/linkedin.png` (las redes usan SVG), los tres `…-name.png` de proyectos y los íconos `aws`, `git`, `java`, `python` (la sección usa `python3`), `react` y `spring`. Vite solo empaqueta lo que se importa, así que no pesan en el build, pero ensucian el repositorio.
-- Las 13 imágenes que sí se usan suman **877 KB**: `cluck-sys-logo.png` 180 KB (mide 900 px y se muestra dentro de una tarjeta de 240 px), `js.png` 165 KB para un ícono de 64 px, `ghost-number-logo.png` 122 KB, la foto 101 KB. Pasarlas a WebP al tamaño con que se muestran (con doble de resolución para pantallas densas) debería bajar el total a una fracción; las que queden por debajo de 4 KB, Vite las mete en línea y se ahorran peticiones.
-- Medir peticiones y peso de la página en modo incógnito; correr Lighthouse. Resolver el punto abierto de la meta de requests.
-- Actualizar `docs/` y el README al estado final (estructura real de carpetas, comandos).
+**Qué se hizo:**
+- **Limpieza:** borré el JavaScript vanilla (`src/main.js` y `src/scripts/`) con la excepción que el linter tenía para él, las banderas de `public/flags/` y las 11 imágenes que ninguna sección importa (`social/github.png` y `social/linkedin.png`, porque las redes usan SVG; los tres `…-name.png` de proyectos; y los íconos `aws`, `git`, `java`, `python`, `react` y `spring`). También quité del `.gitignore` la entrada de un archivo que ya no existe. En `public/` queda solo el favicon.
+- **Imágenes:** las 13 que se usan pasaron a WebP con transparencia, al tamaño con que se muestran y con margen para pantallas densas: íconos de tecnología a 256 px como máximo, logos de proyecto a 192 px (el de GhostNumber a 120 × 175) y la foto a 640 px. Suman **unos 121 KB en lugar de 877 KB**. Los íconos se nombran por tecnología (`vscode.webp`, no `codevs.png`) y la foto pasó a `src/assets/profile.webp`.
+- **Íconos de las tarjetas de proyecto:** los de HTML, CSS y JavaScript se mostraban a 25 × 22 aunque son cuadrados, porque el contenedor les recortaba el alto (Lighthouse lo marcó como «proporción incorrecta»; ya estaba así en el vanilla). Ahora conservan su proporción.
+- **Precarga:** un plugin pequeño en `vite.config.ts` agrega al HTML del build la precarga de las 4 fuentes y de la foto del hero, que el navegador solo descubría tarde (las fuentes las pide el CSS; la foto la pone React cuando ya ejecutó el JavaScript). La foto además pide prioridad alta (`fetchPriority="high"`). En desarrollo no hace nada, porque no hay archivos con hash que precargar.
 
-### Commits
+**Medición** (build de producción con `npm run preview`, perfil limpio de Chrome y caché desactivada; Lighthouse con la configuración de móvil por defecto, con red y CPU limitadas, y con la de escritorio):
 
-```bash
-git rm -r src/main.js src/scripts
-git add .oxlintrc.json
-git commit -m "chore: quito el JavaScript vanilla que ya migré" -m "Todo el comportamiento ya vive en componentes y hooks de React, así que borré el main.js y los módulos viejos, y también la excepción que el linter tenía para ellos. Antes de borrar comparé las dos versiones lado a lado."
-```
+| | Antes | Después |
+|---|---|---|
+| Peso de la página (todo cargado) | 985 KB | **246 KB** |
+| Peticiones | 21 | 21 |
+| Lighthouse móvil: rendimiento | 89 | **99** |
+| LCP móvil | 3,2 s | **2,0–2,1 s** |
+| CLS móvil | 0,112 | **0** |
+| Lighthouse escritorio: rendimiento | 99 | **100** |
+| Accesibilidad / Buenas prácticas | 100 / 96 | 100 / **100** |
+| SEO | 92 | 92 |
 
-```bash
-git rm -r public/flags
-git commit -m "chore: quito las banderas que no usaba" -m "Las banderas de Colombia y Estados Unidos eran de una idea de idiomas que no está en el landing. Si algún día lo hago, las vuelvo a traer."
-```
+Qué cambio mueve cada cifra (lo medí quitando el plugin de precarga y la prioridad de la foto, con las imágenes ya optimizadas: rendimiento móvil 95–96, LCP 2,0 s, CLS 0,11–0,12):
+- **Las imágenes** bajan el peso de 985 a 246 KB y el LCP de 3,2 a 2,0 s.
+- **La precarga** quita el CLS (0,11 → 0): al cambiar la fuente de reserva por Righteous, el título del hero se reacomodaba. No mueve el LCP.
+- **El arreglo de proporción** sube las Buenas prácticas de 96 a 100.
+- **El SEO se queda en 92 por un falso positivo:** `vite preview` responde con el `index.html` a cualquier ruta, también a `/robots.txt`, y Lighthouse lo lee como un robots.txt inválido. En GitHub Pages esa ruta responde 404, que no penaliza; se confirma en la Fase 7 midiendo la URL pública.
+- Lo que queda en rojo (JavaScript sin usar: 37 KB del paquete único, sobre todo React; la solicitud de CSS que bloquea el render, unos 150 ms; el tamaño de los íconos, porque un mismo archivo de 256 px sirve a la tarjeta de 64 px, al modal de 144 px y a pantallas densas) lo dejo así a propósito.
 
-```bash
-git rm src/assets/social/github.png src/assets/social/linkedin.png src/assets/projects/cluck-sys-name.png src/assets/projects/encrypt-master-name.png src/assets/projects/ghost-number-name.png src/assets/technologies/aws.png src/assets/technologies/git.png src/assets/technologies/java.png src/assets/technologies/python.png src/assets/technologies/react.png src/assets/technologies/spring.png
-git commit -m "chore: quito las imágenes que ninguna sección usa" -m "Eran once archivos que traje de la versión anterior y que el landing no muestra: dos de redes, tres nombres de proyecto y seis íconos de tecnologías. Vite solo empaqueta lo que se importa, así que no pesaban en el build, pero ensuciaban el repositorio. Si sumo una tecnología nueva, traigo su ícono."
-```
+**La meta de «menos de 10 archivos» no se cumple, y propongo cambiarla.** Hay 21 peticiones: 8 base (HTML, CSS, JS, 4 fuentes y favicon) y 13 imágenes. Chrome carga las imágenes `lazy` que están a menos de unos 1 250 px del borde de la pantalla y la página es corta, así que en escritorio casi todas se piden desde el principio (en móvil, 15 al cargar y 20 después de recorrerla). Bajar de 10 obligaría a pegar los íconos dentro del JavaScript o a quitar el lazy-loading, y con 246 KB y un LCP de 2 s no hay ganancia real. Propuesta: medir **peso y LCP** (menos de 300 KB y LCP por debajo de 2,5 s en móvil), que ya se cumplen. Queda como decisión abierta (ver la tabla de arriba).
 
-Este commit es **condicional**: solo se hace si la medición de requests lo pide. Si no, se salta.
-
-```bash
-git add src public
-git commit -m "perf: ajusto imágenes y carga para acercarme a la meta de requests" -m "Medí la página en incógnito y cambié lo que más pesaba: pasé imágenes a WebP o SVG, ajusté sus tamaños y dejé para el scroll lo que no se ve de entrada."
-```
-
-```bash
-git add docs README.md
-git commit -m "docs: actualizo los docs y el README al estado final" -m "Cambié la estructura de carpetas y los comandos para que reflejen React y TypeScript. Marqué como hechas las fases de este plan que ya terminé."
-```
-
-**Verificación:** `npm run lint && npm run typecheck && npm run build` sin errores; en la pestaña Network (con la caché desactivada) todas las peticiones son del propio origen; `git status` limpio.
+**Verificación hecha:**
+- `lint`, `typecheck` y `build` sin errores, también en cada estado intermedio de los commits.
+- En Chrome real sobre el build de producción, el mismo recorrido de la Fase 4: estructura, 7 enlaces externos con `rel="noopener noreferrer"`, 22 imágenes con `alt` y medidas y ninguna rota, modal con ratón y teclado en las 9 tecnologías (Escape, fondo y botón, con el foco de vuelta), typewriter (y quieto con `prefers-reduced-motion`), scrollspy, móvil sin scroll horizontal, 4 fuentes, 0 peticiones a otros orígenes y 0 errores en consola.
+- Comparación visual de tarjetas, habilidades, modal y hero: las imágenes en WebP se ven igual de nítidas.
 
 ---
 
@@ -271,6 +267,7 @@ git commit -m "feat: animo el título del hero con SplitText" -m "Usé SplitText
 - No hay cabeceras HTTP propias: la CSP va en un `<meta>` dentro de `index.html` (ver [security.md](security.md#content-security-policy)). Vite no deja scripts en línea en el HTML construido (se confirma en el build real), así que `script-src 'self'` alcanza, sin hashes ni nonce.
 - La URL decide la ruta base. Como proyecto (`ingdave.github.io/Portfolio-v.2/`) hace falta `base: '/Portfolio-v.2/'` en `vite.config.ts`; en la raíz (repositorio `IngDave.github.io`) o con dominio propio, no. Las imágenes importadas y el favicon se ajustan solos; un archivo de `public/` referenciado desde código necesita `import.meta.env.BASE_URL`.
 - `npm run preview` sirve `dist/` respetando la ruta base, así que sirve para revisarlo en local.
+- El plugin de precarga de `vite.config.ts` arma sus `href` con la ruta base, así que sigue funcionando al cambiarla.
 
 **Pasos manuales (no son commits):**
 1. En el repositorio: Settings → Pages → Source: **GitHub Actions**.
@@ -300,6 +297,7 @@ Si el build real sí deja scripts en línea, el tercer commit cambia: se documen
 
 - `npm audit` sin hallazgos altos ni críticos y `npm run build` genera `dist/`.
 - `npm run preview` carga estilos, fuentes e imágenes bajo la ruta base.
+- Lighthouse sobre la URL pública: el SEO debería pasar de 92 a 100 (hoy lo baja el `/robots.txt` que devuelve `vite preview`; en Pages esa ruta da 404). Si no sube, se revisa.
 - Tras fusionar a `master`, el workflow termina en verde y la URL abre; los cuatro ítems del menú y el botón de LinkedIn funcionan; la consola no muestra errores ni violaciones de CSP.
 
 Recomendado: abre un Pull Request de `refactor/react` a `master` en GitHub y usa **Create a merge commit** para conservar los commits. Por terminal:

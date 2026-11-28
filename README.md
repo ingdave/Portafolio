@@ -8,10 +8,10 @@ Es **solo frontend**: una app de React con Vite, sin base de datos, sin login y 
 
 - React + Vite + TypeScript
 - Tailwind CSS v4, con los tokens de diseño en `@theme`
-- GSAP para las animaciones
+- GSAP para las animaciones (pendiente, Fase 6)
 - Se publica como sitio estático en GitHub Pages
 
-> **Estado:** en migración de JavaScript vanilla a React. El avance por fases está en [docs/migration-plan.md](docs/migration-plan.md).
+> **Estado:** el landing ya está en React con las cuatro secciones y optimizado (246 KB, Lighthouse 99–100 en rendimiento). Faltan las animaciones con GSAP, el despliegue en GitHub Pages y la revisión final. El avance por fases está en [docs/migration-plan.md](docs/migration-plan.md).
 
 ## Cómo correrlo
 

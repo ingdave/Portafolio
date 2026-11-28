@@ -28,7 +28,7 @@ Al ser React en el cliente, el HTML llega vacío y el contenido depende de JavaS
 Cada componente guarda su propio estado y lo comparte hacia abajo con props. No hay store global ni router: es una página con anclas. Si dos componentes necesitan el mismo dato, se sube al padre más cercano.
 
 ### Un comportamiento = un hook o un componente pequeño
-Cada comportamiento vive aislado (`useScrollSpy`, `Typewriter`, `TechModal`) y no toca el DOM fuera de su alcance. En la versión vanilla, la misma idea eran módulos con `init…()` en `src/scripts/`.
+Cada comportamiento vive aislado (`useScrollSpy`, `Typewriter`, `TechModal`) y no toca el DOM fuera de su alcance.
 
 ### Contenido separado de la presentación
 Roles, redes, tecnologías y proyectos viven como datos tipados en `src/content/` y los componentes los recorren. Agregar un proyecto es sumar un objeto a una lista; no se toca ningún componente. Es el sustituto, sin base de datos, de un panel de administración.

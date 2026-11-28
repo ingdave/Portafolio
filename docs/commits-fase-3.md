@@ -4,8 +4,6 @@ El header con el menú anclado y el scrollspy, ya en React: un hook, la lista de
 
 **Cómo usarlo:** copia los bloques **en orden**, uno por uno. Cada bloque tiene su `git add` y su `git commit`. Los dos primeros dejan el proyecto compilando; el tercero es documentación. Después del tercero, `git status` debe quedar limpio.
 
-> La Fase 2 (consolidar las fuentes) es opcional y no la hice: el menú sigue usando Lexend. Si la apruebas más adelante, solo toca `globals.css` y las fuentes, no estos archivos.
-
 ## Antes de empezar
 
 1. **Rama:** `git branch --show-current` debe decir `refactor/react`, con la Fase 1 ya commiteada (`docs: actualizo el plan con lo que hice en la Fase 1` como último commit).

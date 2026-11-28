@@ -8,7 +8,7 @@ Paso el portafolio de **JavaScript vanilla a React**, sobre el mismo **Vite** qu
 
 - [x] **Fase 0** · Dejar ordenado el punto de partida (vanilla)
 - [x] **Fase 1** · Montar React sobre Vite
-- [ ] **Fase 2** · Consolidar las fuentes (opcional)
+- [x] **Fase 2** · Consolidar las fuentes
 - [x] **Fase 3** · Header y menú anclado
 - [ ] **Fase 4** · Las cuatro secciones
 - [ ] **Fase 5** · Paridad, limpieza y documentación
@@ -34,9 +34,9 @@ Las rutas de los `git add` son las previstas. Si una fase termina tocando otro a
 | Linter | **Decidido (Fase 1):** oxlint, que es lo que trae hoy la plantilla oficial de Vite, en lugar de ESLint: una sola dependencia, sin plugins, con la regla de hooks como error |
 | Estructura | `src/{components,hooks,content,assets,lib,styles}`. Las imágenes se importan desde `src/assets`: Vite les pone nombre con hash, respeta la ruta base y mete en línea las más pequeñas |
 | HTML vacío sin JavaScript | **Aceptado, con mitigación.** Al ser React en el cliente, el HTML llega vacío y se llena con JS. Dejo `<title>`, la descripción y un `<noscript>` estáticos en `index.html`. Si más adelante importan las previsualizaciones en redes o el SEO, se puede prerenderizar en el build (fase aparte, opcional) |
-| Fuentes | **Decidido:** autoalojadas. Los `.woff2` se descargaron al repositorio (`src/assets/fonts/`, con su licencia OFL) y se declaran con `@font-face`: ni Google Fonts ni paquetes ni CDN. Hoy son 7 archivos (118 KB) de 6 familias, las que el diseño ya usaba. **Abierto (Fase 2):** consolidar a 4 archivos (Poppins 400 y 700, Righteous y Genos), soltando Lexend, Gluten y Noto Serif; eso cambia el menú, el saludo y los títulos de las tarjetas |
+| Fuentes | **Decidido:** autoalojadas. Los `.woff2` se descargaron al repositorio (`src/assets/fonts/`, con su licencia OFL) y se declaran con `@font-face`: ni Google Fonts ni paquetes ni CDN. Son 4 archivos (42 KB): Poppins 400 y 700 (texto base, menú y títulos de tarjeta), Righteous (el nombre) y Genos (títulos y saludo). **Decidido (Fase 2):** se soltaron Lexend, Gluten y Noto Serif, que eran 3 archivos más (118 KB en total) |
 | Terceros | **Decidido:** cero peticiones a otros orígenes al cargar la página (fuentes locales, sin CDN, sin analítica). Cada petición a un proveedor le entrega la IP del visitante. Los enlaces a LinkedIn, GitHub, Drive y proyectos solo se contactan si el visitante hace clic |
-| Meta de "menos de 10 archivos por carga" | **Abierto (Fase 5).** Vite genera un solo JS y un solo CSS y mete en línea los assets pequeños. Las fuentes locales también cuentan: 7 archivos hoy, 4 si se consolidan (Fase 2). Mido al final y, si no se alcanza, revisamos la meta en vez de forzarla |
+| Meta de "menos de 10 archivos por carga" | **Abierto (Fase 5).** Vite genera un solo JS y un solo CSS y mete en línea los assets pequeños. Las fuentes locales también cuentan: son 4 desde la Fase 2. Mido al final y, si no se alcanza, revisamos la meta en vez de forzarla |
 | ScrollSmoother de GSAP | **Abierto (Fase 6).** Reemplaza el scroll nativo y puede pelear con las anclas del menú y el scrollspy. Empiezo con ScrollTrigger y SplitText, y lo evaluamos aparte |
 | Dónde se despliega | **Decidido: GitHub Pages**, como sitio estático. **Falta:** la URL final: como proyecto en `ingdave.github.io/Portfolio-v.2/` (con `base`), o en la raíz con un repositorio `IngDave.github.io` o dominio propio (sin `base`) |
 | Hablemos | **Decidido:** sin formulario. Un solo botón rojo, "Escríbeme por LinkedIn", que abre tu perfil en otra pestaña. LinkedIn no permite enviar a tu bandeja desde una web, y enviar desde un Outlook propio exigiría servidor |
@@ -96,23 +96,29 @@ Los **7 commits**, con sus comandos listos para copiar, el chequeo previo (termi
 
 ---
 
-## Fase 2 · Consolidar las fuentes (opcional)
+## Fase 2 · Consolidar las fuentes
 
-**Objetivo:** bajar de 7 a 4 archivos de fuente, si apruebas el cambio de diseño. Las fuentes ya son locales desde la Fase 0 (`src/assets/fonts/` y `@font-face` en `globals.css`): aquí no hay nada que instalar ni importar, y los tokens de `@theme` y la capa `components` se quedan como están.
+**Estado: hecha en el código.** Los 2 commits y sus comandos están en **[commits-fase-2.md](commits-fase-2.md)**.
 
-**Qué cambia si se aprueba:** se sueltan Lexend (el menú pasa a Poppins 700), Gluten (el saludo «hola, soy» pasa a Righteous o Genos) y Noto Serif (los títulos de tarjeta pasan a Genos o Poppins 700). Quedan Poppins 400 y 700, Righteous y Genos: de 118 KB a unos 42 KB. Antes de aplicarlo te enseño cómo se ve cada reemplazo. Si no se aprueba, esta fase se salta.
+**Objetivo:** bajar de 7 a 4 archivos de fuente, de 118 KB a unos 42 KB. Las fuentes ya eran locales desde la Fase 0: aquí no hay nada que instalar ni importar.
 
-### Commits
+**Qué cambia en pantalla** (comparé cada reemplazo con los tamaños reales del sitio antes de elegir):
 
-Commit **condicional**: solo si apruebas la consolidación.
+| Texto | Antes | Ahora | Por qué |
+|---|---|---|---|
+| Menú | Lexend 700 | Poppins 700 | La misma negrita, un poco más ancha. Cabe igual: en móvil ya pasaba a dos filas |
+| Saludo «hola, soy» | Gluten 230 | Genos 400 | Es igual de ligera y deja que el nombre en Righteous siga siendo lo que más pesa. Righteous en el saludo competía con él |
+| Título de cada proyecto | Noto Serif 700 | Poppins 700 | Genos se ve demasiado fina a 23 px sobre la tarjeta gris, y Righteous solo existe en peso 400, así que `bolder` le habría inventado una negrita falsa |
 
-```bash
-git rm src/assets/fonts/lexend-latin-700-normal.woff2 src/assets/fonts/gluten-latin-wght-normal.woff2 src/assets/fonts/noto-serif-latin-700-normal.woff2 src/assets/fonts/licenses/lexend-OFL.txt src/assets/fonts/licenses/gluten-OFL.txt src/assets/fonts/licenses/noto-serif-OFL.txt
-git add src/styles/globals.css
-git commit -m "perf: dejo solo cuatro fuentes" -m "Quité Lexend, Gluten y Noto Serif, que solo usaba en el menú, en el saludo y en los títulos de las tarjetas. Esos textos ahora usan las otras familias y bajé de siete archivos de fuente a cuatro."
-```
+Quedan Poppins 400 y 700 (texto base, menú y títulos de tarjeta), Righteous (el nombre) y Genos (títulos de sección, de habilidades y el saludo). Si algún reemplazo no te convence, cambiarlo es una línea de CSS (ver [commits-fase-2.md](commits-fase-2.md#si-no-te-convence-un-reemplazo)).
 
-**Verificación:** `npm run build` pasa, el menú, el saludo y las tarjetas se ven bien, y en la pestaña Network no hay peticiones a otros orígenes.
+**Qué se hizo en el CSS (`globals.css`):**
+- Fuera los tres `@font-face` de Lexend, Gluten y Noto Serif y sus tokens `--font-navbar`, `--font-noto` y `--font-gluten`.
+- `.nav-pills` y `.card-title` usan ahora `--font-base`; el título de tarjeta pasa de `bolder` a `700` explícito, para no depender del peso del contenedor.
+- `.fs-cs-4` (el saludo) comparte regla con `.fs-cs-2`: las dos son Genos 400.
+- De paso, la alternativa de Genos pasó de `serif` a `sans-serif`, que es lo que es.
+
+**Verificación hecha:** lint, typecheck y build sin errores; el build emite 4 archivos `.woff2` y ya no quedan referencias a las fuentes que se soltaron. En Chrome real, cada texto resuelve la fuente prevista (menú Poppins 700, saludo Genos 400, nombre Righteous, tarjeta Poppins 700), se descargan solo esas 4 fuentes, 0 peticiones a otros orígenes y 0 errores en consola.
 
 ---
 

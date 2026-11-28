@@ -65,16 +65,16 @@ Ratios calculados con la fórmula WCAG 2.x. AA exige 4.5:1 en texto normal, 3:1 
 
 ## Tipografía
 
-Las fuentes que se cargan hoy (siete archivos `.woff2`, 118 KB, subconjunto latino):
+Las fuentes que se cargan (cuatro archivos `.woff2`, unos 42 KB, subconjunto latino):
 
 | Rol | Fuente | Dónde se usa |
 |---|---|---|
 | Texto base | Poppins 400 y 700 | Todo el texto corrido y los botones |
-| Menú | Lexend 700 | Navegación |
+| Menú | Poppins 700 | Navegación |
 | Nombre | Righteous 400 | `<h1>` del hero |
 | Títulos | Genos 400 | Títulos de sección y de tarjeta de habilidades |
-| Saludo | Gluten (variable, peso 230) | «hola, soy» |
-| Tarjetas de proyecto | Noto Serif 700 | Nombre de cada proyecto |
+| Saludo | Genos 400 | «hola, soy» |
+| Tarjetas de proyecto | Poppins 700 | Nombre de cada proyecto |
 | Typewriter | Monoespaciada del sistema (`font-mono`) | No se descarga nada |
 
 Escala responsiva: clases `fs-xs … fs-xxl` (crecen en `768 / 992 / 1200 px`). Se usan estas clases, no `text-[..px]` sueltos.
@@ -89,7 +89,7 @@ Las fuentes **no se piden a ningún proveedor**: ni Google Fonts, ni CDN, ni `@i
 3. Declarar el `@font-face` en `globals.css` y la variable `--font-…` en `@theme`.
 4. Solo el subconjunto `latin` (cubre acentos, ñ, ¿ y ¡). Agregar `latin-ext` solo si el contenido lo necesita.
 
-**Presupuesto:** consolidar a 4 archivos (Poppins 400 y 700, Righteous, Genos) está propuesto en la Fase 2 del [plan](migration-plan.md#fase-2--consolidar-las-fuentes-opcional).
+**Presupuesto:** son 4 archivos desde la Fase 2 del [plan](migration-plan.md#fase-2--consolidar-las-fuentes) (antes 7: Lexend, Gluten y Noto Serif cada una para un solo texto). Antes de sumar una familia, comprueba si Poppins, Righteous o Genos ya resuelven ese texto. Righteous y Genos solo existen en peso 400: no les pidas negrita (el navegador la inventaría).
 
 ## Espaciado, radios y movimiento
 

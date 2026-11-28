@@ -20,7 +20,14 @@ export function AboutSection() {
       className="landing-section flex items-center justify-center"
     >
       <div className="flex flex-col lg:flex-row items-center justify-center gap-6">
-        <img src={PROFILE.src} alt={PROFILE.alt} width={PROFILE.width} height={PROFILE.height} className="profile-image" />
+        <img
+          src={PROFILE.src}
+          alt={PROFILE.alt}
+          width={PROFILE.width}
+          height={PROFILE.height}
+          fetchPriority="high"
+          className="profile-image"
+        />
         <div className="text-center">
           <p className="fs-xl fs-cs-4">hola, soy</p>
           <h1 id={TITLE_ID} className="fs-xxl fs-cs-5">

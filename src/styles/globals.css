@@ -22,14 +22,6 @@
 }
 
 @font-face {
-  font-family: "Lexend";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("../assets/fonts/lexend-latin-700-normal.woff2") format("woff2");
-}
-
-@font-face {
   font-family: "Genos";
   font-style: normal;
   font-weight: 400;
@@ -43,22 +35,6 @@
   font-weight: 400;
   font-display: swap;
   src: url("../assets/fonts/righteous-latin-400-normal.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Noto Serif";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("../assets/fonts/noto-serif-latin-700-normal.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Gluten";
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url("../assets/fonts/gluten-latin-wght-normal.woff2") format("woff2");
 }
 
 
@@ -119,11 +95,8 @@
 
   /* ── Fuentes ── */
   --font-base: "Poppins", sans-serif;
-  --font-navbar: "Lexend", sans-serif;
-  --font-genos: "Genos", serif;
-  --font-noto: "Noto Serif", serif;
+  --font-genos: "Genos", sans-serif;
   --font-righteous: "Righteous", sans-serif;
-  --font-gluten: "Gluten", cursive;
 }
 
 /* ============================================
@@ -200,8 +173,8 @@
   }
 
   /* ── Familias tipográficas por rol ── */
-  .fs-cs-2 { font-family: var(--font-genos); font-weight: 400; font-style: normal; }
-  .fs-cs-4 { font-family: var(--font-gluten); font-weight: 230; font-style: normal; }
+  .fs-cs-2,
+  .fs-cs-4 { font-family: var(--font-genos); font-weight: 400; font-style: normal; }
   .fs-cs-5 { font-family: var(--font-righteous); }
   .fs-cs-7 { font-style: normal; }
 
@@ -406,8 +379,8 @@
   .card-title {
     display: block;
     font-size: 23px;
-    font-weight: bolder;
-    font-family: var(--font-noto);
+    font-weight: 700;
+    font-family: var(--font-base);
     text-align: center;
     letter-spacing: 2px;
   }
@@ -487,8 +460,8 @@
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     box-shadow: var(--shadow-card);
-    font-family: var(--font-navbar);
-    font-weight: bold;
+    font-family: var(--font-base);
+    font-weight: 700;
   }
   .nav-pill-link {
     display: inline-block;

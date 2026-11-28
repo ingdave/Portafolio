@@ -1,0 +1,535 @@
+@import "tailwindcss";
+
+/* ============================================
+   FUENTES AUTOALOJADAS (docs/design-system.md#tipografía)
+   Los .woff2 viven en src/assets/fonts con su licencia OFL.
+   Subconjunto latino (acentos, ñ, ¿, ¡). Ninguna petición a terceros.
+   ============================================ */
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/poppins-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fonts/poppins-latin-700-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Lexend";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fonts/lexend-latin-700-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Genos";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/genos-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Righteous";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/righteous-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Noto Serif";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fonts/noto-serif-latin-700-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Gluten";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../assets/fonts/gluten-latin-wght-normal.woff2") format("woff2");
+}
+
+
+/* ============================================
+   DESIGN TOKENS — fuente única (ver docs/design-system.md)
+   `static` → se emiten todos aunque ninguna utilidad los use,
+   porque los componentes los consumen con var(--…).
+   ============================================ */
+
+@theme static {
+  /* ── Paleta (primitivos) ── */
+  --color-bg: #032167;                 /* fondo principal */
+  --color-surface: #D9D9D9;            /* fondos secundarios */
+  --color-text: #FFFFFF;               /* texto y botones sobre fondo oscuro */
+  --color-shadow-deep: #10151B;        /* sombra principal */
+  --color-shadow-mid: #364754;         /* sombra de tono medio */
+  --color-shadow-secondary: #06326D;   /* sombra secundaria */
+  --color-action: #D91013;             /* botones de acción importante */
+
+  /* ── Semánticos (los componentes usan estos) ── */
+  --color-on-surface: var(--color-shadow-deep);
+  --color-nav-bg: color-mix(in srgb, var(--color-shadow-deep) 75%, transparent);
+  --color-nav-hover: var(--color-shadow-mid);
+  --color-nav-active: var(--color-shadow-secondary);
+  --color-action-hover: color-mix(in srgb, var(--color-action) 85%, black);
+
+  /* ── Acento por proyecto (identifica al proyecto, nunca a la marca) ── */
+  --color-accent-cluck: #444342;
+  --color-accent-encrypt: #0f7006;
+  --color-accent-ghost: #120076;
+
+  /* ── Marca de terceros: solo modales de tecnología e iconos sociales ── */
+  --color-brand-linkedin: #0274b3;
+  --color-brand-github: #24262a;
+  --color-modal-html5: #e34c26;
+  --color-modal-css3: #1572b6;
+  --color-modal-js: #f7df1e;
+  --color-modal-bootstrap: #6938b3;
+  --color-modal-php: #8392cb;
+  --color-modal-laravel: #ffffff;
+  --color-modal-laravel-text: #d44242;
+  --color-modal-python: #193248;
+  --color-modal-vscode: #007acc;
+  --color-modal-github: #242424;
+
+  /* ── Sombras ── */
+  --shadow-card: 0 10px 30px color-mix(in srgb, var(--color-shadow-deep) 55%, transparent);
+  --shadow-raised: 0 5px 0 0 var(--color-shadow-deep);
+  --shadow-glow: 0 0 40px color-mix(in srgb, var(--color-shadow-secondary) 70%, transparent);
+
+  /* ── Radios ── */
+  --radius-brand: 14px;
+  --radius-card: 25px;
+  --radius-card-inner: 15px;
+  --radius-nav: 10px;
+  --radius-nav-pill: 25px;
+  --radius-form: 20px;
+
+  /* ── Fuentes ── */
+  --font-base: "Poppins", sans-serif;
+  --font-navbar: "Lexend", sans-serif;
+  --font-genos: "Genos", serif;
+  --font-noto: "Noto Serif", serif;
+  --font-righteous: "Righteous", sans-serif;
+  --font-gluten: "Gluten", cursive;
+}
+
+/* ============================================
+   BASE LAYER
+   ============================================ */
+@layer base {
+  html {
+    /* Sin scroll suave si el usuario pidió menos movimiento */
+    scroll-behavior: auto;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+
+  body {
+    font-family: var(--font-base);
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    /* Resplandor de sombra secundaria arriba: profundidad sin otro color */
+    background-image: radial-gradient(60rem 28rem at 50% -8rem, var(--color-shadow-secondary), transparent);
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ul { list-style: none; }
+  * { box-sizing: border-box; }
+
+  :focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: 2px;
+  }
+}
+
+/* ============================================
+   COMPONENTS LAYER
+   ============================================ */
+@layer components {
+
+  /* ── Responsive Font Sizes ── */
+  .fs-xs { font-size: 0.7rem; }
+  .fs-sm { font-size: 0.9rem; }
+  .fs-md { font-size: 1rem; }
+  .fs-lg { font-size: 1.5rem; }
+  .fs-xl { font-size: 1.5rem; }
+  .fs-xxl { font-size: 2.8rem; }
+
+  @media (min-width: 768px) {
+    .fs-xs { font-size: calc(0.7rem * 1.1); }
+    .fs-sm { font-size: calc(0.9rem * 1.1); }
+    .fs-md { font-size: calc(1rem * 1.1); }
+    .fs-lg { font-size: calc(1.5rem * 1.1); }
+    .fs-xl { font-size: calc(1.5rem * 1.1); }
+    .fs-xxl { font-size: calc(2.8rem * 1.1); }
+  }
+
+  @media (min-width: 992px) {
+    .fs-xs { font-size: calc(0.7rem * 1.3); }
+    .fs-sm { font-size: calc(0.9rem * 1.3); }
+    .fs-md { font-size: calc(1rem * 1.3); }
+    .fs-lg { font-size: calc(1.5rem * 1.3); }
+    .fs-xl { font-size: calc(1.5rem * 1.3); }
+    .fs-xxl { font-size: calc(2.8rem * 1.3); }
+  }
+
+  @media (min-width: 1200px) {
+    .fs-xs { font-size: calc(0.7rem * 1.5); }
+    .fs-sm { font-size: calc(0.9rem * 1.5); }
+    .fs-md { font-size: calc(1rem * 1.5); }
+    .fs-lg { font-size: calc(1.5rem * 1.5); }
+    .fs-xl { font-size: calc(1.5rem * 1.5); }
+    .fs-xxl { font-size: calc(2.8rem * 1.5); }
+  }
+
+  /* ── Familias tipográficas por rol ── */
+  .fs-cs-2 { font-family: var(--font-genos); font-weight: 400; font-style: normal; }
+  .fs-cs-4 { font-family: var(--font-gluten); font-weight: 230; font-style: normal; }
+  .fs-cs-5 { font-family: var(--font-righteous); }
+  .fs-cs-7 { font-style: normal; }
+
+  /* ── Sección del landing ── */
+  .landing-section {
+    min-height: 70vh;
+    padding-block: 4rem;
+    scroll-margin-top: 5rem; /* alto del menú sticky */
+  }
+  .section-title {
+    font-family: var(--font-genos);
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    line-height: 1.1;
+    text-align: center;
+    margin-bottom: 1.5rem;
+  }
+
+  /* Franja bajo el menú sticky: tapa el contenido que pasa por debajo y se desvanece */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    padding-block: 0.5rem 1rem;
+    background: linear-gradient(to bottom, var(--color-bg) 65%, transparent);
+  }
+
+  /* ── Superficie secundaria (tarjetas/paneles) ── */
+  .surface-card {
+    background: var(--color-surface);
+    color: var(--color-on-surface);
+    border-radius: var(--radius-brand);
+    box-shadow: var(--shadow-card);
+  }
+
+  /* ── Botón de acción importante (CTA) ──
+     La sombra inferior NO es decorativa: el rojo sobre el fondo azul
+     rinde solo 2.85:1 y la sombra aporta el borde que falta. */
+  .btn-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1.5rem;
+    border: 0;
+    border-radius: 2em;
+    background-color: var(--color-action);
+    color: var(--color-text);
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: var(--shadow-raised);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  }
+  .btn-action:hover {
+    background-color: var(--color-action-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 0 0 var(--color-shadow-deep);
+  }
+  .btn-action:active {
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 0 var(--color-shadow-deep);
+  }
+
+  /* ── Profile Image ── */
+  .profile-image {
+    width: 250px;
+    height: 250px;
+    object-fit: cover;
+  }
+  @media (min-width: 481px) { .profile-image { width: 210px; height: 210px; } }
+  @media (min-width: 768px) { .profile-image { width: 250px; height: 250px; } }
+  @media (min-width: 992px) { .profile-image { width: 280px; height: 280px; } }
+  @media (min-width: 1200px) { .profile-image { width: 400px; height: 400px; } }
+
+  /* ── Social Icons ── */
+  .social-link {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 3rem;
+    height: 2.5rem;
+    border-radius: var(--radius-nav);
+    color: var(--color-on-surface);
+    background-color: var(--color-text);
+    box-shadow: var(--shadow-raised);
+    transition: color 0.3s ease;
+  }
+  .social-link svg {
+    position: relative;
+    z-index: 1;
+    width: 23px;
+    height: 23px;
+  }
+  .social-link:hover { color: var(--color-text); }
+  .social-link .filled {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 0;
+    background-color: var(--color-shadow-deep);
+    transition: height 0.3s ease;
+  }
+  .social-link:hover .filled { height: 100%; }
+  .social-link[data-social="linkedin"] .filled { background-color: var(--color-brand-linkedin); }
+  .social-link[data-social="github"] .filled { background-color: var(--color-brand-github); }
+
+  /* ── CV (variante cuadrada del botón de acción) ── */
+  .btn-cv {
+    width: 3rem;
+    height: 2.5rem;
+    padding: 0;
+    border-radius: var(--radius-nav);
+  }
+  .btn-cv svg { height: 1.4em; fill: currentColor; }
+  .btn-cv:hover svg { animation: jello-vertical 0.7s both; }
+
+  /* ── Typewriter ── */
+  .typewriter-container {
+    min-height: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0.5rem 0;
+  }
+
+  /* ── Technology Icons ── */
+  .tech-trigger {
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    border-radius: var(--radius-nav);
+  }
+  .tech-icon-sm,
+  .tech-icon-lg {
+    object-fit: contain;
+    margin: 10px;
+    transition: transform 0.3s ease;
+  }
+  .tech-icon-sm { width: 64px; height: 64px; }
+  .tech-icon-lg { width: 120px; height: 120px; }
+  .tech-trigger:hover .tech-icon-sm,
+  .tech-trigger:hover .tech-icon-lg { transform: scale(1.1); }
+
+  /* ── Project Cards ── */
+  .project-card {
+    width: 240px;
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    color: var(--color-on-surface);
+    box-shadow: var(--shadow-card);
+    padding: 10px;
+    overflow: hidden;
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  .project-card:hover { transform: scale(1.05); }
+
+  /* Variante por atributo: el CSS de la tarjeta es único (docs/design-patterns.md) */
+  .project-card[data-accent="cluck"]   { --accent: var(--color-accent-cluck); }
+  .project-card[data-accent="encrypt"] { --accent: var(--color-accent-encrypt); }
+  .project-card[data-accent="ghost"]   { --accent: var(--color-accent-ghost); }
+
+  .card-top {
+    height: 150px;
+    border-radius: var(--radius-card-inner);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--accent) 45%, black) 2%,
+      var(--accent) 70%,
+      color-mix(in srgb, var(--accent) 85%, white) 90%
+    );
+  }
+  .card-icons {
+    position: absolute;
+    top: 6px;
+    width: 100%;
+    height: 30px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .card-tech-icons { height: 100%; padding: 4px 8px; display: flex; gap: 3px; }
+  .card-tech-icons img { width: 25px; }
+
+  .card-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 1rem;
+    padding-top: 26px;
+  }
+  .card-image img { width: var(--logo-w, 40%); object-fit: cover; border-radius: 15px; }
+  .project-card[data-accent="encrypt"] .card-image { padding-top: 21px; --logo-w: 45%; }
+  .project-card[data-accent="ghost"] .card-image { padding-top: 34px; --logo-w: 25%; }
+
+  .card-bottom { padding: 10px 5px; }
+  .card-title {
+    display: block;
+    font-size: 23px;
+    font-weight: bolder;
+    font-family: var(--font-noto);
+    text-align: center;
+    letter-spacing: 2px;
+  }
+  .card-row { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; }
+  .card-item { flex: 1; text-align: center; padding: 5px; font-size: 12px; }
+  .card-item + .card-item { border-left: 1px solid var(--color-shadow-mid); }
+
+  /* ── Muestras de código: estado vacío ── */
+  .empty-state {
+    max-width: 40rem;
+    margin-inline: auto;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    border: 2px dashed var(--color-shadow-mid);
+    border-radius: var(--radius-brand);
+    background: color-mix(in srgb, var(--color-shadow-deep) 40%, transparent);
+  }
+
+  /* ── Modal ── */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: color-mix(in srgb, var(--color-shadow-deep) 70%, transparent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+    opacity: 0;
+    visibility: hidden; /* fuera del árbol de accesibilidad y del tab cuando está cerrado */
+    transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+  }
+  .modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+  .modal-panel {
+    border-radius: var(--radius-card-inner);
+    padding: 2rem;
+    max-width: 600px;
+    width: 90%;
+    position: relative;
+    box-shadow: var(--shadow-card);
+    transform: scale(0.9) translateY(20px);
+    transition: transform 0.3s ease;
+  }
+  .modal-overlay.active .modal-panel { transform: none; }
+  .modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: inherit;
+    opacity: 0.8;
+  }
+  .modal-close:hover { opacity: 1; }
+
+  /* Color de marca por tecnología (único sitio donde se permite) */
+  .modal-panel[data-tech="html5"]     { background: var(--color-modal-html5); }
+  .modal-panel[data-tech="css3"]      { background: var(--color-modal-css3); }
+  .modal-panel[data-tech="js"]        { background: var(--color-modal-js); color: var(--color-shadow-deep); }
+  .modal-panel[data-tech="php"]       { background: var(--color-modal-php); color: var(--color-shadow-deep); }
+  .modal-panel[data-tech="bootstrap"] { background: var(--color-modal-bootstrap); }
+  .modal-panel[data-tech="laravel"]   { background: var(--color-modal-laravel); color: var(--color-modal-laravel-text); }
+  .modal-panel[data-tech="python"]    { background: var(--color-modal-python); }
+  .modal-panel[data-tech="vscode"]    { background: var(--color-modal-vscode); }
+  .modal-panel[data-tech="github"]    { background: var(--color-modal-github); }
+  .modal-panel:focus-visible,
+  .modal-close:focus-visible { outline-color: currentColor; }
+
+  /* ── Menú ── */
+  .nav-pills {
+    background: var(--color-nav-bg);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: var(--shadow-card);
+    font-family: var(--font-navbar);
+    font-weight: bold;
+  }
+  .nav-pill-link {
+    display: inline-block;
+    padding: 5px 12px;
+    margin: 0 4px;
+    color: var(--color-text);
+    text-decoration: none;
+    border-radius: var(--radius-nav);
+    transition: background-color 0.4s ease, transform 0.4s ease, border-radius 0.4s ease;
+  }
+  .nav-pill-link:hover {
+    background-color: var(--color-nav-hover);
+    transform: translateY(-2px);
+    border-radius: var(--radius-nav-pill);
+  }
+  .nav-pill-link[aria-current="location"] {
+    background-color: var(--color-nav-active);
+    border-radius: var(--radius-nav-pill);
+  }
+  .nav-pill-link[aria-current="location"]:hover {
+    background-color: var(--color-nav-hover);
+  }
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+@keyframes jello-vertical {
+  0% { transform: scale3d(1, 1, 1); }
+  30% { transform: scale3d(0.75, 1.25, 1); }
+  40% { transform: scale3d(1.25, 0.75, 1); }
+  50% { transform: scale3d(0.85, 1.15, 1); }
+  65% { transform: scale3d(1.05, 0.95, 1); }
+  75% { transform: scale3d(0.95, 1.05, 1); }
+  100% { transform: scale3d(1, 1, 1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

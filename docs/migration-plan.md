@@ -6,8 +6,8 @@ Paso el portafolio de **JavaScript vanilla a React**, sobre el mismo **Vite** qu
 
 ## Estado
 
-- [ ] **Fase 0** · Dejar ordenado el punto de partida (vanilla)
-- [ ] **Fase 1** · Montar React sobre Vite
+- [x] **Fase 0** · Dejar ordenado el punto de partida (vanilla)
+- [x] **Fase 1** · Montar React sobre Vite
 - [ ] **Fase 2** · Consolidar las fuentes (opcional)
 - [ ] **Fase 3** · Header y menú anclado
 - [ ] **Fase 4** · Las cuatro secciones
@@ -30,8 +30,8 @@ Las rutas de los `git add` son las previstas. Si una fase termina tocando otro a
 |---|---|
 | React 19 + Vite 8 + Tailwind v4 (+ GSAP) | **Decidido.** Sin Next.js. Vite y Tailwind ya están instalados; solo se suma React |
 | Sin router, sin estado global, sin backend | **Decidido.** Es una página con anclas; el estado vive en cada componente |
-| TypeScript | **Propuesto (Fase 1):** la plantilla `react-ts` de Vite. Se decide antes de la Fase 1 porque cambia las extensiones de los archivos. Si prefieres JavaScript plano, dímelo |
-| TypeScript 7 | `latest` en npm es la 7.0. Si en la Fase 1 alguna herramienta (por ejemplo typescript-eslint) se queja, fijo la 5.x |
+| TypeScript | **Decidido (Fase 1):** TypeScript 7 en modo estricto, como la plantilla oficial `react-ts` de Vite. Ninguna herramienta se quejó de la versión |
+| Linter | **Decidido (Fase 1):** oxlint, que es lo que trae hoy la plantilla oficial de Vite, en lugar de ESLint: una sola dependencia, sin plugins, con la regla de hooks como error |
 | Estructura | `src/{components,hooks,content,assets,lib,styles}`. Las imágenes se importan desde `src/assets`: Vite les pone nombre con hash, respeta la ruta base y mete en línea las más pequeñas |
 | HTML vacío sin JavaScript | **Aceptado, con mitigación.** Al ser React en el cliente, el HTML llega vacío y se llena con JS. Dejo `<title>`, la descripción y un `<noscript>` estáticos en `index.html`. Si más adelante importan las previsualizaciones en redes o el SEO, se puede prerenderizar en el build (fase aparte, opcional) |
 | Fuentes | **Decidido:** autoalojadas. Los `.woff2` se descargaron al repositorio (`src/assets/fonts/`, con su licencia OFL) y se declaran con `@font-face`: ni Google Fonts ni paquetes ni CDN. Hoy son 7 archivos (118 KB) de 6 familias, las que el diseño ya usaba. **Abierto (Fase 2):** consolidar a 4 archivos (Poppins 400 y 700, Righteous y Genos), soltando Lexend, Gluten y Noto Serif; eso cambia el menú, el saludo y los títulos de las tarjetas |
@@ -50,7 +50,7 @@ Aplican a todos los commits del proyecto (también están en [conventions.md](co
 - **Cuerpo:** en primera persona y con palabras normales. Cuenta **qué cambié y por qué**, en una a tres frases. Nada de listas de archivos; para eso está el diff.
 - **Sin marcas de agua:** ningún `Co-Authored-By`, ningún "Generated with", ningún emoji. Los commits son tuyos.
 - **Atómicos:** un commit es un cambio con sentido y el proyecto compila después de cada uno.
-- **Antes de commitear:** `git status`, `git diff --staged` y `npm run build` sin errores.
+- **Antes de commitear:** `git status`, `git diff --staged` y, desde la Fase 1, `npm run lint`, `npm run typecheck` y `npm run build` sin errores.
 - **Comillas:** los mensajes de abajo no usan comillas dobles, `$`, `!` ni acentos graves, para que se puedan pegar tal cual en Git Bash o PowerShell. Cada `-m` es un párrafo.
 
 | ❌ Evita | ✅ Mejor |
@@ -75,45 +75,24 @@ Los **7 commits**, con sus comandos listos para copiar, el chequeo previo (termi
 
 ## Fase 1 · Montar React sobre Vite
 
-**Objetivo:** que la app arranque con React y muestre una página mínima, con TypeScript, ESLint y Tailwind funcionando. Todavía no se migra interfaz.
+**Estado: hecha en el código.** Los 4 commits y sus comandos están en **[commits-fase-1.md](commits-fase-1.md)**.
 
-**Requisito:** la Fase 0 ya está commiteada. Esta fase toca `package.json`, `index.html` y `vite.config.js`, que los commits de la Fase 0 capturan tal como están hoy; si se mezclan, la historia de la versión vanilla queda incompleta.
+**Objetivo:** que la app arranque con React y muestre una página mínima, con TypeScript, oxlint y Tailwind funcionando. Todavía no se migra interfaz.
 
-**Trabajo:**
-- `npm install react react-dom`
-- `npm install -D @vitejs/plugin-react typescript @types/react @types/react-dom` y las dependencias de ESLint de la plantilla `react-ts` de Vite (`eslint`, `typescript-eslint`, `eslint-plugin-react-hooks`, `eslint-plugin-react-refresh`). Compruebo versiones al instalar.
-- `vite.config.js` pasa a `vite.config.ts` con `react()` y `tailwindcss()`.
-- `tsconfig.json` (modo estricto) y `src/vite-env.d.ts`.
-- Scripts: `dev` (`vite`), `build` (`tsc -b && vite build`), `preview` (`vite preview`), `lint` (`eslint .`), `typecheck` (`tsc -b`).
-- `index.html`: queda un `<div id="root">` y `<script type="module" src="/src/main.tsx">`. Conserva `<title>`, descripción, favicon y `theme-color`, y suma un `<noscript>` con un aviso.
-- `src/main.tsx` y `src/App.tsx` mínimos.
+**Qué se hizo:**
+- `react` y `react-dom` 19; en desarrollo: `@vitejs/plugin-react`, `typescript` 7, los tipos de React y Node, y `oxlint`.
+- `npm audit fix`: de 4 vulnerabilidades altas (Vite, PostCSS, nanoid y source-map-js, todas de desarrollo) a 0. Vite pasó a 8.4.
+- `vite.config.js` → `vite.config.ts` con `react()` y `tailwindcss()`.
+- Tres `tsconfig` como la plantilla (raíz, app y node), con `strict` explícito. No hace falta `vite-env.d.ts`: los tipos de Vite entran por `types` en `tsconfig.app.json`.
+- `.oxlintrc.json` con la regla de hooks como error. Ignora el JavaScript vanilla (`src/main.js`, `src/scripts/`) hasta que se borre en la Fase 5.
+- Scripts: `dev`, `build` (`vite build`), `preview`, `lint` (`oxlint`) y `typecheck` (`tsc -b`).
+- `index.html` queda con el `<div id="root">`, el `<noscript>` y el script de `src/main.tsx`; `src/main.tsx` y `src/App.tsx` son mínimos.
 
-El JavaScript vanilla (`src/main.js` y `src/scripts/`) se queda como referencia y se borra en la Fase 5.
+**Dos desvíos respecto al plan original, a propósito:**
+- **oxlint en lugar de ESLint.** La plantilla oficial de Vite ya no trae ESLint; con oxlint hay una dependencia en vez de cuatro.
+- **`build` no revisa tipos.** La plantilla encadena `tsc -b && vite build`, pero así el commit de las dependencias dejaría el build roto (aún no existirían los `tsconfig`). El chequeo de tipos es `npm run typecheck` y el CI de la Fase 7 corre lint, typecheck y build.
 
-### Commits
-
-```bash
-git add package.json package-lock.json
-git commit -m "build: instalo React y las herramientas de TypeScript" -m "Sumé React 19, el plugin de React para Vite y TypeScript. Vite y Tailwind ya los tenía, así que no cambio de herramienta de build, solo agrego la capa de interfaz."
-```
-
-```bash
-git mv vite.config.js vite.config.ts
-git add vite.config.ts tsconfig.json src/vite-env.d.ts
-git commit -m "build: configuro TypeScript y el plugin de React en Vite" -m "Pasé la config de Vite a TypeScript y activé el modo estricto desde el principio, para no tener que arreglar tipos después."
-```
-
-```bash
-git add eslint.config.js package.json
-git commit -m "chore: agrego ESLint con las reglas de React" -m "Dejé el linter con las reglas de hooks y los scripts de lint y typecheck, así puedo correrlos antes de cada commit."
-```
-
-```bash
-git add index.html src/main.tsx src/App.tsx
-git commit -m "feat: arranco la app de React con una página mínima" -m "El index.html ahora solo monta el root y la página es por ahora un título para comprobar que todo corre. Dejé un noscript porque, al ser React, sin JavaScript el contenido no se ve."
-```
-
-**Verificación:** `npm run lint`, `npm run typecheck` y `npm run build` pasan; `npm run dev` muestra la página mínima con los estilos de Tailwind.
+**Verificación hecha:** lint (con una prueba negativa), typecheck y build sin errores; el HTML construido no tiene scripts en línea; `npm audit` en 0; en Chrome real, React monta, los tokens y las fuentes se aplican, 0 peticiones a otros orígenes y 0 errores en consola.
 
 ---
 
@@ -172,7 +151,7 @@ git commit -m "feat: construyo el header con el menú anclado" -m "El menú sigu
 - `src/components/sections/{AboutSection,SkillsSection,ProjectsSection,ContactSection}.tsx`.
 - `src/components/ui/Typewriter.tsx` y un solo `TechModal` con `<dialog>` nativo que lee de `src/content/skills.ts`, en lugar de los nueve modales duplicados.
 - `<img>` con `width`, `height` y `loading="lazy"` bajo el pliegue. Las imágenes se preparan a mano (WebP o SVG, tamaño justo): no hay optimizador en el servidor.
-- Para comparar con la versión vanilla: `git worktree add ../portfolio-vanilla master`, `npm install` allí y `npm run dev -- --port 5174`.
+- El marcado del landing vanilla ya no está en `index.html`: se consulta con `git show master:index.html`. Para compararlo en pantalla: `git worktree add ../portfolio-vanilla master`, `npm install` allí y `npm run dev -- --port 5174`.
 
 ### Commits
 
@@ -237,7 +216,8 @@ git commit -m "feat: armo la página con las cuatro secciones" -m "Junté las se
 
 ```bash
 git rm -r src/main.js src/scripts
-git commit -m "chore: quito el JavaScript vanilla que ya migré" -m "Todo el comportamiento ya vive en componentes y hooks de React, así que borré el main.js y los módulos viejos. Antes de borrar comparé las dos versiones lado a lado."
+git add .oxlintrc.json
+git commit -m "chore: quito el JavaScript vanilla que ya migré" -m "Todo el comportamiento ya vive en componentes y hooks de React, así que borré el main.js y los módulos viejos, y también la excepción que el linter tenía para ellos. Antes de borrar comparé las dos versiones lado a lado."
 ```
 
 ```bash

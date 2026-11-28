@@ -24,8 +24,6 @@ npm run lint
 npm run typecheck
 ```
 
-Hasta la Fase 1 del plan el código es JavaScript vanilla y no existen los comandos `lint` ni `typecheck`.
-
 ## Documentación
 
 Todo lo que define cómo se construye el proyecto está en [docs/](docs/):

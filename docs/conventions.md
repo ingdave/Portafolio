@@ -81,7 +81,8 @@ public/                  # solo el favicon
 - Sin librerías para lo que el navegador ya resuelve (scroll suave → CSS, visibilidad → `IntersectionObserver`, `<dialog>` antes que un modal casero cuando se refactorice).
 - Toda animación consulta `window.matchMedia('(prefers-reduced-motion: reduce)')`.
 - Los datos (roles del typewriter, tecnologías, proyectos) van en constantes al inicio del módulo o en un archivo de contenido; no incrustados en la lógica.
-- Al migrar a TypeScript: `strict: true`, sin `any`.
+- TypeScript en modo estricto (`strict: true`), sin `any`. `import type` para los tipos (`verbatimModuleSyntax`) y sin `enum` (`erasableSyntaxOnly`).
+- Calidad: `npm run lint` (oxlint) y `npm run typecheck` (`tsc -b`) deben pasar antes de cada commit; el `build` no revisa tipos.
 
 ## Dependencias
 
@@ -101,4 +102,4 @@ public/                  # solo el favicon
 - **Asunto:** primera persona y presente (agrego, muevo, quito, arreglo, paso a…), minúscula, sin punto, hasta 72 caracteres. Ejemplo: `feat: agrego el menú anclado con seguimiento de sección`.
 - **Cuerpo:** primera persona, palabras normales, una a tres frases con **qué cambié y por qué**. Sin listas de archivos.
 - **Sin marcas de agua:** ningún `Co-Authored-By`, ningún "Generated with", ningún emoji. Los commits son del autor.
-- Los commits planificados de cada fase están en [migration-plan.md](migration-plan.md); los de la Fase 0, en [commits-fase-0.md](commits-fase-0.md).
+- Los commits planificados de cada fase están en [migration-plan.md](migration-plan.md); los de las fases ya ejecutadas, en `commits-fase-N.md` ([0](commits-fase-0.md), [1](commits-fase-1.md)).

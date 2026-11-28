@@ -12,6 +12,7 @@ Si algo en el código contradice estos documentos, se corrige el código **o** s
 | [design-patterns.md](design-patterns.md) | Patrones de diseño de software y de UI que se usan (y los que no) |
 | [migration-plan.md](migration-plan.md) | Plan de migración a React por fases, con los commits de cada una |
 | [commits-fase-0.md](commits-fase-0.md) | Los 7 commits de la Fase 0, listos para copiar |
+| [commits-fase-1.md](commits-fase-1.md) | Los 4 commits de la Fase 1, listos para copiar |
 
 ## Stack
 

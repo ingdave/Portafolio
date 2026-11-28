@@ -362,7 +362,7 @@
     justify-content: space-between;
   }
   .card-tech-icons { height: 100%; padding: 4px 8px; display: flex; gap: 3px; }
-  .card-tech-icons img { width: 25px; }
+  .card-tech-icons img { width: 25px; height: 100%; object-fit: contain; }
 
   .card-image {
     display: flex;

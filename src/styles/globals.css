@@ -399,35 +399,47 @@
     background: color-mix(in srgb, var(--color-shadow-deep) 40%, transparent);
   }
 
-  /* ── Modal ── */
-  .modal-overlay {
-    position: fixed;
-    inset: 0;
-    background: color-mix(in srgb, var(--color-shadow-deep) 70%, transparent);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 50;
+  /* ── Modal ──
+     Es un <dialog> nativo abierto con showModal(): el navegador lo pone en la capa
+     superior, deja inerte el resto y dibuja el fondo con ::backdrop. El diálogo es
+     transparente y del tamaño del panel: así un clic que llega al <dialog> es un
+     clic en el fondo. Solo la entrada se anima; al cerrar desaparece de inmediato. */
+  .modal-dialog {
+    /* El reset de Tailwind pone margin: 0 a todo y anula el margin: auto con el que el navegador centra el <dialog> */
+    margin: auto;
+    width: 90%;
+    max-width: 600px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-text);
     opacity: 0;
-    visibility: hidden; /* fuera del árbol de accesibilidad y del tab cuando está cerrado */
-    transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+    transform: scale(0.9) translateY(20px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
   }
-  .modal-overlay.active {
+  .modal-dialog[open] {
     opacity: 1;
-    visibility: visible;
-    transition-delay: 0s;
+    transform: none;
+  }
+  .modal-dialog::backdrop {
+    background: color-mix(in srgb, var(--color-shadow-deep) 70%, transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .modal-dialog[open]::backdrop { opacity: 1; }
+  @starting-style {
+    .modal-dialog[open] {
+      opacity: 0;
+      transform: scale(0.9) translateY(20px);
+    }
+    .modal-dialog[open]::backdrop { opacity: 0; }
   }
   .modal-panel {
     border-radius: var(--radius-card-inner);
     padding: 2rem;
-    max-width: 600px;
-    width: 90%;
     position: relative;
     box-shadow: var(--shadow-card);
-    transform: scale(0.9) translateY(20px);
-    transition: transform 0.3s ease;
   }
-  .modal-overlay.active .modal-panel { transform: none; }
   .modal-close {
     position: absolute;
     top: 1rem;

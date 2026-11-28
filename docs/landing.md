@@ -29,7 +29,7 @@ Hero. Foto, "hola, soy **DAVID TEJADA**", rol animado, enlaces a LinkedIn y GitH
 El primer rol del typewriter es el valor inicial, así que se lee aunque la animación no corra, y se detiene con `prefers-reduced-motion`.
 
 ### 2. Habilidades
-Tarjetas `surface` agrupadas por categoría: Desarrollo Web, Frameworks, Programación Básica, Herramientas. Cada tecnología abre un modal con su descripción (el modal usa el color de marca de la tecnología, es el único lugar donde se permite).
+Tarjetas `surface` agrupadas por categoría: Desarrollo Web, Frameworks, Programación Básica, Herramientas. Cada tecnología abre un único `<dialog>` nativo (`TechModal`) con su descripción: se cierra con Escape, con el botón o pulsando el fondo, y el foco vuelve al botón que lo abrió. El modal usa el color de marca de la tecnología, que es el único lugar donde se permite.
 
 ### 3. Proyectos
 Dos bloques dentro de la misma sección:

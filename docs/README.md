@@ -15,6 +15,7 @@ Si algo en el código contradice estos documentos, se corrige el código **o** s
 | [commits-fase-1.md](commits-fase-1.md) | Los 4 commits de la Fase 1, listos para copiar |
 | [commits-fase-2.md](commits-fase-2.md) | Los 2 commits de la Fase 2, listos para copiar |
 | [commits-fase-3.md](commits-fase-3.md) | Los 3 commits de la Fase 3, listos para copiar |
+| [commits-fase-4.md](commits-fase-4.md) | Los 8 commits de la Fase 4, listos para copiar |
 
 ## Stack
 

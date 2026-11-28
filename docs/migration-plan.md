@@ -10,7 +10,7 @@ Paso el portafolio de **JavaScript vanilla a React**, sobre el mismo **Vite** qu
 - [x] **Fase 1** · Montar React sobre Vite
 - [x] **Fase 2** · Consolidar las fuentes
 - [x] **Fase 3** · Header y menú anclado
-- [ ] **Fase 4** · Las cuatro secciones
+- [x] **Fase 4** · Las cuatro secciones
 - [ ] **Fase 5** · Paridad, limpieza y documentación
 - [ ] **Fase 6** · Animaciones con GSAP
 - [ ] **Fase 7** · Despliegue en GitHub Pages
@@ -36,7 +36,7 @@ Las rutas de los `git add` son las previstas. Si una fase termina tocando otro a
 | HTML vacío sin JavaScript | **Aceptado, con mitigación.** Al ser React en el cliente, el HTML llega vacío y se llena con JS. Dejo `<title>`, la descripción y un `<noscript>` estáticos en `index.html`. Si más adelante importan las previsualizaciones en redes o el SEO, se puede prerenderizar en el build (fase aparte, opcional) |
 | Fuentes | **Decidido:** autoalojadas. Los `.woff2` se descargaron al repositorio (`src/assets/fonts/`, con su licencia OFL) y se declaran con `@font-face`: ni Google Fonts ni paquetes ni CDN. Son 4 archivos (42 KB): Poppins 400 y 700 (texto base, menú y títulos de tarjeta), Righteous (el nombre) y Genos (títulos y saludo). **Decidido (Fase 2):** se soltaron Lexend, Gluten y Noto Serif, que eran 3 archivos más (118 KB en total) |
 | Terceros | **Decidido:** cero peticiones a otros orígenes al cargar la página (fuentes locales, sin CDN, sin analítica). Cada petición a un proveedor le entrega la IP del visitante. Los enlaces a LinkedIn, GitHub, Drive y proyectos solo se contactan si el visitante hace clic |
-| Meta de "menos de 10 archivos por carga" | **Abierto (Fase 5).** Vite genera un solo JS y un solo CSS y mete en línea los assets pequeños. Las fuentes locales también cuentan: son 4 desde la Fase 2. Mido al final y, si no se alcanza, revisamos la meta en vez de forzarla |
+| Meta de "menos de 10 archivos por carga" | **Abierto (Fase 5).** Vite genera un solo JS y un solo CSS y mete en línea los assets pequeños. Las fuentes locales también cuentan: son 4 desde la Fase 2. Con las cuatro secciones, el build genera hoy 21 archivos: HTML, CSS, JS, 4 fuentes, 13 imágenes (877 KB) y el favicon. Mido al final y, si no se alcanza, revisamos la meta en vez de forzarla |
 | ScrollSmoother de GSAP | **Abierto (Fase 6).** Reemplaza el scroll nativo y puede pelear con las anclas del menú y el scrollspy. Empiezo con ScrollTrigger y SplitText, y lo evaluamos aparte |
 | Dónde se despliega | **Decidido: GitHub Pages**, como sitio estático. **Falta:** la URL final: como proyecto en `ingdave.github.io/Portfolio-v.2/` (con `base`), o en la raíz con un repositorio `IngDave.github.io` o dominio propio (sin `base`) |
 | Hablemos | **Decidido:** sin formulario. Un solo botón rojo, "Escríbeme por LinkedIn", que abre tu perfil en otra pestaña. LinkedIn no permite enviar a tu bandeja desde una web, y enviar desde un Outlook propio exigiría servidor |
@@ -142,63 +142,41 @@ Quedan Poppins 400 y 700 (texto base, menú y títulos de tarjeta), Righteous (e
 
 ## Fase 4 · Las cuatro secciones
 
+**Estado: hecha en el código.** Los 8 commits y sus comandos están en **[commits-fase-4.md](commits-fase-4.md)**.
+
 **Objetivo:** paridad visual y de comportamiento con el landing vanilla.
 
-**Trabajo:**
-- Mover las imágenes de `public/` a `src/assets/` (con `git mv`, que conserva el historial) y renombrar las de proyectos a kebab-case. En `public/` queda solo el favicon.
-- Contenido a `src/content/{roles,social,skills,projects}.ts`, con tipos (`navigation.ts` ya existe desde la Fase 3); las imágenes se importan allí. La lógica deja de tener texto incrustado. Para agregar un proyecto se edita `projects.ts`.
-- `src/components/sections/{AboutSection,SkillsSection,ProjectsSection,ContactSection}.tsx`.
-- `src/components/ui/Typewriter.tsx` y un solo `TechModal` con `<dialog>` nativo que lee de `src/content/skills.ts`, en lugar de los nueve modales duplicados.
-- `<img>` con `width`, `height` y `loading="lazy"` bajo el pliegue. Las imágenes se preparan a mano (WebP o SVG, tamaño justo): no hay optimizador en el servidor.
-- El marcado del landing vanilla ya no está en `index.html`: se consulta con `git show master:index.html`. Para compararlo en pantalla: `git worktree add ../portfolio-vanilla master`, `npm install` allí y `npm run dev -- --port 5174`.
+**Qué se hizo:**
+- **Imágenes:** `public/projects`, `public/technologies` y `public/social` pasaron a `src/assets/`, y las de proyectos a kebab-case. Las moví con `mv` y no con `git mv` (así no queda nada en el área de preparación sin que lo pidas); el `git add -A` del primer commit las muestra como renombradas. En `public/` quedan el favicon y las banderas.
+- **Contenido en `src/content/`**, con tipos y sin texto incrustado en los componentes:
+  - `roles.ts`: los roles del typewriter.
+  - `social.ts`: las tres URLs (LinkedIn, GitHub, CV), la foto y las redes del hero.
+  - `skills.ts`: `TECHNOLOGIES` (una entrada por tecnología, con su ícono, su frase y la descripción del modal) y `SKILL_CATEGORIES` (cómo se agrupan en tarjetas).
+  - `projects.ts`: `PROJECTS`. Para agregar uno se suma un objeto a la lista (y un `accent` en CSS si lleva un color nuevo).
+  - `navigation.ts`: además de `NAV_ITEMS`, ahora exporta `SECTION_ID`, y cada sección lo usa para su `id`: si cambia, cambia en el menú y en la sección a la vez.
+- **Secciones:** `src/components/sections/{About,Skills,Projects,Contact}Section.tsx`, con `SkillCard` y `TechModal` en `components/skills/`, `ProjectCard` en `components/projects/` y, en `components/ui/`, `Typewriter`, `ExternalLink` (todo enlace que sale del sitio lleva `target="_blank"` y `rel="noopener noreferrer"`, en un solo sitio) e `icons`.
+- **Typewriter:** el mismo comportamiento del vanilla (escribe, espera, borra solo lo que cambia y sigue con el siguiente) con un bucle más simple. El primer rol es el valor inicial. Si el usuario pidió menos movimiento, un hook (`usePrefersReducedMotion`) lo deja quieto en ese primer rol, también si cambia la preferencia con la página abierta.
+- **Un solo modal:** `TechModal` es un `<dialog>` nativo abierto con `showModal()`. El navegador se encarga de dejar inerte el resto de la página, llevar el foco al botón de cierre, devolverlo al botón que lo abrió y cerrar con Escape. Reemplaza los nueve modales copiados del vanilla. Solo se anima la entrada; al cerrar desaparece de inmediato.
+- **Imágenes en el marcado:** todas con `alt`, `width` y `height`, y con `loading="lazy"` las que están bajo el pliegue (la foto del hero no).
 
-### Commits
+**Tres cosas que aparecieron en el camino:**
+- **El reset de Tailwind rompe el centrado del `<dialog>`.** Pone `margin: 0` a todos los elementos y le quita el `margin: auto` con el que el navegador centra los diálogos modales: quedaba pegado a la esquina superior izquierda. Ni el linter ni los tipos lo ven; lo encontré probando el clic en el fondo. Se arregla con `margin: auto` en `.modal-dialog`.
+- **oxlint avisó de un `setState` dentro de un efecto** en el typewriter. Lo resolví separando el componente que anima del que muestra el texto quieto: así el reinicio sale de montar y desmontar, no de un efecto.
+- **Las imágenes pesan mucho** y hay archivos sin usar. Ver la [Fase 5](#fase-5--paridad-limpieza-y-documentación).
 
-```bash
-mkdir -p src/assets
-git mv public/projects src/assets/projects
-git mv public/technologies src/assets/technologies
-git mv public/social src/assets/social
-git mv src/assets/projects/CluckSysLogo.png src/assets/projects/cluck-sys-logo.png
-git mv src/assets/projects/CluckSysName.png src/assets/projects/cluck-sys-name.png
-git mv src/assets/projects/EncryptMasterLogo.png src/assets/projects/encrypt-master-logo.png
-git mv src/assets/projects/EncryptMasterName.png src/assets/projects/encrypt-master-name.png
-git mv src/assets/projects/logoGhostNumber.png src/assets/projects/ghost-number-logo.png
-git mv src/assets/projects/logoNameGhostNumber.png src/assets/projects/ghost-number-name.png
-git commit -m "refactor: muevo las imágenes a src/assets y las renombro" -m "Importándolas desde src, Vite les pone nombre con hash, respeta la ruta base de GitHub Pages y mete en línea las pequeñas. De paso pasé los nombres de los proyectos a kebab-case, porque mezclaban mayúsculas y orden. Con git mv se conserva el historial."
-```
+**Cambios respecto al vanilla, a propósito:**
+- Modal con `<dialog>`: se anima solo al abrir.
+- Los botones «Play» llevan el nombre del proyecto para los lectores de pantalla («Play CluckSys»), porque los tres decían solo «Play».
+- El texto alternativo del primer ícono de cada tarjeta de proyecto es «HTML5» (antes «HTML»), porque sale del mismo dato que usa la sección Habilidades.
+- Los íconos de cada tarjeta de habilidades se reparten el ancho a partes iguales; la última fila incompleta (PHP) ocupa todo el ancho, como antes.
 
-```bash
-git add src/content
-git commit -m "refactor: saco el contenido a archivos tipados en src/content" -m "Los roles del typewriter, las redes, las tecnologías y los proyectos ya no están dentro del HTML ni de la lógica. Así, para agregar un proyecto solo tengo que sumar un objeto a una lista."
-```
-
-```bash
-git add src/components/sections/AboutSection.tsx src/components/ui/Typewriter.tsx
-git commit -m "feat: migro Acerca de mí con el typewriter" -m "El primer rol es el valor inicial, así que se lee aunque la animación no corra, y se apaga si el usuario pidió menos movimiento. Escribí el efecto de nuevo con un bucle más simple que el anterior."
-```
-
-```bash
-git add src/components/sections/SkillsSection.tsx src/components/skills
-git commit -m "feat: migro Habilidades con un solo modal dialog" -m "Cambié los nueve modales copiados por uno solo que lee los datos de src/content. Uso la etiqueta dialog, que ya se encarga del foco y de cerrar con Escape."
-```
-
-```bash
-git add src/components/sections/ProjectsSection.tsx src/components/projects
-git commit -m "feat: migro la sección Proyectos" -m "Las tarjetas salen de src/content y el color de cada una va por el atributo data-accent. Dejé el estado vacío de Muestras de código mientras no tenga qué mostrar ahí."
-```
-
-```bash
-git add src/components/sections/ContactSection.tsx src/content/social.ts
-git commit -m "feat: migro Hablemos con el botón para escribirme por LinkedIn" -m "Mantuve el mensaje de construir soluciones juntos y la única acción es un botón rojo que abre mi perfil de LinkedIn en otra pestaña. No hay formulario: sin servidor propio no tendría a dónde enviar nada, y LinkedIn no deja mandarme mensajes desde una página web."
-```
-
-```bash
-git add src/App.tsx
-git commit -m "feat: armo la página con las cuatro secciones" -m "Junté las secciones en App en el mismo orden que el menú. Con esto el landing en React ya equivale al de JavaScript vanilla."
-```
-
-**Verificación:** recorrer el landing en escritorio y móvil: scrollspy, modal (foco y Escape), botón de LinkedIn (abre mi perfil en pestaña nueva), typewriter, sin errores en consola ni scroll horizontal. Comparar contra la versión vanilla.
+**Verificación hecha:**
+- `lint`, `typecheck` y `build` sin errores, también en cada estado intermedio de los commits.
+- En Chrome real, estructura (4 secciones, un solo `<h1>`, 9 botones, 3 tarjetas, un `<dialog>`), 7 enlaces externos con `rel="noopener noreferrer"`, 22 imágenes con `alt` y medidas y ninguna rota.
+- Typewriter: rota los 5 roles; con `prefers-reduced-motion` queda quieto y el scroll deja de ser suave.
+- Modal con ratón y teclado: Tab no sale a la página de detrás, cierra con Escape, con el fondo y con el botón, el foco vuelve al disparador y un clic dentro del panel no lo cierra. Las 9 tecnologías muestran su título y su color de marca.
+- Scrollspy correcto en las cuatro secciones; móvil (375 px) sin scroll horizontal; 4 fuentes, 0 peticiones a otros orígenes y 0 errores en consola.
+- Comparado con el vanilla (`master`) a 1280 y 375 px: misma altura de página y mismo layout en las cuatro secciones.
 
 ---
 
@@ -208,6 +186,8 @@ git commit -m "feat: armo la página con las cuatro secciones" -m "Junté las se
 
 **Trabajo:**
 - Borrar el JavaScript vanilla (`src/main.js` y `src/scripts/`) y las banderas de `public/flags/`, que ninguna sección usa.
+- Quitar las 11 imágenes que ninguna sección importa: `social/github.png` y `social/linkedin.png` (las redes usan SVG), los tres `…-name.png` de proyectos y los íconos `aws`, `git`, `java`, `python` (la sección usa `python3`), `react` y `spring`. Vite solo empaqueta lo que se importa, así que no pesan en el build, pero ensucian el repositorio.
+- Las 13 imágenes que sí se usan suman **877 KB**: `cluck-sys-logo.png` 180 KB (mide 900 px y se muestra dentro de una tarjeta de 240 px), `js.png` 165 KB para un ícono de 64 px, `ghost-number-logo.png` 122 KB, la foto 101 KB. Pasarlas a WebP al tamaño con que se muestran (con doble de resolución para pantallas densas) debería bajar el total a una fracción; las que queden por debajo de 4 KB, Vite las mete en línea y se ahorran peticiones.
 - Medir peticiones y peso de la página en modo incógnito; correr Lighthouse. Resolver el punto abierto de la meta de requests.
 - Actualizar `docs/` y el README al estado final (estructura real de carpetas, comandos).
 
@@ -222,6 +202,11 @@ git commit -m "chore: quito el JavaScript vanilla que ya migré" -m "Todo el com
 ```bash
 git rm -r public/flags
 git commit -m "chore: quito las banderas que no usaba" -m "Las banderas de Colombia y Estados Unidos eran de una idea de idiomas que no está en el landing. Si algún día lo hago, las vuelvo a traer."
+```
+
+```bash
+git rm src/assets/social/github.png src/assets/social/linkedin.png src/assets/projects/cluck-sys-name.png src/assets/projects/encrypt-master-name.png src/assets/projects/ghost-number-name.png src/assets/technologies/aws.png src/assets/technologies/git.png src/assets/technologies/java.png src/assets/technologies/python.png src/assets/technologies/react.png src/assets/technologies/spring.png
+git commit -m "chore: quito las imágenes que ninguna sección usa" -m "Eran once archivos que traje de la versión anterior y que el landing no muestra: dos de redes, tres nombres de proyecto y seis íconos de tecnologías. Vite solo empaqueta lo que se importa, así que no pesaban en el build, pero ensuciaban el repositorio. Si sumo una tecnología nueva, traigo su ícono."
 ```
 
 Este commit es **condicional**: solo se hace si la medición de requests lo pide. Si no, se salta.

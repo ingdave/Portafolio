@@ -53,10 +53,8 @@ public/                  # solo el favicon
 | Constantes de módulo | UPPER_SNAKE | `ROLES` |
 | Componentes y hooks (React) | PascalCase / `use…` | `ProjectCard.tsx`, `useScrollSpy.ts` |
 | Clases CSS propias | kebab-case, por rol | `.btn-action`, `.nav-pill-link` |
-| Atributos de enlace JS↔HTML | `data-*` | `data-modal-target` |
+| Atributos que enganchan CSS con los datos | `data-*` | `data-tech`, `data-accent`, `data-social` |
 | Imágenes en `src/assets/` | kebab-case, sin espacios ni mayúsculas | `cluck-sys-logo.png` |
-
-> Los nombres de `public/projects/*` y `public/technologies/*` actuales (`CluckSysLogo.png`, `logoGhostNumber.png`) no siguen esta regla; se renombran al moverlos a `src/assets/` en la Fase 4 del plan.
 
 ## HTML
 
@@ -70,15 +68,16 @@ public/                  # solo el favicon
 
 - Colores, radios, sombras y fuentes **solo** vía tokens (`bg-bg`, `text-text`, `var(--color-…)`). Un `#hex` fuera de `@theme` es un error de revisión. Única excepción: `<meta name="theme-color">` del HTML, que no admite `var()`; debe coincidir con `--color-bg`.
 - Orden de preferencia: utilidades de Tailwind en el HTML → clase en `@layer components` cuando el patrón se repite 3+ veces → nunca CSS suelto fuera de capas.
-- Estados con atributos accesibles cuando existen: `[aria-current]`, `[aria-expanded]`, `[disabled]`. Clases de estado (`.active`) solo si no hay atributo ARIA equivalente (p. ej. modal abierto).
+- Estados con atributos accesibles cuando existen: `[aria-current]`, `[aria-expanded]`, `[disabled]`. Clases de estado (`.active`) solo si no hay un atributo ARIA o nativo equivalente: el modal usa `dialog[open]`.
 - Mobile-first: estilos base para móvil, `md:` / `lg:` para ampliar.
+- El reset de Tailwind (`preflight`) pone `margin: 0` a todos los elementos, también al `<dialog>`: un diálogo modal necesita `margin: auto` para quedar centrado (ver `.modal-dialog`).
 - No usar `!important`. Única excepción: el reset de `prefers-reduced-motion` al final de `globals.css`, que debe ganarle a cualquier animación.
 - Prohibido `@import url(...)` a orígenes externos (Google Fonts, CDN): las fuentes son locales con `@font-face` (ver [design-system.md](design-system.md#autoalojamiento-regla)).
 
 ## JavaScript
 
 - Módulos ES, sin globales (`window.x = …` prohibido).
-- Sin librerías para lo que el navegador ya resuelve (scroll suave → CSS, visibilidad → `IntersectionObserver`, `<dialog>` antes que un modal casero cuando se refactorice).
+- Sin librerías para lo que el navegador ya resuelve (scroll suave → CSS, visibilidad → `IntersectionObserver`, `<dialog>` en vez de un modal casero (como `TechModal`)).
 - Toda animación consulta `window.matchMedia('(prefers-reduced-motion: reduce)')`.
 - Los datos (roles del typewriter, tecnologías, proyectos) van en constantes al inicio del módulo o en un archivo de contenido; no incrustados en la lógica.
 - TypeScript en modo estricto (`strict: true`), sin `any`. `import type` para los tipos (`verbatimModuleSyntax`) y sin `enum` (`erasableSyntaxOnly`).
@@ -102,4 +101,4 @@ public/                  # solo el favicon
 - **Asunto:** primera persona y presente (agrego, muevo, quito, arreglo, paso a…), minúscula, sin punto, hasta 72 caracteres. Ejemplo: `feat: agrego el menú anclado con seguimiento de sección`.
 - **Cuerpo:** primera persona, palabras normales, una a tres frases con **qué cambié y por qué**. Sin listas de archivos.
 - **Sin marcas de agua:** ningún `Co-Authored-By`, ningún "Generated with", ningún emoji. Los commits son del autor.
-- Los commits planificados de cada fase están en [migration-plan.md](migration-plan.md); los de las fases ya ejecutadas, en `commits-fase-N.md` ([0](commits-fase-0.md), [1](commits-fase-1.md), [2](commits-fase-2.md), [3](commits-fase-3.md)).
+- Los commits planificados de cada fase están en [migration-plan.md](migration-plan.md); los de las fases ya ejecutadas, en `commits-fase-N.md` ([0](commits-fase-0.md), [1](commits-fase-1.md), [2](commits-fase-2.md), [3](commits-fase-3.md), [4](commits-fase-4.md)).

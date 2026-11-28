@@ -1,0 +1,104 @@
+# Convenciones
+
+## Idioma
+
+- **Interfaz y contenido:** español.
+- **Código** (variables, funciones, clases CSS, IDs de componentes): inglés.
+- **IDs de sección y anclas:** español en kebab-case ASCII, porque son parte de la URL visible (`#acerca-de-mi`). Es la única excepción.
+- **Comentarios:** español, solo para el *porqué*. Si el comentario explica *qué* hace el código, el código necesita un mejor nombre.
+- **Commits:** español, en primera persona, prefijo de tipo en inglés. Detalle completo en [Git](#git).
+
+## Estructura de carpetas
+
+Hoy (Vite):
+
+```
+/
+├── docs/                    # este directorio
+├── public/                  # archivos servidos tal cual: /favicon, /social, /projects, /technologies
+├── src/
+│   ├── main.js              # punto de entrada: solo importa e inicializa módulos
+│   ├── styles/globals.css   # @theme (tokens) + capas base/components
+│   └── scripts/             # un módulo por comportamiento (ver abajo)
+├── index.html
+└── vite.config.js
+```
+
+- `main.js` no contiene lógica: importa módulos de `src/scripts/` y los inicializa.
+- Un módulo = un comportamiento (`nav.js`, `typewriter.js`, `modals.js`). Cada uno exporta una función `init…()` y no toca el DOM fuera de su alcance.
+- Destino (React + Vite, ver [migration-plan.md](migration-plan.md)):
+
+```
+src/
+├── main.tsx             # monta <App />
+├── App.tsx              # compone header y secciones
+├── components/{layout, sections, ui, skills, projects}/
+├── hooks/               # useScrollSpy, …
+├── content/             # roles, social, skills, projects (datos tipados)
+├── assets/              # imágenes importadas: Vite las procesa
+├── lib/                 # utilidades (p. ej. registro de GSAP)
+└── styles/globals.css
+public/                  # solo el favicon
+```
+
+- Un componente por archivo, con su nombre en PascalCase. El estado vive en el componente que lo usa; sin store global ni router (es una sola página).
+- Estas reglas de nombres y de tokens se mantienen respecto a la versión vanilla.
+
+## Nombres
+
+| Qué | Formato | Ejemplo |
+|---|---|---|
+| Archivos de script y CSS | kebab-case | `scroll-spy.js` |
+| Funciones y variables | camelCase | `initNav` |
+| Constantes de módulo | UPPER_SNAKE | `ROLES` |
+| Componentes y hooks (React) | PascalCase / `use…` | `ProjectCard.tsx`, `useScrollSpy.ts` |
+| Clases CSS propias | kebab-case, por rol | `.btn-action`, `.nav-pill-link` |
+| Atributos de enlace JS↔HTML | `data-*` | `data-modal-target` |
+| Imágenes en `src/assets/` | kebab-case, sin espacios ni mayúsculas | `cluck-sys-logo.png` |
+
+> Los nombres de `public/projects/*` y `public/technologies/*` actuales (`CluckSysLogo.png`, `logoGhostNumber.png`) no siguen esta regla; se renombran al moverlos a `src/assets/` en la Fase 4 del plan.
+
+## HTML
+
+- Semántico: `header`, `nav`, `main`, `section`, `footer`, `h1`–`h3` en orden, un solo `h1`.
+- Navegación = `<a>`. Acciones = `<button type="button">`. Nunca un `<div>` clicable.
+- Todo enlace externo: `target="_blank" rel="noopener noreferrer"`.
+- Todo `<img>`: `alt`, `width`/`height` (evita saltos de layout) y `loading="lazy"` si está bajo el pliegue.
+- Sin `onclick`, `style="…"` ni `<script>` inline.
+
+## CSS / Tailwind
+
+- Colores, radios, sombras y fuentes **solo** vía tokens (`bg-bg`, `text-text`, `var(--color-…)`). Un `#hex` fuera de `@theme` es un error de revisión. Única excepción: `<meta name="theme-color">` del HTML, que no admite `var()`; debe coincidir con `--color-bg`.
+- Orden de preferencia: utilidades de Tailwind en el HTML → clase en `@layer components` cuando el patrón se repite 3+ veces → nunca CSS suelto fuera de capas.
+- Estados con atributos accesibles cuando existen: `[aria-current]`, `[aria-expanded]`, `[disabled]`. Clases de estado (`.active`) solo si no hay atributo ARIA equivalente (p. ej. modal abierto).
+- Mobile-first: estilos base para móvil, `md:` / `lg:` para ampliar.
+- No usar `!important`. Única excepción: el reset de `prefers-reduced-motion` al final de `globals.css`, que debe ganarle a cualquier animación.
+- Prohibido `@import url(...)` a orígenes externos (Google Fonts, CDN): las fuentes son locales con `@font-face` (ver [design-system.md](design-system.md#autoalojamiento-regla)).
+
+## JavaScript
+
+- Módulos ES, sin globales (`window.x = …` prohibido).
+- Sin librerías para lo que el navegador ya resuelve (scroll suave → CSS, visibilidad → `IntersectionObserver`, `<dialog>` antes que un modal casero cuando se refactorice).
+- Toda animación consulta `window.matchMedia('(prefers-reduced-motion: reduce)')`.
+- Los datos (roles del typewriter, tecnologías, proyectos) van en constantes al inicio del módulo o en un archivo de contenido; no incrustados en la lógica.
+- Al migrar a TypeScript: `strict: true`, sin `any`.
+
+## Dependencias
+
+- Cada dependencia nueva se justifica en el commit (qué problema resuelve y por qué no basta el navegador).
+- `devDependencies` para build/estilos; `dependencies` solo para lo que llega al navegador.
+- Versiones con `^` y `package-lock.json` siempre versionado. Ver [security.md](security.md#dependencias).
+
+## Git
+
+- Rama `master` siempre construye (`npm run build` sin errores). El trabajo largo va en ramas (`refactor/…`, `feat/…`).
+- Un commit = un cambio con sentido, y el proyecto compila después de cada uno. No mezclar renombres masivos con cambios de lógica.
+- No se versionan: `node_modules`, `dist`, `.env*` (salvo `.env.example`), `*.local`.
+
+### Mensajes de commit
+
+- **Formato:** `tipo: mensaje`. Tipos: `feat`, `fix`, `refactor`, `style`, `perf`, `build`, `chore`, `docs`, `test`.
+- **Asunto:** primera persona y presente (agrego, muevo, quito, arreglo, paso a…), minúscula, sin punto, hasta 72 caracteres. Ejemplo: `feat: agrego el menú anclado con seguimiento de sección`.
+- **Cuerpo:** primera persona, palabras normales, una a tres frases con **qué cambié y por qué**. Sin listas de archivos.
+- **Sin marcas de agua:** ningún `Co-Authored-By`, ningún "Generated with", ningún emoji. Los commits son del autor.
+- Los commits planificados de cada fase están en [migration-plan.md](migration-plan.md); los de la Fase 0, en [commits-fase-0.md](commits-fase-0.md).

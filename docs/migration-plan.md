@@ -9,7 +9,7 @@ Paso el portafolio de **JavaScript vanilla a React**, sobre el mismo **Vite** qu
 - [x] **Fase 0** · Dejar ordenado el punto de partida (vanilla)
 - [x] **Fase 1** · Montar React sobre Vite
 - [ ] **Fase 2** · Consolidar las fuentes (opcional)
-- [ ] **Fase 3** · Header y menú anclado
+- [x] **Fase 3** · Header y menú anclado
 - [ ] **Fase 4** · Las cuatro secciones
 - [ ] **Fase 5** · Paridad, limpieza y documentación
 - [ ] **Fase 6** · Animaciones con GSAP
@@ -118,26 +118,19 @@ git commit -m "perf: dejo solo cuatro fuentes" -m "Quité Lexend, Gluten y Noto 
 
 ## Fase 3 · Header y menú anclado
 
-**Objetivo:** el menú sticky con scrollspy funcionando en React, sin cambiar su comportamiento.
+**Estado: hecha en el código.** Los 3 commits y sus comandos están en **[commits-fase-3.md](commits-fase-3.md)**.
 
-**Trabajo:**
-- `src/hooks/useScrollSpy.ts`: el `IntersectionObserver` de `src/scripts/nav.js` como hook.
-- `src/components/layout/SiteHeader.tsx`: los cuatro enlaces y `aria-current="location"`.
-- `src/App.tsx`: renderiza el header antes de las secciones.
+**Objetivo:** el menú sticky con scrollspy funcionando en React, sin cambiar su comportamiento ni su aspecto.
 
-### Commits
+**Qué se hizo:**
+- `src/hooks/useScrollSpy.ts`: el `IntersectionObserver` de `src/scripts/nav.js` hecho hook. Recibe los `id` de las secciones y devuelve el de la que cruza una franja de 5% en el centro de la pantalla. No mueve el scroll: la navegación sigue siendo nativa (anclas y `scroll-behavior` en CSS).
+- `src/content/navigation.ts`: `NAV_ITEMS`, la lista de las cuatro secciones (`id` y texto). Es la única fuente: el menú la usa para los enlaces y, en la Fase 4, cada sección la usará para su `id`.
+- `src/components/layout/SiteHeader.tsx`: el menú de siempre (mismas clases, mismo marcado que el vanilla), con `aria-current="location"` en el enlace de la sección actual.
+- `src/App.tsx`: el header, un `<h1>` oculto (`sr-only`) y cuatro secciones de relleno con su `<h2>`. La Fase 4 reemplaza el relleno por las secciones reales.
 
-```bash
-git add src/hooks/useScrollSpy.ts
-git commit -m "feat: agrego el hook useScrollSpy" -m "Pasé a un hook el observador que marcaba la sección visible. Sigo usando IntersectionObserver con una franja en el centro de la pantalla, así que la lógica es la misma que ya tenía."
-```
+**Un detalle del hook:** compara los `id` por valor y no por referencia. Así, si quien lo usa pasa un arreglo nuevo en cada render, el observador no se desconecta y se vuelve a crear cada vez.
 
-```bash
-git add src/components/layout/SiteHeader.tsx src/App.tsx
-git commit -m "feat: construyo el header con el menú anclado" -m "El menú sigue siendo enlaces a anclas, ahora como componente de React. Marco la sección actual con aria-current y no uso router, porque es una sola página."
-```
-
-**Verificación:** con secciones de relleno en `App.tsx`, el ítem activo cambia al hacer scroll y al pulsar cada enlace.
+**Verificación hecha:** lint, typecheck y build sin errores. En Chrome real: al cargar, el activo es «Acerca de mí»; al hacer clic en cada enlace la página baja con scroll suave y queda un solo ítem activo (siempre el correcto, también en «Hablemos», cuya sección no llega a quedar arriba del todo); al recorrer la página a mano el ítem cambia en el punto esperado; con un ancla en la URL (`#proyectos`) arranca marcando esa sección; el header queda fijo arriba; en móvil (375 px) el menú pasa a dos filas y no hay scroll horizontal; 0 peticiones a otros orígenes y 0 errores en consola.
 
 ---
 
@@ -147,7 +140,7 @@ git commit -m "feat: construyo el header con el menú anclado" -m "El menú sigu
 
 **Trabajo:**
 - Mover las imágenes de `public/` a `src/assets/` (con `git mv`, que conserva el historial) y renombrar las de proyectos a kebab-case. En `public/` queda solo el favicon.
-- Contenido a `src/content/{roles,social,skills,projects}.ts`, con tipos; las imágenes se importan allí. La lógica deja de tener texto incrustado. Para agregar un proyecto se edita `projects.ts`.
+- Contenido a `src/content/{roles,social,skills,projects}.ts`, con tipos (`navigation.ts` ya existe desde la Fase 3); las imágenes se importan allí. La lógica deja de tener texto incrustado. Para agregar un proyecto se edita `projects.ts`.
 - `src/components/sections/{AboutSection,SkillsSection,ProjectsSection,ContactSection}.tsx`.
 - `src/components/ui/Typewriter.tsx` y un solo `TechModal` con `<dialog>` nativo que lee de `src/content/skills.ts`, en lugar de los nueve modales duplicados.
 - `<img>` con `width`, `height` y `loading="lazy"` bajo el pliegue. Las imágenes se preparan a mano (WebP o SVG, tamaño justo): no hay optimizador en el servidor.

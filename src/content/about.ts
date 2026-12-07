@@ -1,7 +1,7 @@
 /** Textos de «Acerca de mí». Para cambiarlos basta editar este archivo. */
 export const ABOUT = {
-  /** Título del hero: una línea por elemento, en el orden en que se leen (la página las escalona). */
-  headline: ['Ingeniero', 'de Software &', 'Web Developer'],
+  /** Líneas fijas del título del hero, en el orden en que se leen. La tercera es el rol que se escribe (`roles.ts`). */
+  headline: ['Ingeniero', 'de Software &'],
   greeting: 'Hola, soy David.',
   summary:
     'Materializo ideas en aplicaciones de alto impacto, acompañando todo el ciclo de desarrollo de software desde el análisis de requisitos, el diseño y su nivel arquitectónico mediante stacks tecnológicos de vanguardia, para así transformar necesidades reales en soluciones escalables, funcionales y listas para evolucionar.',

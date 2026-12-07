@@ -5,12 +5,13 @@ import { FINE_POINTER, MOTION_OK } from '../lib/media.ts';
 
 /**
  * Animación del título del hero (el elemento con `data-hero-title` dentro de `scope`):
- * 1. Entrada: las letras suben desde detrás de su línea, una tras otra. Espera a `ready` (a que termine la
- *    pantalla de carga) para empezar.
+ * 1. Entrada: las letras suben desde detrás de su línea, una tras otra, y al final sube entera la línea que
+ *    se escribe sola (`data-hero-rise`). Espera a `ready` (a que termine la pantalla de carga) para empezar.
  * 2. Después, con un puntero preciso, las letras cercanas al cursor se acercan, se estiran y se inclinan.
  *
- * El texto se divide con SplitText, que deja el título completo en un `aria-label` y esconde las letras
- * sueltas a los lectores de pantalla. Con `prefers-reduced-motion: reduce` no se divide nada.
+ * SplitText divide solo las líneas fijas (`data-hero-split`): la otra la reescribe React y no se puede tocar.
+ * Es con `aria: 'none'` porque el marcado ya da el título en un texto para lectores de pantalla y les esconde
+ * lo visible. Con `prefers-reduced-motion: reduce` no se divide nada.
  */
 export function useHeroTitle(scope: RefObject<HTMLElement | null>, ready: boolean) {
   useGSAP(
@@ -21,15 +22,20 @@ export function useHeroTitle(scope: RefObject<HTMLElement | null>, ready: boolea
       const mm = gsap.matchMedia();
       // Con varias condiciones la función corre si se cumple alguna: `motion` la exige siempre y `fine` solo dice si además hay ratón.
       mm.add({ motion: MOTION_OK, fine: `${MOTION_OK} and ${FINE_POINTER}` }, (context) => {
-        const split = SplitText.create(title, { type: 'chars', charsClass: 'char' });
+        const split = SplitText.create(title.querySelectorAll('[data-hero-split]'), {
+          type: 'chars',
+          charsClass: 'char',
+          aria: 'none',
+        });
         const letters = [...split.chars] as HTMLElement[];
+        const rising = [...letters, ...title.querySelectorAll<HTMLElement>('[data-hero-rise]')];
         let detach: (() => void) | undefined;
 
         // Escondidas bajo la máscara de su línea hasta que haya terminado la pantalla de carga.
-        gsap.set(letters, { yPercent: 115 });
+        gsap.set(rising, { yPercent: 115 });
 
         if (ready) {
-          gsap.to(letters, {
+          gsap.to(rising, {
             yPercent: 0,
             duration: 0.9,
             ease: 'power4.out',

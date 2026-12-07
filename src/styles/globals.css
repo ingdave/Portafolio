@@ -290,6 +290,17 @@ html.is-loading { overflow: hidden; }
   .hero-line { display: block; overflow: clip; padding-block: 0.06em; }
   .hero-title.is-settled .hero-line { overflow: visible; }
   .hero-title .char { display: inline-block; transform-origin: 50% 100%; will-change: transform; }
+  /* Tercera línea: el rol se escribe solo (Typewriter), con la misma letra que el resto del título. Si el rol
+     entero no cabe (`--role-em` = su ancho en em), la letra se reduce lo justo; el alto de la línea no cambia,
+     así que el título no se mueve. El texto va en línea para que la base quede siempre a la misma altura. */
+  .hero-type-line { position: relative; height: 1.2em; white-space: nowrap; container-type: inline-size; }
+  /* Solo se recorta a lo ancho: el medidor invisible puede ser más ancho que la pantalla */
+  .hero-title.is-settled .hero-type-line { overflow: clip visible; }
+  .hero-type {
+    font-size: min(1em, calc(100cqw / (var(--role-em, 1) + 0.05)));
+    transition: font-size 0.4s ease;
+  }
+  .hero-type-sizer { position: absolute; visibility: hidden; }
   .hero-cta { position: absolute; bottom: 3rem; left: var(--edge); }
   /* Señal de scroll: centrada abajo; el área clicable (44 × 72 px) es mayor que el dibujo (25 × 59).
      Con movimiento permitido nace invisible y useScrollCue la hace aparecer cuando termina la pantalla de carga. */

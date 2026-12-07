@@ -26,12 +26,22 @@ export function AboutSection({ introReady }: { introReady: boolean }) {
     <section id={SECTION_ID.about} ref={sectionRef} aria-labelledby={TITLE_ID}>
       <div className="hero">
         <h1 id={TITLE_ID} data-hero-title className="hero-title page-width type-display">
-          {ABOUT.headline.map((line, index) => (
-            <Fragment key={line}>
-              {index > 0 && ' '}
-              <span className="hero-line">{line}</span>
-            </Fragment>
-          ))}
+          {/* El nombre del título no cambia mientras se escribe: los lectores de pantalla reciben este texto. */}
+          <span className="sr-only">{[...ABOUT.headline, ROLES[0]].join(' ')}</span>
+          <span className="block" aria-hidden="true">
+            {ABOUT.headline.map((line) => (
+              <Fragment key={line}>
+                <span className="hero-line" data-hero-split>
+                  {line}
+                </span>{' '}
+              </Fragment>
+            ))}
+            <span className="hero-line hero-type-line">
+              <span className="block" data-hero-rise>
+                <Typewriter roles={ROLES} start={introReady} />
+              </span>
+            </span>
+          </span>
         </h1>
         <a href={`#${SECTION_ID.contact}`} className="btn hero-cta" data-magnetic>
           Hablemos
@@ -43,7 +53,6 @@ export function AboutSection({ introReady }: { introReady: boolean }) {
         <div className="page-width intro-grid">
           <div data-reveal>
             <p className="type-heading">{ABOUT.greeting}</p>
-            <Typewriter roles={ROLES} className="type-lead mt-2 min-h-[1.4em] text-muted" />
             <p className="type-lead mt-10 max-w-xl">{ABOUT.summary}</p>
             {/* Todavía sin enlace: cuando haya un archivo, se vuelve un <a href download>. */}
             <button type="button" className="btn mt-10" data-magnetic>

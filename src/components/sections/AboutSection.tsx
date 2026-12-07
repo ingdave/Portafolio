@@ -1,4 +1,5 @@
 import { Fragment, useRef } from 'react';
+import { PhaseRotator } from '../ui/PhaseRotator.tsx';
 import { ScrollCue } from '../ui/ScrollCue.tsx';
 import { Typewriter } from '../ui/Typewriter.tsx';
 import { ABOUT } from '../../content/about.ts';
@@ -7,6 +8,7 @@ import { ROLES } from '../../content/roles.ts';
 import { PROFILE } from '../../content/social.ts';
 import { useHeroTitle } from '../../hooks/useHeroTitle.ts';
 import { useParallax } from '../../hooks/useParallax.ts';
+import { usePhaseRotator } from '../../hooks/usePhaseRotator.ts';
 import { usePortraitMorph } from '../../hooks/usePortraitMorph.ts';
 import { useScrollCue } from '../../hooks/useScrollCue.ts';
 
@@ -20,6 +22,7 @@ export function AboutSection({ introReady }: { introReady: boolean }) {
   useHeroTitle(sectionRef, introReady);
   useParallax(sectionRef);
   usePortraitMorph(sectionRef);
+  usePhaseRotator(sectionRef);
   useScrollCue(sectionRef, introReady);
 
   return (
@@ -58,6 +61,7 @@ export function AboutSection({ introReady }: { introReady: boolean }) {
             <button type="button" className="btn mt-10" data-magnetic>
               Descargar Currículum
             </button>
+            <PhaseRotator phases={ABOUT.phases} className="mt-12" />
           </div>
           {/* Cuatro capas para que sus efectos no se pisen: la celda (marco del parallax), la que flota con el
               scroll, el retrato que aparece (reveal) y la forma que cambia (morph). La foto se muestra entera. */}

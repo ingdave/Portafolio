@@ -324,6 +324,27 @@ html.is-loading { overflow: hidden; }
     .hero-line:nth-child(3) { padding-left: 14%; }
   }
 
+  /* ── Fases que se relevan bajo el botón del currículum ──
+     Misma letra que el título del hero (`type-display`: peso 400, interletrado -0.03em). El tamaño sale del ancho
+     de la columna (cqw) dividido entre lo que mide en em la frase más larga (8,24 para «Análisis de requisitos»;
+     8,4 deja un 2 % de aire), para que ninguna salte de línea. Si cambian las frases o la fuente, hay que
+     volver a medirlo. */
+  .phase-frame { container-type: inline-size; }
+  .phase-list {
+    font-size: min(calc(100cqw / 8.4), 4.5rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+  }
+  .phase-list li { padding-block: 0.08em; }
+  /* Con movimiento permitido todas ocupan la misma celda, que es la máscara: usePhaseRotator las releva */
+  @media (prefers-reduced-motion: no-preference) {
+    .phase-list { display: grid; overflow: clip; perspective: 600px; }
+    .phase-list li { grid-area: 1 / 1; }
+    .phase-list li:not(:first-child) { opacity: 0; }
+  }
+  .phase-list .char { display: inline-block; transform-origin: 50% 50%; will-change: transform; }
+
   /* ── Intro: texto y retrato ── */
   .intro { padding-block: clamp(4rem, 10vw, 9rem); }
   .intro-grid {

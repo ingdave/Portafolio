@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { PROJECTS } from '../../content/projects.ts';
 import { PROFILE } from '../../content/social.ts';
 import { gsap, useGSAP } from '../../lib/gsap.ts';
+import { BrandName } from '../ui/BrandName.tsx';
 import { markIntroPlayed } from '../../lib/intro.ts';
 
 /** Inclinación de cada tarjeta de la pila, en grados. La última (la foto) queda derecha, encima de las demás. */
@@ -20,8 +21,7 @@ interface IntroLoaderProps {
  * se asienta, cae y el telón oscuro sube dejando ver el hero. Las tarjetas son visibles desde el primer
  * fotograma (solo se mueven y crecen, sin aparecer desde la transparencia) y la foto ni siquiera se mueve
  * al entrar: es el elemento más grande de la primera pantalla y así cuenta como LCP desde su primer
- * pintado. Dura poco más de un segundo (se mide en docs/migration-plan.md) y bloquea el scroll solo
- * mientras corre. Es decorativa: se esconde a los lectores de pantalla.
+ * pintado. Dura poco más de un segundo y bloquea el scroll solo mientras corre. Es decorativa: se esconde a los lectores de pantalla.
  */
 export function IntroLoader({ onReveal, onDone }: IntroLoaderProps) {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -96,7 +96,9 @@ export function IntroLoader({ onReveal, onDone }: IntroLoaderProps) {
           <img src={PROFILE.src} alt="" width={PROFILE.width} height={PROFILE.height} />
         </div>
       </div>
-      <p className="loader-wordmark">david tejada.</p>
+      <p className="loader-wordmark">
+        <BrandName />
+      </p>
     </div>
   );
 }

@@ -59,9 +59,10 @@ export function MorphMenu({ activeId }: { activeId: string }) {
           className="menu-trigger"
           aria-expanded={open}
           aria-controls={PANEL_ID}
+          aria-label="Explora, menú principal"
           onClick={() => setOpen((value) => !value)}
         >
-          <span>menú</span>
+          <span>Explora</span>
           <PlusIcon />
         </button>
         <nav id={PANEL_ID} className="menu-panel" aria-label="Principal" inert={!open}>

@@ -25,21 +25,23 @@
    DESIGN TOKENS — fuente única (ver docs/design-system.md)
    `static` → se emiten todos aunque ninguna utilidad los use,
    porque los componentes los consumen con var(--…).
-   Paleta monocroma: solo grises neutros, sin ningún color de marca.
+   Paleta: un solo tono, el azul marino #1A3248 (matiz 209°), en sus variaciones de luz y saturación.
    ============================================ */
 
 @theme static {
   /* ── Paleta ── */
   --color-canvas: #ffffff;             /* hero, panel del modal, botón sobre fondo oscuro */
-  --color-paper: #f7f7f7;              /* fondo de la página */
-  --color-ink: #212121;                /* texto, botones, pie de página y pantalla de carga */
-  --color-muted: #666666;              /* texto secundario (5,4:1 sobre paper) */
-  --color-line: #dcdcdc;               /* filetes y números en contorno */
-  --color-on-ink-muted: #b0b0b0;       /* texto secundario sobre ink */
+  --color-paper: #f1f5f8;              /* fondo de la página */
+  --color-ink: #1a3248;                /* texto, botones, pie de página y pantalla de carga */
+  --color-muted: #4a5f73;              /* texto secundario (6,0:1 sobre paper) */
+  --color-line: #d0d9e2;               /* filetes y números en contorno */
+  --color-on-ink-muted: #b2c5d7;       /* texto secundario sobre ink (7,4:1) */
+  --color-selection: #c2c4c5;          /* fondo del texto seleccionado; el texto pasa a ink (7,5:1) */
 
   /* ── Radios ── */
   --radius-pill: 999px;
   --radius-panel: 1.5rem;
+  --radius-section: clamp(1.5rem, 4vw, 3.5rem);  /* esquinas redondeadas del hero (abajo) y del pie (arriba) */
 
   /* ── Fuentes ──
      Relevo libre de Artific (de pago, Power Type Foundry). Para cambiarla basta
@@ -64,11 +66,49 @@
   ul { list-style: none; }
   * { box-sizing: border-box; }
 
+  /* Texto seleccionado (al copiar): fondo gris azulado y texto oscuro, también sobre las zonas oscuras */
+  ::selection {
+    background-color: var(--color-selection);
+    color: var(--color-ink);
+  }
+
   /* El anillo de foco usa --focus: oscuro por defecto y claro dentro de las zonas oscuras */
   :focus-visible {
     outline: 2px solid var(--focus, var(--color-ink));
     outline-offset: 3px;
   }
+}
+
+/* ============================================
+   BARRA DE DESPLAZAMIENTO (estilo Material)
+   Solo queda el pulgar: sin flechas y sin pista. Es una píldora delgada y tenue; mientras se hace scroll
+   (clase `is-scrolling`, que pone useScrollbarActivity) o al pasar el cursor por encima se oscurece y engorda.
+   Chrome y Safari usan ::-webkit-scrollbar; Firefox, las propiedades estándar. Si hay las dos, Chrome ignora
+   las de WebKit, por eso las estándar van solo donde no existen.
+   ============================================ */
+::-webkit-scrollbar { width: 14px; height: 14px; background: transparent; }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+::-webkit-scrollbar-thumb {
+  min-height: 3rem;
+  border: 4px solid transparent;
+  border-radius: 999px;
+  background-color: color-mix(in srgb, var(--color-ink) 28%, transparent);
+  background-clip: padding-box;
+  transition: background-color 0.3s ease, border-width 0.3s ease;
+}
+html.is-scrolling::-webkit-scrollbar-thumb,
+::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-thumb:active {
+  border-width: 3px;
+  background-color: color-mix(in srgb, var(--color-ink) 72%, transparent);
+}
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--color-ink) 28%, transparent) transparent;
+  }
+  html.is-scrolling { scrollbar-color: color-mix(in srgb, var(--color-ink) 72%, transparent) transparent; }
 }
 
 /* Smooth scroll de Lenis (https://lenis.darkroom.engineering): las reglas que su librería pide */
@@ -146,18 +186,23 @@ html.is-loading { overflow: hidden; }
   .btn--light { background-color: var(--color-canvas); color: var(--color-ink); }
   .btn--light:hover { background-color: color-mix(in srgb, var(--color-canvas) 82%, var(--color-ink)); }
 
-  /* ── Marca de texto de la esquina ── */
+  /* ── Marca de la esquina: el ícono de registrado y el nombre ── */
   .wordmark {
     position: absolute;
     top: 1.75rem;
     left: var(--edge);
     z-index: 20;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    height: 2.6rem;
     font-size: 0.95rem;
     font-weight: 500;
     letter-spacing: -0.01em;
     color: var(--color-ink);
     text-decoration: none;
   }
+  .brand-mark { width: 1.05em; height: 1.05em; flex: none; }
 
   /* ── Menú que se despliega ──
      Es una píldora fija arriba a la derecha. Al abrirse se ensancha y su lista crece
@@ -169,7 +214,7 @@ html.is-loading { overflow: hidden; }
     z-index: 60;
     display: grid;
     grid-template-rows: auto 0fr;
-    width: 6.25rem;
+    width: 7.5rem;
     border-radius: 1.4rem;
     background-color: var(--color-ink);
     color: var(--color-canvas);
@@ -193,7 +238,7 @@ html.is-loading { overflow: hidden; }
     justify-content: space-between;
     width: 100%;
     height: 2.6rem;
-    padding: 0 1rem 0 0.9rem;
+    padding: 0 1.2rem 0 0.9rem;
     border: 0;
     background: none;
     color: inherit;
@@ -238,12 +283,30 @@ html.is-loading { overflow: hidden; }
     min-height: 100svh;
     padding-block: 7rem 6.5rem;
     background-color: var(--color-canvas);
+    /* Esquinas inferiores redondeadas: el hero blanco «se apoya» sobre el fondo de la página */
+    border-radius: 0 0 var(--radius-section) var(--radius-section);
   }
   .hero-title { display: block; }
   .hero-line { display: block; overflow: clip; padding-block: 0.06em; }
   .hero-title.is-settled .hero-line { overflow: visible; }
   .hero-title .char { display: inline-block; transform-origin: 50% 100%; will-change: transform; }
   .hero-cta { position: absolute; bottom: 3rem; left: var(--edge); }
+  /* Señal de scroll: centrada abajo; el área clicable (44 × 72 px) es mayor que el dibujo (25 × 59).
+     Con movimiento permitido nace invisible y useScrollCue la hace aparecer cuando termina la pantalla de carga. */
+  .scroll-cue {
+    position: absolute;
+    bottom: 1.75rem;
+    left: 0;
+    right: 0;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 4.5rem;
+    margin-inline: auto;
+    color: var(--color-ink);
+  }
+  .scroll-cue svg { display: block; width: 25px; height: 59px; overflow: visible; }
+  @media (prefers-reduced-motion: no-preference) { .scroll-cue { opacity: 0; } }
   @media (min-width: 768px) {
     .hero-line:nth-child(1) { padding-left: 4%; }
     .hero-line:nth-child(2) { padding-left: 26%; }
@@ -265,22 +328,26 @@ html.is-loading { overflow: hidden; }
     width: min(100%, 28rem);
     aspect-ratio: 1;
     margin-inline: auto;
-    overflow: hidden;
-    border-radius: 50%;
-    background-color: var(--color-line);
   }
-  /* La foto se amplía un 35 %: así, al moverla con el parallax, el círculo siempre queda lleno */
-  .portrait img {
+  /* La forma del retrato: menos redonda que un círculo (arriba más cuadrada, abajo redondeada). usePortraitMorph la
+     anima entre tres formas parecidas; esta es la A, que es la que ve quien no tiene animaciones (si cambias una, cambia la otra).
+     El fondo es `ink`, el mismo color que el borde de la foto, para que el círculo de la foto no se note. */
+  .portrait-shape {
+    --portrait-shape: 30% 42% 50% 50% / 32% 36% 60% 60%;
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: var(--portrait-shape);
+    background-color: var(--color-ink);
+  }
+  /* La foto de origen ya es un círculo con la cabeza dentro: se muestra entera, sin ampliarla (si se amplía, se corta el pelo) */
+  .portrait-shape img {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transform: scale(1.35);
-    filter: grayscale(1);
-    transition: filter 0.6s ease;
   }
-  .portrait:hover img { filter: grayscale(0); }
 
   /* ── Habilidades: paneles que se ensanchan al pasar el cursor ── */
   .skill-grid { display: grid; grid-template-columns: 1fr; }
@@ -373,7 +440,7 @@ html.is-loading { overflow: hidden; }
     .project-row .type-title { font-size: clamp(1.9rem, 8.6vw, 2.5rem); overflow-wrap: anywhere; }
     .outline-number { font-size: 3.5rem; }
   }
-  .project-thumb { width: 3.5rem; height: 3.5rem; object-fit: contain; filter: grayscale(1); }
+  .project-thumb { width: 3.5rem; height: 3.5rem; object-fit: contain; }
   @media (hover: hover) and (pointer: fine) {
     .project-list:has(.project-row:hover) .project-row:not(:hover) { opacity: 0.3; }
   }
@@ -406,7 +473,7 @@ html.is-loading { overflow: hidden; }
     gap: 1rem;
     background-color: var(--color-canvas);
   }
-  .follower-visual img { width: 40%; height: auto; max-height: 58%; object-fit: contain; filter: grayscale(1); }
+  .follower-visual img { width: 40%; height: auto; max-height: 58%; object-fit: contain; }
   .follower-visual span { font-size: 0.875rem; color: var(--color-muted); }
   .follower-visual .follower-techs { margin-top: -0.5rem; font-size: 0.75rem; }
 
@@ -420,6 +487,8 @@ html.is-loading { overflow: hidden; }
     overflow: hidden;
     background-color: var(--color-ink);
     color: var(--color-canvas);
+    /* Esquinas superiores redondeadas, a juego con las inferiores del hero */
+    border-radius: var(--radius-section) var(--radius-section) 0 0;
   }
   .footer-top { padding-block: clamp(5rem, 9vw, 8rem) 3rem; }
   .footer-cta-title { font-size: clamp(2.25rem, 5vw, 4rem); line-height: 1.1; text-transform: uppercase; letter-spacing: -0.02em; }
@@ -434,14 +503,26 @@ html.is-loading { overflow: hidden; }
   .footer-columns ul { display: grid; gap: 0.35rem; }
   .footer-link { color: var(--color-canvas); text-decoration: none; font-weight: 500; }
   .footer-link:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+  /* El nombre ocupa justo el ancho de su contenedor, sea cual sea la pantalla: el tamaño sale de ese ancho
+     (cqw) dividido entre lo que mide el texto en em (5,2203 para «David Tejada.» con Inter Tight 400; 5,27 deja
+     un 1 % de aire). Si cambian el texto o la fuente, hay que volver a medirlo. */
+  .footer-giant-wrap { container-type: inline-size; }
   .footer-giant {
     display: block;
     white-space: nowrap;
-    font-size: min(15.2vw, 15rem);
-    line-height: 0.78;
+    font-size: calc(100cqw / 5.27);
+    line-height: 1.12;
     letter-spacing: -0.04em;
-    margin-bottom: -0.1em;
     user-select: none;
+  }
+  /* Línea de derechos de autor, bajo el nombre */
+  .footer-legal {
+    margin-top: 1.5rem;
+    padding-block: 1.5rem 2rem;
+    border-top: 1px solid color-mix(in srgb, var(--color-canvas) 22%, transparent);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    color: var(--color-on-ink-muted);
   }
 
   /* ── Cursor propio: un punto que sigue al ratón con retraso ──
@@ -491,16 +572,20 @@ html.is-loading { overflow: hidden; }
     background-color: var(--color-canvas);
     box-shadow: 0 0 0 1px var(--color-line);
   }
-  .loader-card img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); }
-  /* El retrato es un círculo: ampliado, llena la tarjeta sin dejar esquinas vacías */
-  .loader-card:not(.loader-card--logo) img { transform: scale(1.45); }
+  .loader-card img { width: 100%; height: 100%; object-fit: cover; }
+  /* El retrato es un círculo con la cabeza casi pegada al borde: se muestra entero (sin recortar ni ampliar) sobre un fondo del color de la pantalla de carga */
+  .loader-card:not(.loader-card--logo) { background-color: var(--color-ink); }
+  .loader-card:not(.loader-card--logo) img { object-fit: contain; }
   .loader-card--logo img { object-fit: contain; padding: 1.75rem; }
   .loader-wordmark {
     position: absolute;
     bottom: 2.5rem;
     left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4em;
     width: 100%;
-    text-align: center;
     font-weight: 500;
   }
 

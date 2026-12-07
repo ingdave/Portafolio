@@ -44,31 +44,13 @@ Además del movimiento por sección, hay botones magnéticos, aparición al hace
 | Calidad | **oxlint** y `tsc`; verificación en Chrome real |
 | Paquetes | **pnpm** (npm está bloqueado a propósito: `npm install` falla) |
 
-> **Estado:** el rediseño está hecho y verificado. El avance por fases está en [docs/migration-plan.md](docs/migration-plan.md).
-
-## Cómo correrlo
-
-Necesitas [pnpm](https://pnpm.io/installation) 12; la versión exacta está en el campo `packageManager` de `package.json`.
-
-```bash
-pnpm install
-pnpm dev         # http://localhost:5173
-pnpm build       # compila para producción (carpeta dist/)
-pnpm preview     # sirve dist/ en local
-pnpm lint
-pnpm typecheck
-```
-
 ## Documentación
-
-Todo lo que define cómo se construye el proyecto está en [docs/](docs/):
 
 - [Sistema de diseño](docs/design-system.md): paleta, tipografía, contraste y movimientos
 - [Estructura del landing](docs/landing.md)
 - [Convenciones](docs/conventions.md)
 - [Seguridad](docs/security.md)
 - [Patrones de diseño](docs/design-patterns.md)
-- [Plan de migración a React](docs/migration-plan.md)
 
 ## Contacto
 

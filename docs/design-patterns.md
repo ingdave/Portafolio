@@ -8,10 +8,10 @@ Qué patrones se usan, dónde, y cuáles se evitan a propósito. El criterio: es
 ```
 --color-ink (token en @theme)  →  .btn, .morph-menu, .site-footer (clases de componente)
 ```
-Seis tokens de color en `@theme static`; las clases de componente los consumen con `var(--color-…)` y derivan los estados (hover, overlay) con `color-mix()`. Con una paleta monocroma no hacen falta tokens semánticos intermedios: si algún día hay temas, se agregan entonces. Un rediseño toca los tokens y las clases, no cada componente. Ver [design-system.md](design-system.md).
+Siete tokens de color en `@theme static`; las clases de componente los consumen con `var(--color-…)` y derivan los estados (hover, overlay, la barra de desplazamiento) con `color-mix()`. Con una paleta de un solo tono no hacen falta tokens semánticos intermedios: si algún día hay temas, se agregan entonces. Un rediseño toca los tokens y las clases, no cada componente. Ver [design-system.md](design-system.md).
 
 ### Landing de scroll con anclas
-Una página, secciones con `id`, menú de enlaces y *scrollspy* con `IntersectionObserver`. El estado "sección actual" vive en `aria-current`, no en una clase. Ver [landing.md](landing.md).
+Una página, secciones con `id`, menú de enlaces y *scrollspy* con `IntersectionObserver`. El estado "sección actual" vive en `aria-current`, no en una clase (lo actualiza `useScrollSpy`).
 
 ### Marcadores `data-*` para enganchar comportamiento
 El marcado declara qué es cada cosa (`data-reveal`, `data-magnetic`, `data-skill-panel`, `data-project-row`, `data-parallax`) y cada hook busca esos marcadores dentro de su alcance. Agregar un proyecto o una habilidad no toca ningún hook, y el hook no necesita conocer la estructura de las secciones.
@@ -46,7 +46,7 @@ Qué efectos corren según el dispositivo (`MOTION_OK`, `FINE_POINTER`, `DESKTOP
 
 | Patrón / práctica | Por qué no |
 |---|---|
-| Backend propio, base de datos, login, panel de admin | Descartado: el sitio es solo frontend. El contenido se edita en `src/content/`. El plan anterior quedó en [archive/](archive/architecture-fullstack.md) |
+| Backend propio, base de datos, login, panel de admin | Descartado: el sitio es solo frontend. El contenido se edita en `src/content/` |
 | Microservicios | Una sola app, un solo puerto |
 | Estado global / store (Redux, etc.) | No hay estado compartido complejo; el estado vive en el componente |
 | Herencia de clases | Sin jerarquías que lo justifiquen; composición basta |

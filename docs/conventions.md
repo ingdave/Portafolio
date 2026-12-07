@@ -105,4 +105,4 @@
 - **Asunto:** primera persona y presente (agrego, muevo, quito, arreglo, paso a…), minúscula, sin punto, hasta 72 caracteres. Ejemplo: `feat: agrego el menú anclado con seguimiento de sección`.
 - **Cuerpo:** primera persona, palabras normales, una a tres frases con **qué cambié y por qué**. Sin listas de archivos.
 - **Sin marcas de agua:** ningún `Co-Authored-By`, ningún "Generated with", ningún emoji. Los commits son del autor.
-- Los commits planificados de cada fase están en [migration-plan.md](migration-plan.md); los de las fases ya ejecutadas, en `commits-fase-N.md` ([0](commits-fase-0.md), [1](commits-fase-1.md), [2](commits-fase-2.md), [3](commits-fase-3.md), [4](commits-fase-4.md), [5](commits-fase-5.md), [6](commits-fase-6.md)).
+- Los commits los hace el autor: el historial de `git log` es el registro de lo que se hizo y por qué.

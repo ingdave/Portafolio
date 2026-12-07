@@ -13,9 +13,9 @@ Un landing de una sola página con cuatro secciones: **Acerca de mí**, **Habili
 Lo que la distingue:
 
 - **Ligera:** 267 KB en total y 19 peticiones, todas a su propio origen. Sin analíticas, sin fuentes ni scripts de terceros.
-- **Medida, no supuesta:** Lighthouse da 100 en accesibilidad y en buenas prácticas, y 96–100 en rendimiento. El único número que hoy no cumple su presupuesto es el LCP móvil de laboratorio (2,3–2,8 s frente a 2,5 s); el análisis está en [docs/migration-plan.md](docs/migration-plan.md#fase-7--rediseño-del-sitio).
+- **Medida, no supuesta:** Lighthouse da 100 en accesibilidad y en buenas prácticas, y 96–100 en rendimiento. El único número que hoy no cumple su presupuesto es el LCP móvil de laboratorio (2,3–2,8 s frente a 2,5 s). Lo único que lo bajaría de forma estable es prerenderizar la página en el build.
 - **Accesible por diseño:** navegación por teclado, lectores de pantalla y `prefers-reduced-motion` respetado en todos los efectos: con movimiento reducido no corre ninguno y la página se ve completa desde el inicio.
-- **Monocromo a propósito:** seis grises y ningún color de marca. El único color de la página (los íconos de tecnologías) aparece cuando el visitante lo pide con el cursor.
+- **Un solo tono a propósito:** el azul marino `#1A3248` y sus variaciones, sin un segundo color de marca. El color extra lo ponen las imágenes: mi retrato y los logos de los proyectos.
 
 ## La inspiración, sección por sección
 
@@ -24,7 +24,7 @@ La estructura y los movimientos de esta versión parten de [patricktischendorf.d
 | Sección | Qué hace | La idea detrás |
 |---|---|---|
 | **Entrada** | Una pila de tarjetas con los logos de mis proyectos y mi foto cae y deja subir un telón. Solo en la primera visita de cada sesión (~1,2 s) | Que la primera impresión sea un gesto, no una barra de progreso |
-| **Menú** | Una píldora «menú +» fija que se despliega con las cuatro secciones | La navegación mínima que no le roba protagonismo al contenido |
+| **Menú** | Una píldora «Explora +» fija que se despliega con las cuatro secciones | La navegación mínima que no le roba protagonismo al contenido |
 | **Acerca de mí** | El titular a pantalla completa que entra letra por letra, y letras que se estiran al acercar el cursor; después, mi presentación y mi retrato con parallax | La tipografía a gran escala como protagonista |
 | **Habilidades** | Cuatro paneles por categoría que se ensanchan al pasar el cursor, tocar o enfocar con el teclado, y cada tecnología abre su ficha | Que explorar tus conocimientos sea una interacción, no una lista |
 | **Proyectos** | Una fila por proyecto, con número en contorno y nombre en mayúsculas; una vista previa sigue al cursor | Que el trabajo se vea grande y se recorra de un vistazo |
@@ -47,7 +47,6 @@ Además del movimiento por sección, hay botones magnéticos, aparición al hace
 ## Documentación
 
 - [Sistema de diseño](docs/design-system.md): paleta, tipografía, contraste y movimientos
-- [Estructura del landing](docs/landing.md)
 - [Convenciones](docs/conventions.md)
 - [Seguridad](docs/security.md)
 - [Patrones de diseño](docs/design-patterns.md)

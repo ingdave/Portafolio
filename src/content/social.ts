@@ -2,7 +2,6 @@ import profileImage from '../assets/profile.webp';
 
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/datejad/';
 export const GITHUB_URL = 'https://github.com/IngDave';
-export const RESUME_URL = 'https://drive.google.com/file/d/1cySfZO1opNzVAqvSeiaHP0IHNfYpk-6X/view';
 
 /** Retrato de «Acerca de mí». El archivo mide 640 × 640 y se muestra a unos 450 px en el círculo (`.portrait`). */
 export const PROFILE = {

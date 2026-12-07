@@ -1,13 +1,13 @@
 import { ExternalLink } from '../ui/ExternalLink.tsx';
-import { NAV_ITEMS, SECTION_ID } from '../../content/navigation.ts';
-import { LINKEDIN_URL, RESUME_URL, SOCIAL_LINKS } from '../../content/social.ts';
+import { SECTION_ID } from '../../content/navigation.ts';
+import { LINKEDIN_URL, SOCIAL_LINKS } from '../../content/social.ts';
 
 const TITLE_ID = `${SECTION_ID.contact}-titulo`;
 /** El año del aviso de derechos: se calcula una vez al cargar la página, no en cada render. */
 const YEAR = new Date().getFullYear();
 
 /**
- * La sección «Hablemos» es el pie de la página: invitación a escribir, tres columnas de enlaces y el
+ * La sección «Hablemos» es el pie de la página: invitación a escribir, dos columnas de enlaces, el
  * nombre en grande y la línea de derechos de autor. Sin formulario: el sitio no tiene servidor y LinkedIn no permite enviar un mensaje
  * a una bandeja desde una página web, así que la acción es abrir el perfil. Tampoco se publica el
  * correo ni el teléfono (ver docs/security.md).
@@ -30,18 +30,6 @@ export function SiteFooter() {
       <div className="page-width">
         <div className="footer-columns" data-reveal>
           <div>
-            <h3>Sitio</h3>
-            <ul>
-              {NAV_ITEMS.map(({ id, label }) => (
-                <li key={id}>
-                  <a href={`#${id}`} className="footer-link">
-                    {label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
             <h3>Redes</h3>
             <ul>
               {SOCIAL_LINKS.map(({ id, label, href }) => (
@@ -56,11 +44,8 @@ export function SiteFooter() {
           <div>
             <h3>Currículum</h3>
             <ul>
-              <li>
-                <ExternalLink href={RESUME_URL} className="footer-link">
-                  Ver currículum
-                </ExternalLink>
-              </li>
+              {/* Todavía sin enlace: cuando haya archivo, vuelve a ser un <ExternalLink> con su dirección en social.ts. */}
+              <li className="font-medium">Ver currículum</li>
             </ul>
           </div>
         </div>

@@ -11,7 +11,7 @@ Consolidar las fuentes: de 7 archivos a 4 (de 118 KB a unos 42 KB). Se sueltan L
    - Modificados: `src/styles/globals.css` y los docs (`docs/README.md`, `docs/commits-fase-3.md`, `docs/conventions.md`, `docs/design-system.md`, `docs/migration-plan.md`).
    - Sin versionar: `docs/commits-fase-2.md`.
    - Los seis archivos de fuente que se van **siguen en disco** a propósito: el primer commit los borra con `git rm`.
-3. **Comprueba:** `npm run lint`, `npm run typecheck` y `npm run build` pasan sin errores.
+3. **Comprueba:** `pnpm lint`, `pnpm typecheck` y `pnpm build` pasan sin errores.
 
 ## Qué decidí (y por qué)
 
@@ -52,14 +52,14 @@ git push
 
 ## Qué verifiqué
 
-- `npm run lint`, `npm run typecheck` y `npm run build`, sin errores. El build emite 4 `.woff2` y en el CSS compilado ya no queda ninguna referencia a Lexend, Gluten ni Noto Serif.
+- `pnpm lint`, `pnpm typecheck` y `pnpm build`, sin errores. El build emite 4 `.woff2` y en el CSS compilado ya no queda ninguna referencia a Lexend, Gluten ni Noto Serif.
 - Con los dos commits aplicados sobre una copia limpia de `HEAD` (sin los seis archivos), el proyecto también compila.
-- En Chrome real con `npm run dev`, cada texto resuelve la fuente prevista: menú Poppins 700, saludo Genos 400, nombre Righteous 400 y título de tarjeta Poppins 700. Se descargan solo esas 4 fuentes, 0 peticiones a otros orígenes y 0 errores en consola.
+- En Chrome real con `pnpm dev`, cada texto resuelve la fuente prevista: menú Poppins 700, saludo Genos 400, nombre Righteous 400 y título de tarjeta Poppins 700. Se descargan solo esas 4 fuentes, 0 peticiones a otros orígenes y 0 errores en consola.
 
 ## Qué mirar tú
 
-- `npm run dev`: el menú ahora se ve en Poppins. El saludo y los títulos de tarjeta los verás cuando llegue la Fase 4, que monta esas secciones.
-- Para comparar con el diseño anterior en pantalla: `git worktree add ../portfolio-vanilla master`, `npm install` allí y `npm run dev -- --port 5174`.
+- `pnpm dev`: el menú ahora se ve en Poppins. El saludo y los títulos de tarjeta los verás cuando llegue la Fase 4, que monta esas secciones.
+- Para comparar con el diseño anterior en pantalla: `git worktree add ../portfolio-vanilla master`, `pnpm install` allí y `pnpm dev --port 5174`.
 
 ## Si no te convence un reemplazo
 

@@ -12,7 +12,7 @@ Limpieza, medición y optimización: borrar el JavaScript vanilla, las banderas 
    - Modificados: `.gitignore`, `.oxlintrc.json`, `README.md`, `vite.config.ts`, `src/components/sections/AboutSection.tsx`, `src/content/{projects,skills,social}.ts`, `src/styles/globals.css` y varios docs.
    - Sin versionar: los `.webp` nuevos de `src/assets/` (13 archivos) y `docs/commits-fase-5.md`.
    - **Además verás cambios de la Fase 6** (`package.json`, `package-lock.json`, `src/App.tsx`, `src/lib/` y `src/hooks/useSectionAnimations.ts`): los dejé en el árbol para que puedas probar las animaciones, pero **ningún commit de esta fase los recoge**, a propósito. Son de la Fase 6.
-3. **Comprueba:** `npm run lint`, `npm run typecheck` y `npm run build` pasan sin errores. (Con GSAP en el árbol, el build pesa unos 46 KB más que las cifras de esta fase, que se midieron antes de sumarlo.)
+3. **Comprueba:** `pnpm lint`, `pnpm typecheck` y `pnpm build` pasan sin errores. (Con GSAP en el árbol, el build pesa unos 46 KB más que las cifras de esta fase, que se midieron antes de sumarlo.)
 
 **Sobre los borrados:** los hice con `rm` normal y no con `git rm`, para no dejar nada en el área de preparación sin que lo pidas. Los comandos de abajo usan `git rm`, que funciona igual aunque el archivo ya no esté en disco.
 
@@ -78,8 +78,8 @@ git push
 
 ## Qué verifiqué
 
-- `npm run lint`, `npm run typecheck` y `npm run build`, sin errores. Probé también **cada estado intermedio** (después de cada uno de los seis primeros commits) en una copia limpia: los seis compilan y pasan lint y tipos.
-- **Medición** con `npm run preview`, un perfil limpio de Chrome y la caché desactivada. El peso de la página bajó de 985 a 246 KB y las peticiones se quedan en 21 (8 base y 13 imágenes). Hay 4 fuentes y 0 peticiones a otros orígenes.
+- `pnpm lint`, `pnpm typecheck` y `pnpm build`, sin errores. Probé también **cada estado intermedio** (después de cada uno de los seis primeros commits) en una copia limpia: los seis compilan y pasan lint y tipos.
+- **Medición** con `pnpm preview`, un perfil limpio de Chrome y la caché desactivada. El peso de la página bajó de 985 a 246 KB y las peticiones se quedan en 21 (8 base y 13 imágenes). Hay 4 fuentes y 0 peticiones a otros orígenes.
 - **Lighthouse** (móvil con la configuración por defecto; escritorio aparte):
 
   | | Antes | Después |
@@ -98,8 +98,8 @@ git push
 
 ## Qué mirar tú
 
-- `npm run dev` y recorre la página como siempre. Deberías notar lo mismo de antes, con los íconos de las tarjetas de proyecto un poco más chicos (22 px en vez de 25, para no deformarse).
-- `npm run build && npm run preview` y mira en la pestaña Network (con la caché desactivada) los `preload` de las fuentes y de la foto: salen primero.
+- `pnpm dev` y recorre la página como siempre. Deberías notar lo mismo de antes, con los íconos de las tarjetas de proyecto un poco más chicos (22 px en vez de 25, para no deformarse).
+- `pnpm build && pnpm preview` y mira en la pestaña Network (con la caché desactivada) los `preload` de las fuentes y de la foto: salen primero.
 
 ## Una decisión pendiente
 

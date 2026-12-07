@@ -7,12 +7,12 @@ Montar React sobre Vite: React 19, TypeScript 7 en modo estricto y oxlint, con u
 ## Antes de empezar
 
 1. **Rama:** `git branch --show-current` debe decir `refactor/react`. La creé en local a partir de tu `master` con la Fase 0 ya commiteada.
-2. **Dependencias:** ya están instaladas (`node_modules`). Si clonas desde cero, usa `npm ci`.
+2. **Dependencias:** ya están instaladas (`node_modules`). Si clonas desde cero, usa `pnpm install --frozen-lockfile`.
 3. **Estado esperado** de `git status --short`:
    - Modificados: `index.html`, `package.json`, `package-lock.json`, y los docs (`README.md` y varios de `docs/`).
    - Borrado: `vite.config.js`.
    - Sin versionar: `.oxlintrc.json`, `tsconfig.json`, `tsconfig.app.json`, `tsconfig.node.json`, `vite.config.ts`, `src/main.tsx`, `src/App.tsx` y `docs/commits-fase-1.md`.
-4. **Comprueba:** `npm run lint`, `npm run typecheck` y `npm run build` pasan sin errores.
+4. **Comprueba:** `pnpm lint`, `pnpm typecheck` y `pnpm build` pasan sin errores.
 
 ## Los 4 commits
 
@@ -56,10 +56,10 @@ git push -u origin refactor/react
 
 ## Qué verifiqué
 
-- `npm run lint`, `npm run typecheck` y `npm run build`, sin errores. El linter detecta errores de verdad: probé con un hook condicional y lo marcó.
+- `pnpm lint`, `pnpm typecheck` y `pnpm build`, sin errores. El linter detecta errores de verdad: probé con un hook condicional y lo marcó.
 - El HTML construido no tiene ningún `<script>` en línea, así que la CSP `script-src 'self'` de la Fase 7 sigue siendo viable.
-- `npm audit`: 0 vulnerabilidades (había 4 altas antes de actualizar).
-- En Chrome real con `npm run dev`: React monta, el fondo es `#032167` con texto blanco, se cargan solo las fuentes que la página usa, **0 peticiones a otros orígenes** y 0 errores en consola.
+- `pnpm audit`: 0 vulnerabilidades (había 4 altas antes de actualizar).
+- En Chrome real con `pnpm dev`: React monta, el fondo es `#032167` con texto blanco, se cargan solo las fuentes que la página usa, **0 peticiones a otros orígenes** y 0 errores en consola.
 
 ## Si algo sale mal
 

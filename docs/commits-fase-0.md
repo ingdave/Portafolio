@@ -8,7 +8,7 @@ Los 7 commits que dejan el estado actual del proyecto (Vite + JavaScript vanilla
 
 1. **Terminal:** usa **Git Bash** o PowerShell 7. En PowerShell 5.1 los acentos pueden guardarse mal. Después del primer commit, ejecuta `git log -1` y comprueba que se lee «versión» y no símbolos raros.
 2. **Estado:** `git status --short` debe mostrar 34 archivos borrados (`D`), 4 modificados (`M`: `.gitignore`, `README.md`, `package-lock.json`, `package.json`) y 5 sin versionar (`??`: `docs/`, `index.html`, `public/`, `src/`, `vite.config.js`).
-3. **Compila:** `npm run build` sin errores.
+3. **Compila:** `pnpm build` sin errores.
 4. **GitHub Pages:** revisa Settings → Pages del repositorio. Si publica desde la rama `master`, al empujar estos commits el sitio en vivo serviría el `index.html` de Vite (que necesita compilarse) y se vería roto. En ese caso, cambia el origen a **GitHub Actions** antes del push.
 
 ## Los 7 commits

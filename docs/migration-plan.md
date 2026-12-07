@@ -12,9 +12,11 @@ Paso el portafolio de **JavaScript vanilla a React**, sobre el mismo **Vite** qu
 - [x] **Fase 3** · Header y menú anclado
 - [x] **Fase 4** · Las cuatro secciones
 - [x] **Fase 5** · Paridad, limpieza y documentación
-- [ ] **Fase 6** · Animaciones con GSAP
-- [ ] **Fase 7** · Despliegue en GitHub Pages
-- [ ] **Fase 8** · Revisión final
+- [x] **Fase 6** · Animaciones con GSAP
+- [x] **Extra** · Pasar de npm a pnpm (dentro de los commits de la Fase 6)
+- [x] **Fase 7** · Rediseño del sitio: estructura y animaciones de patricktischendorf.de, en monocromo
+
+> Las fases 0 a 6 cuentan lo que se hizo **en su momento** (Poppins, tarjetas azules, `useSectionAnimations`…). La [Fase 7](#fase-7--rediseño-del-sitio) reemplazó toda la capa visual: para el estado actual, mandan la Fase 7 y los demás docs.
 
 ## Cómo trabajamos
 
@@ -32,14 +34,17 @@ Las rutas de los `git add` son las previstas. Si una fase termina tocando otro a
 | Sin router, sin estado global, sin backend | **Decidido.** Es una página con anclas; el estado vive en cada componente |
 | TypeScript | **Decidido (Fase 1):** TypeScript 7 en modo estricto, como la plantilla oficial `react-ts` de Vite. Ninguna herramienta se quejó de la versión |
 | Linter | **Decidido (Fase 1):** oxlint, que es lo que trae hoy la plantilla oficial de Vite, en lugar de ESLint: una sola dependencia, sin plugins, con la regla de hooks como error |
-| Estructura | `src/{components,hooks,content,assets,lib,styles}`. Las imágenes se importan desde `src/assets`: Vite les pone nombre con hash, respeta la ruta base y mete en línea las más pequeñas |
+| Estructura | `src/{components,hooks,content,assets,lib,styles}`. Las imágenes se importan desde `src/assets`: Vite les pone nombre con hash y respeta la ruta base. Con `assetsInlineLimit: 0` ninguna se mete en el JavaScript (Fase 7) |
 | HTML vacío sin JavaScript | **Aceptado, con mitigación.** Al ser React en el cliente, el HTML llega vacío y se llena con JS. Dejo `<title>`, la descripción y un `<noscript>` estáticos en `index.html`. Si más adelante importan las previsualizaciones en redes o el SEO, se puede prerenderizar en el build (fase aparte, opcional) |
-| Fuentes | **Decidido:** autoalojadas. Los `.woff2` se descargaron al repositorio (`src/assets/fonts/`, con su licencia OFL) y se declaran con `@font-face`: ni Google Fonts ni paquetes ni CDN. Son 4 archivos (42 KB): Poppins 400 y 700 (texto base, menú y títulos de tarjeta), Righteous (el nombre) y Genos (títulos y saludo). **Decidido (Fase 2):** se soltaron Lexend, Gluten y Noto Serif, que eran 3 archivos más (118 KB en total) |
+| Fuentes | **Decidido:** autoalojadas. Los `.woff2` viven en el repositorio (`src/assets/fonts/`, con su licencia OFL) y se declaran con `@font-face`: ni Google Fonts ni paquetes ni CDN. **Hoy son 2 archivos (44.6 KB): Inter Tight 400 y 500**, relevo de Artific, que es de pago (Fase 7). Historial: la Fase 2 bajó de 7 archivos (118 KB) a 4 (42 KB: Poppins, Righteous y Genos) y la Fase 7 los reemplazó |
 | Terceros | **Decidido:** cero peticiones a otros orígenes al cargar la página (fuentes locales, sin CDN, sin analítica). Cada petición a un proveedor le entrega la IP del visitante. Los enlaces a LinkedIn, GitHub, Drive y proyectos solo se contactan si el visitante hace clic |
-| Meta de "menos de 10 archivos por carga" | **Abierto: no se cumple y propongo cambiarla (medida en la Fase 5).** Hoy son 21 peticiones (HTML, CSS, JS, 4 fuentes, 13 imágenes y el favicon), con 246 KB y un LCP de 2,0 s en móvil. Bajar de 10 obliga a pegar los íconos dentro del JavaScript o a quitar el lazy-loading, sin ganancia real. Propuesta: medir **peso y LCP** (menos de 300 KB y LCP por debajo de 2,5 s en móvil), que ya se cumplen. Detalle en la [Fase 5](#fase-5--paridad-limpieza-y-documentación) |
-| ScrollSmoother de GSAP | **Abierto (Fase 6).** Reemplaza el scroll nativo y puede pelear con las anclas del menú y el scrollspy. Empiezo con ScrollTrigger y SplitText, y lo evaluamos aparte |
+| Meta de "menos de 10 archivos por carga" | **Abierto: no se cumple y propongo cambiarla (medida en la Fase 5 y vuelta a medir en la Fase 7).** Hoy son 19 peticiones (HTML, CSS, JS, 2 fuentes, 13 imágenes y el favicon), con 267 KB. Bajar de 10 obliga a pegar los íconos dentro del JavaScript o a quitar el lazy-loading, sin ganancia real. Propuesta: medir **peso y LCP** (menos de 300 KB, que se cumple, y LCP por debajo de 2,5 s en móvil, que **hoy oscila entre 2,3 y 2,8 s**: ver la [Fase 7](#fase-7--rediseño-del-sitio)) |
+| ScrollSmoother de GSAP | **Abierto, con recomendación de no usarlo.** Reemplaza el scroll nativo por un contenedor movido con `transform` y choca con el menú fijo, las anclas y el scrollspy. En la Fase 7 el scroll suave lo da **Lenis**, que solo suaviza el scroll nativo y no los reemplaza, así que ScrollSmoother sigue sin hacer falta. Si lo quieres, se evalúa aparte |
+| Gestor de paquetes | **Decidido (después de la Fase 5): pnpm, y npm queda fuera del proyecto.** `package.json` fija la versión de pnpm en `packageManager` y bloquea cualquier otro gestor con `devEngines`: `npm install` falla a propósito. El `pnpm-lock.yaml` salió de convertir el bloqueo anterior (mismas versiones) y el build genera los mismos archivos. Va en los commits de la [Fase 6](commits-fase-6.md), porque toca los mismos dos archivos que la instalación de GSAP |
 | Dónde se despliega | **Decidido: GitHub Pages**, como sitio estático. **Falta:** la URL final: como proyecto en `ingdave.github.io/Portfolio-v.2/` (con `base`), o en la raíz con un repositorio `IngDave.github.io` o dominio propio (sin `base`) |
-| Hablemos | **Decidido:** sin formulario. Un solo botón rojo, "Escríbeme por LinkedIn", que abre tu perfil en otra pestaña. LinkedIn no permite enviar a tu bandeja desde una web, y enviar desde un Outlook propio exigiría servidor |
+| Hablemos | **Decidido:** sin formulario. El pie de la página tiene un solo botón, «Escríbeme por LinkedIn», que abre tu perfil en otra pestaña. LinkedIn no permite enviar a tu bandeja desde una web, y enviar desde un Outlook propio exigiría servidor |
+| Rediseño | **Hecho (Fase 7):** la estructura y los efectos de patricktischendorf.de, en monocromo y con Inter Tight como relevo de Artific. Las decisiones y lo que no se copió están en la [Fase 7](#fase-7--rediseño-del-sitio) |
+| Prerenderizar el HTML | **Abierto, opcional.** Es lo único que bajaría el LCP móvil de forma estable (hoy el primer pintado depende del JavaScript) y de paso mejoraría las previsualizaciones en redes. Fase aparte si lo quieres |
 
 ## Reglas de commits
 
@@ -50,7 +55,7 @@ Aplican a todos los commits del proyecto (también están en [conventions.md](co
 - **Cuerpo:** en primera persona y con palabras normales. Cuenta **qué cambié y por qué**, en una a tres frases. Nada de listas de archivos; para eso está el diff.
 - **Sin marcas de agua:** ningún `Co-Authored-By`, ningún "Generated with", ningún emoji. Los commits son tuyos.
 - **Atómicos:** un commit es un cambio con sentido y el proyecto compila después de cada uno.
-- **Antes de commitear:** `git status`, `git diff --staged` y, desde la Fase 1, `npm run lint`, `npm run typecheck` y `npm run build` sin errores.
+- **Antes de commitear:** `git status`, `git diff --staged` y, desde la Fase 1, `pnpm lint`, `pnpm typecheck` y `pnpm build` sin errores.
 - **Comillas:** los mensajes de abajo no usan comillas dobles, `$`, `!` ni acentos graves, para que se puedan pegar tal cual en Git Bash o PowerShell. Cada `-m` es un párrafo.
 
 | ❌ Evita | ✅ Mejor |
@@ -81,7 +86,7 @@ Los **7 commits**, con sus comandos listos para copiar, el chequeo previo (termi
 
 **Qué se hizo:**
 - `react` y `react-dom` 19; en desarrollo: `@vitejs/plugin-react`, `typescript` 7, los tipos de React y Node, y `oxlint`.
-- `npm audit fix`: de 4 vulnerabilidades altas (Vite, PostCSS, nanoid y source-map-js, todas de desarrollo) a 0. Vite pasó a 8.4.
+- La auditoría de dependencias (`audit fix`): de 4 vulnerabilidades altas (Vite, PostCSS, nanoid y source-map-js, todas de desarrollo) a 0. Vite pasó a 8.4.
 - `vite.config.js` → `vite.config.ts` con `react()` y `tailwindcss()`.
 - Tres `tsconfig` como la plantilla (raíz, app y node), con `strict` explícito. No hace falta `vite-env.d.ts`: los tipos de Vite entran por `types` en `tsconfig.app.json`.
 - `.oxlintrc.json` con la regla de hooks como error. Ignora el JavaScript vanilla (`src/main.js`, `src/scripts/`) hasta que se borre en la Fase 5.
@@ -90,9 +95,9 @@ Los **7 commits**, con sus comandos listos para copiar, el chequeo previo (termi
 
 **Dos desvíos respecto al plan original, a propósito:**
 - **oxlint en lugar de ESLint.** La plantilla oficial de Vite ya no trae ESLint; con oxlint hay una dependencia en vez de cuatro.
-- **`build` no revisa tipos.** La plantilla encadena `tsc -b && vite build`, pero así el commit de las dependencias dejaría el build roto (aún no existirían los `tsconfig`). El chequeo de tipos es `npm run typecheck` y el CI de la Fase 7 corre lint, typecheck y build.
+- **`build` no revisa tipos.** La plantilla encadena `tsc -b && vite build`, pero así el commit de las dependencias dejaría el build roto (aún no existirían los `tsconfig`). El chequeo de tipos es `pnpm typecheck`.
 
-**Verificación hecha:** lint (con una prueba negativa), typecheck y build sin errores; el HTML construido no tiene scripts en línea; `npm audit` en 0; en Chrome real, React monta, los tokens y las fuentes se aplican, 0 peticiones a otros orígenes y 0 errores en consola.
+**Verificación hecha:** lint (con una prueba negativa), typecheck y build sin errores; el HTML construido no tiene scripts en línea; `pnpm audit` en 0; en Chrome real, React monta, los tokens y las fuentes se aplican, 0 peticiones a otros orígenes y 0 errores en consola.
 
 ---
 
@@ -192,7 +197,7 @@ Quedan Poppins 400 y 700 (texto base, menú y títulos de tarjeta), Righteous (e
 - **Íconos de las tarjetas de proyecto:** los de HTML, CSS y JavaScript se mostraban a 25 × 22 aunque son cuadrados, porque el contenedor les recortaba el alto (Lighthouse lo marcó como «proporción incorrecta»; ya estaba así en el vanilla). Ahora conservan su proporción.
 - **Precarga:** un plugin pequeño en `vite.config.ts` agrega al HTML del build la precarga de las 4 fuentes y de la foto del hero, que el navegador solo descubría tarde (las fuentes las pide el CSS; la foto la pone React cuando ya ejecutó el JavaScript). La foto además pide prioridad alta (`fetchPriority="high"`). En desarrollo no hace nada, porque no hay archivos con hash que precargar.
 
-**Medición** (build de producción con `npm run preview`, perfil limpio de Chrome y caché desactivada; Lighthouse con la configuración de móvil por defecto, con red y CPU limitadas, y con la de escritorio):
+**Medición** (build de producción con `pnpm preview`, perfil limpio de Chrome y caché desactivada; Lighthouse con la configuración de móvil por defecto, con red y CPU limitadas, y con la de escritorio):
 
 | | Antes | Después |
 |---|---|---|
@@ -209,7 +214,7 @@ Qué cambio mueve cada cifra (lo medí quitando el plugin de precarga y la prior
 - **Las imágenes** bajan el peso de 985 a 246 KB y el LCP de 3,2 a 2,0 s.
 - **La precarga** quita el CLS (0,11 → 0): al cambiar la fuente de reserva por Righteous, el título del hero se reacomodaba. No mueve el LCP.
 - **El arreglo de proporción** sube las Buenas prácticas de 96 a 100.
-- **El SEO se queda en 92 por un falso positivo:** `vite preview` responde con el `index.html` a cualquier ruta, también a `/robots.txt`, y Lighthouse lo lee como un robots.txt inválido. En GitHub Pages esa ruta responde 404, que no penaliza; se confirma en la Fase 7 midiendo la URL pública.
+- **El SEO se queda en 92 por un falso positivo:** `vite preview` responde con el `index.html` a cualquier ruta, también a `/robots.txt`, y Lighthouse lo lee como un robots.txt inválido. En GitHub Pages esa ruta responde 404, que no penaliza; queda sin confirmar hasta medir una URL pública.
 - Lo que queda en rojo (JavaScript sin usar: 37 KB del paquete único, sobre todo React; la solicitud de CSS que bloquea el render, unos 150 ms; el tamaño de los íconos, porque un mismo archivo de 256 px sirve a la tarjeta de 64 px, al modal de 144 px y a pantallas densas) lo dejo así a propósito.
 
 **La meta de «menos de 10 archivos» no se cumple, y propongo cambiarla.** Hay 21 peticiones: 8 base (HTML, CSS, JS, 4 fuentes y favicon) y 13 imágenes. Chrome carga las imágenes `lazy` que están a menos de unos 1 250 px del borde de la pantalla y la página es corta, así que en escritorio casi todas se piden desde el principio (en móvil, 15 al cargar y 20 después de recorrerla). Bajar de 10 obligaría a pegar los íconos dentro del JavaScript o a quitar el lazy-loading, y con 246 KB y un LCP de 2 s no hay ganancia real. Propuesta: medir **peso y LCP** (menos de 300 KB y LCP por debajo de 2,5 s en móvil), que ya se cumplen. Queda como decisión abierta (ver la tabla de arriba).
@@ -223,108 +228,130 @@ Qué cambio mueve cada cifra (lo medí quitando el plugin de precarga y la prior
 
 ## Fase 6 · Animaciones con GSAP
 
+**Estado: hecha en el código.** Los commits están en **[commits-fase-6.md](commits-fase-6.md)**.
+
+> **Nota:** lo de abajo describe lo que se hizo en esta fase. La [Fase 7](#fase-7--rediseño-del-sitio) reemplazó `useSectionAnimations` por un hook por efecto y cambió los números de la medición.
+
 **Objetivo:** animaciones de entrada sin romper accesibilidad ni el scroll por anclas.
 
-**Trabajo:**
-- `npm install gsap @gsap/react` (los plugins de GSAP ya son gratuitos). `useGSAP` envuelve `gsap.context` y limpia al desmontar, también con el doble montaje de `StrictMode` en desarrollo.
-- `src/lib/gsap.ts`: registro único de plugins.
-- Reveals con ScrollTrigger en las secciones, SplitText solo en el `<h1>`.
-- Todo respeta `prefers-reduced-motion`.
-- ScrollSmoother queda fuera hasta decidirlo (ver puntos abiertos).
+**Qué se hizo:**
+- **Dependencias:** `gsap` 3.15 y `@gsap/react` 2.1. GSAP se publica con una licencia sin costo e incluye ScrollTrigger y SplitText. `pnpm audit` sigue en 0. El mismo commit pasa el proyecto de npm a pnpm (ver la tabla de decisiones).
+- **`src/lib/gsap.ts`:** registro único de `useGSAP`, ScrollTrigger y SplitText. El resto del código importa de ahí y nunca de `gsap` directamente.
+- **`src/hooks/useSectionAnimations.ts`**, que se usa desde `App.tsx` y **no toca el marcado de las secciones**:
+  - **El nombre del hero** (`<h1>`) entra letra por letra con SplitText (`yPercent` y `opacity`, con escalonado de 0,04 s). Al terminar, `split.revert()` devuelve el texto a su forma normal: queda un nodo de texto, sin divs por letra y sin el `aria-label` que SplitText agrega mientras dura.
+  - **El contenido de Habilidades, Proyectos y Hablemos** sube 40 px y se hace visible cuando cada bloque llega al 88 % de la pantalla (un `ScrollTrigger` por bloque, con `once: true`). El `<dialog>` del modal queda fuera.
+  - **La foto del hero no se anima**: es la imagen del LCP y animarla lo retrasaría.
+- **Movimiento reducido:** todo vive dentro de `gsap.matchMedia` con `(prefers-reduced-motion: no-preference)`. Con `reduce` no se crea nada y la página se ve completa desde el principio. Si el usuario cambia la preferencia con la página abierta, GSAP deshace o vuelve a crear las animaciones solo.
+- **Doble montaje de `StrictMode`:** `useGSAP` revierte el contexto al desmontar, así que en desarrollo no quedan letras duplicadas ni ScrollTriggers repetidos.
 
-### Commits
+**Decisiones de diseño:**
+- **Solo `opacity` y posición, nunca `visibility`.** Con `visibility: hidden` lo que aún no se reveló desaparece del árbol de accesibilidad, y un lector de pantalla, que no hace scroll, nunca lo encontraría. Con `opacity: 0` el contenido sigue disponible, y si se enfoca con el teclado el navegador hace scroll hasta él y se revela.
+- **`clearProps: 'all'` al terminar.** Los estilos en línea de GSAP pisarían el `transform` del hover de las tarjetas (`scale(1.05)`).
+- **Animación en `App`, no dentro de cada sección.** Los componentes siguen siendo marcado y datos. Cambiar o quitar las animaciones es tocar un solo hook.
+- **Animar los hijos de cada sección, no la sección.** El scrollspy observa las secciones con un `IntersectionObserver`; si se movieran con `transform`, su posición cambiaría mientras animan.
 
-```bash
-git add package.json package-lock.json
-git commit -m "build: instalo GSAP y su hook para React" -m "Agrego GSAP para las animaciones de entrada y el hook oficial para usarlo con React. Es la única librería de animación que voy a usar."
-```
+**ScrollSmoother: recomiendo no usarlo.** Reemplaza el scroll nativo por un contenedor movido con `transform`, y eso choca con lo que ya funciona bien: el menú fijo (`position: sticky`), las anclas con `scroll-margin-top`, el scrollspy y el scroll suave por CSS, que ya cubre «animar el salto entre secciones». Además suma peso a un presupuesto que está justo (ver abajo). Queda como decisión abierta en la tabla de arriba.
 
-```bash
-git add src/lib/gsap.ts
-git commit -m "feat: registro los plugins de GSAP en un solo lugar" -m "Registro ScrollTrigger y SplitText una sola vez y los importo desde ahí en los componentes que animan, así no se duplica el registro."
-```
+**Costo medido** (build de producción con `pnpm preview`, perfil limpio de Chrome y caché desactivada; Lighthouse con la configuración de móvil por defecto y la de escritorio):
 
-```bash
-git add src/components/sections src/App.tsx
-git commit -m "feat: animo la entrada de las secciones con ScrollTrigger" -m "Cada sección aparece al llegar a ella. Si el usuario tiene activado reducir movimiento, el contenido se muestra directo sin animar."
-```
+| | Fase 5 | Con GSAP |
+|---|---|---|
+| JavaScript (comprimido) | 74 KB | 122 KB |
+| Peso de la página (todo cargado) | 246 KB | **292 KB** |
+| Peticiones | 21 | 21 |
+| Lighthouse móvil: rendimiento | 99 | 98 |
+| LCP móvil | 2,1 s | 2,3 s |
+| CLS móvil | 0 | 0 |
+| Lighthouse escritorio: rendimiento | 100 | 100 |
+| Accesibilidad / Buenas prácticas | 100 / 100 | 100 / 100 |
 
-```bash
-git add src/components/sections/AboutSection.tsx
-git commit -m "feat: animo el título del hero con SplitText" -m "Usé SplitText solo en mi nombre, que es donde se nota. En el resto de la página no vale lo que cuesta cargarlo."
-```
+Sigue dentro del presupuesto que se propuso (menos de 300 KB y LCP por debajo de 2,5 s en móvil), pero con poco margen: **quedan unos 8 KB y 0,2 s**. Cualquier librería o imagen nueva obliga a decidir qué se sacrifica.
 
-**Verificación:** con `prefers-reduced-motion` activado no hay movimiento; el scrollspy y las anclas siguen funcionando; no hay tirones al hacer scroll.
-
----
-
-## Fase 7 · Despliegue en GitHub Pages
-
-**Objetivo:** el landing en producción como sitio estático en GitHub Pages, con las reglas de [security.md](security.md) que Pages permite.
-
-**Qué implica Pages con Vite:**
-- `npm run build` genera `dist/` con el HTML, un JS, un CSS y los assets. No hay servidor en producción.
-- No hay cabeceras HTTP propias: la CSP va en un `<meta>` dentro de `index.html` (ver [security.md](security.md#content-security-policy)). Vite no deja scripts en línea en el HTML construido (se confirma en el build real), así que `script-src 'self'` alcanza, sin hashes ni nonce.
-- La URL decide la ruta base. Como proyecto (`ingdave.github.io/Portfolio-v.2/`) hace falta `base: '/Portfolio-v.2/'` en `vite.config.ts`; en la raíz (repositorio `IngDave.github.io`) o con dominio propio, no. Las imágenes importadas y el favicon se ajustan solos; un archivo de `public/` referenciado desde código necesita `import.meta.env.BASE_URL`.
-- `npm run preview` sirve `dist/` respetando la ruta base, así que sirve para revisarlo en local.
-- El plugin de precarga de `vite.config.ts` arma sus `href` con la ruta base, así que sigue funcionando al cambiarla.
-
-**Pasos manuales (no son commits):**
-1. En el repositorio: Settings → Pages → Source: **GitHub Actions**.
-2. Activar **Enforce HTTPS**.
-3. Si se usa dominio propio, configurarlo en Pages y en el DNS.
-
-### Commits
-
-```bash
-git add vite.config.ts
-git commit -m "build: configuro la ruta base para GitHub Pages" -m "Pages sirve el sitio bajo el nombre del repositorio, así que Vite necesita una ruta base para que carguen los estilos, los scripts y las imágenes."
-```
-
-```bash
-git add .github/workflows/deploy.yml
-git commit -m "chore: agrego el workflow que publica en GitHub Pages" -m "Cada push a master compila el sitio y lo publica, así no subo la carpeta dist a mano. El workflow instala con npm ci y corre lint, typecheck y build antes de desplegar."
-```
-
-```bash
-git add index.html
-git commit -m "feat: agrego la CSP y la política de referrer como meta tags" -m "GitHub Pages no me deja poner cabeceras HTTP, así que la política va en etiquetas meta. Vite no deja scripts en línea, por eso me alcanza con script-src self. Directivas como frame-ancestors no funcionan por esta vía y lo dejé anotado en los docs."
-```
-
-Si el build real sí deja scripts en línea, el tercer commit cambia: se documenta la concesión (hashes o `'unsafe-inline'`) y se reescribe.
-
-### Verificación y cierre de la rama
-
-- `npm audit` sin hallazgos altos ni críticos y `npm run build` genera `dist/`.
-- `npm run preview` carga estilos, fuentes e imágenes bajo la ruta base.
-- Lighthouse sobre la URL pública: el SEO debería pasar de 92 a 100 (hoy lo baja el `/robots.txt` que devuelve `vite preview`; en Pages esa ruta da 404). Si no sube, se revisa.
-- Tras fusionar a `master`, el workflow termina en verde y la URL abre; los cuatro ítems del menú y el botón de LinkedIn funcionan; la consola no muestra errores ni violaciones de CSP.
-
-Recomendado: abre un Pull Request de `refactor/react` a `master` en GitHub y usa **Create a merge commit** para conservar los commits. Por terminal:
-
-```bash
-git switch master
-git merge --no-ff refactor/react -m "feat: migro el portafolio a React"
-git push origin master
-```
+**Verificación hecha:**
+- `lint`, `typecheck` y `build` sin errores, también en cada estado intermedio de los commits, encima de los 7 de la Fase 5.
+- En Chrome real, en producción y en desarrollo (con `StrictMode`):
+  - **Hero:** el `<h1>` se divide en 11 letras al cargar y, al terminar, vuelve a ser texto normal, sin `aria-label` ni estilos.
+  - **Secciones:** sin hacer scroll, los bloques de abajo están ocultos pero **ninguno con `visibility: hidden`**. Al llegar a cada sección se revelan y se limpian sus estilos en línea. El último bloque de Proyectos se revela al seguir bajando.
+  - **Hover:** el hover de las tarjetas sigue dando `scale(1.05)`.
+  - **Modal:** sigue funcionando, y el `<dialog>` queda sin estilos en línea.
+  - **Anclas:** el clic en «Proyectos» baja hasta la sección, la revela y la marca en el menú.
+  - **Teclado:** enfocar un botón que aún no se había visto lo revela.
+  - **Movimiento reducido** desde el inicio: nada dividido, nada oculto, ningún estilo en línea. Cambiando la preferencia con la página abierta, las animaciones se deshacen y se vuelven a crear.
+  - 0 peticiones a otros orígenes y 0 errores en consola.
+- **Con la CSP prevista** (`script-src 'self'; style-src 'self'; …`, la de [security.md](security.md#content-security-policy)) puesta como `<meta>`, el mismo recorrido funciona sin ninguna violación. El bundle no contiene `eval` ni `new Function`. Se puede usar tal cual, sin relajarla.
 
 ---
 
-## Fase 8 · Revisión final
+## Fase 7 · Rediseño del sitio
 
-Checklist de [security.md](security.md#antes-de-publicar-checklist) más:
+**Estado: hecha en el código.** Los commits y sus comandos están en **[commits-fase-6.md](commits-fase-6.md)**, junto con los de la Fase 6 y el cambio a pnpm, porque ninguna de las tres está commiteada todavía y tocan los mismos archivos.
 
-- [ ] Lighthouse (rendimiento, accesibilidad, buenas prácticas, SEO)
-- [ ] Recorrido completo en móvil y escritorio
-- [ ] `npm audit` y `npm run build` sin errores
-- [ ] `prefers-reduced-motion` y navegación solo con teclado
-- [ ] Enlace del CV y de los tres proyectos funcionando
-- [ ] La URL publicada carga estilos, fuentes e imágenes (sin 404 por la ruta base)
-- [ ] Network en la URL publicada: **cero peticiones a terceros** (solo `ingdave.github.io` o el dominio propio)
+**Objetivo:** rehacer la capa visual con la estructura, la tipografía a gran escala y las animaciones de [patricktischendorf.de](https://www.patricktischendorf.de/), con el contenido de este portafolio y en monocromo. Lo pidió el autor; lo que se reutiliza es la **idea** (qué hace cada efecto y cómo se organiza la página), no el código.
 
-Commit condicional, solo si `npm audit` o el repaso piden cambios:
+**Qué NO se copió, a propósito:** ningún archivo del sitio de referencia (Webflow, Barba, jQuery, el runtime de Webflow), ni sus imágenes, ni sus textos, ni su analítica (Pirsch), ni su fuente de pago. Cada comportamiento está escrito desde cero con GSAP y React; el texto es del portafolio.
 
-```bash
-git add package.json package-lock.json
-git commit -m "chore: actualizo dependencias tras revisar npm audit" -m "Subí las versiones que tenían avisos de seguridad y volví a compilar para confirmar que todo sigue funcionando."
-```
+**Qué se hizo:**
+- **Estructura nueva:**
+  - **Hero:** el título a pantalla completa, en tres líneas escalonadas («Ingeniero / de Software & / Web Developer»), con el botón «Hablemos».
+  - **Presentación:** saludo, roles que se escriben, resumen, «Ver currículum» y el retrato en un círculo con parallax.
+  - **Habilidades:** cuatro paneles en fila (40 / 20 / 20 / 20 %) que se ensanchan al pasar el cursor, tocar o enfocar con el teclado.
+  - **Proyectos:** filas con el número en contorno y el nombre en mayúsculas; una vista previa sigue al cursor.
+  - **Pie («Hablemos»):** invitación a escribir por LinkedIn, tres columnas de enlaces y «david tejada.» a todo el ancho.
+  - **Menú:** una píldora «menú +» arriba a la derecha que se despliega.
+  - **Pantalla de carga:** una pila de tarjetas (logos y foto) que cae y deja subir un telón.
+- **Los efectos** (tabla completa con su condición de uso en [design-system.md](design-system.md#movimiento)): título dividido en letras, letras y botones magnéticos, reveals al hacer scroll, parallax, paneles, vista previa de proyectos, punto del cursor, scroll suave y pantalla de carga. Cada uno es un hook en `src/hooks/` y todos respetan `prefers-reduced-motion`.
+- **Contenido:** `src/content/about.ts` (titular, saludo y resumen). **El texto del resumen lo escribí yo: revísalo y cámbialo por el tuyo.** `projects.ts`, `skills.ts` y `social.ts` perdieron los campos que solo servían al diseño anterior (`accent`, `iconSize`, `perRow`, `SocialId`).
+- **Se borró lo que ya no se usa:** `ContactSection`, `ProjectCard`, `SkillCard`, `ui/icons`, `useSectionAnimations`, todos los colores azules, rojos y de marca, la escala `fs-*` y las fuentes Poppins, Righteous y Genos.
+- **Una dependencia nueva:** `lenis` 1.3.30 (licencia MIT, pocos KB) para el scroll suave.
+- **Imágenes:** los íconos de tecnologías pasaron de 256 a 160 px (de 73 a 38 KB en total); ninguno se muestra a más de 144 px.
+- **`vite.config.ts`:** `assetsInlineLimit: 0`, porque por defecto Vite metía en el JavaScript, como base64, los íconos de menos de 4 KB y engordaba el único archivo que bloquea el primer pintado (130 → 141 KB comprimidos). El plugin de precarga solo precarga las fuentes.
+
+**Decisiones:**
+
+| Tema | Decisión | Por qué |
+|---|---|---|
+| Colores | Monocromo: seis grises, sin color de marca | Lo pidió el autor («algo minimalista en colores»). Tabla y contrastes en [design-system.md](design-system.md#paleta) |
+| Tipografía | **Inter Tight** 400 y 500 como relevo de **Artific** | Artific es de pago (Power Type Foundry): hace falta comprar su licencia web y aportar los `.woff2`. Cambiarla son dos archivos y una variable ([cómo](design-system.md#relevo-de-artific)) |
+| Pantalla de carga | Solo en la primera visita de cada sesión (`sessionStorage`, clave `portfolio-intro-played`) y nunca con movimiento reducido | Es un efecto de «presentación»: repetirla en cada recarga cansa. Dura unos 1,2 s |
+| Scroll suave | Lenis, no ScrollSmoother | Lenis solo suaviza la posición del scroll nativo: el menú, las anclas y el scrollspy siguen igual. ScrollSmoother lo reemplaza por un contenedor con `transform` (ver la [Fase 6](#fase-6--animaciones-con-gsap)) |
+| Contacto | Sigue sin formulario | Mismo motivo de siempre: sin servidor y LinkedIn no permite enviar a su bandeja desde una web |
+| Efectos tras el primer pintado | Reveals, parallax, paneles, vista previa, botones magnéticos, Lenis y cursor esperan un fotograma ([`useMotionReady`](../src/hooks/useMotionReady.ts)) | Montar todo antes del primer pintado alarga la tarea que pinta la pantalla de carga y el título. El TBT móvil quedó entre 10 y 60 ms según la corrida (antes de este cambio, 20–30 ms): el TBT varía mucho entre corridas, así que no es una ganancia que pueda prometer |
+
+**Medición** (build de producción con `pnpm preview`, Chrome limpio y sin caché; Lighthouse con la configuración de móvil por defecto, con red y CPU limitadas, y con la de escritorio):
+
+| | Fase 6 | Fase 7 |
+|---|---|---|
+| JavaScript (comprimido) | 122 KB | 130 KB |
+| Peso de la página (todo cargado) | 292 KB | **267 KB** |
+| Peticiones | 21 | **19** (HTML, CSS, JS, 2 fuentes, 13 imágenes y el favicon) |
+| Lighthouse móvil: rendimiento | 98 | 96–98 |
+| LCP móvil | 2,3 s | **2,3–2,8 s, según la corrida** |
+| CLS móvil | 0 | 0 |
+| Lighthouse escritorio: rendimiento | 100 | 100 (LCP 0,4 s) |
+| Accesibilidad / Buenas prácticas | 100 / 100 | 100 / 100 |
+| SEO | 92 | 92 (el mismo falso positivo del `robots.txt` de `vite preview`) |
+
+**El LCP móvil ya no cumple de forma estable el presupuesto de 2,5 s.** Lo que averigüé, en orden:
+1. En la primera visita el elemento del LCP es la foto de la pantalla de carga, no el título. Como la dibuja React, el navegador solo la descubre después de bajar y ejecutar el JavaScript.
+2. Chrome tomaba como candidato a LCP un segundo instante (a los ~800 ms, sin limitar): cuando la tarjeta terminaba de crecer o se movía un píxel, la foto «pasaba a ser más grande». Lighthouse escala ese instante con la red lenta y salían 2,6–2,8 s. **Arreglado:** la foto entra quieta y a su tamaño final, y solo se mueven las demás tarjetas. Ahora hay un único candidato, a los ~150 ms sin limitar.
+3. Lo que queda es el piso de esta arquitectura: HTML → JavaScript → React pinta la pantalla de carga → foto. **Quitando GSAP por completo del JavaScript inicial (80 KB comprimidos en vez de 130) el LCP simulado sigue en 2,5 s**, así que cargar GSAP de forma diferida ganaría 0,1–0,3 s a cambio de bastante complejidad: no lo hice. Precargar la foto en el HTML tampoco lo mejora (se estabiliza en 2,6 s) y le cuesta 25 KB a quien vuelve: tampoco.
+4. Lo que sí lo bajaría de verdad es que el primer pintado no dependa del JavaScript: **prerenderizar la página en el build** (que el HTML ya traiga la pantalla de carga y el título). Es una fase aparte y opcional; es la misma que ya contemplaba la fila «HTML vacío sin JavaScript» de la tabla de decisiones.
+
+El peso sí cumple (267 KB < 300 KB). En escritorio y en un móvil real el LCP está muy por debajo (0,4 s en escritorio).
+
+**Verificación hecha** (Chrome real, producción y desarrollo con `StrictMode`; scripts de prueba por CDP):
+- `lint`, `typecheck` y `build` sin errores.
+- **Hero:** 32 letras (el `aria-label` conserva el título completo) y, con ratón, las letras cercanas al cursor se estiran y se inclinan y vuelven a su sitio.
+- **Botones magnéticos:** se desplazan 18 px como máximo hacia el cursor y vuelven con rebote.
+- **Menú:** abre y cierra, Escape lo cierra y devuelve el foco al disparador, y un enlace baja hasta su sección con Lenis y queda marcado.
+- **Proyectos:** la vista previa desliza entre filas y se esconde al salir; el logo en línea solo se oculta con ratón y pantalla ancha.
+- **Habilidades:** los paneles se ensanchan con el cursor y con el foco del teclado; el modal abre y cierra con Escape.
+- **Pantalla de carga:** corre una sola vez por sesión (la segunda carga no la muestra); el scroll vuelve a funcionar al terminar.
+- **Movimiento reducido:** sin pantalla de carga, sin letras partidas, sin Lenis y sin cursor; todo visible, y cambiar la preferencia con la página abierta crea o deshace los efectos sin errores.
+- Móvil (320, 375, 412 y 768 px): sin scroll horizontal. Solo se contacta el propio origen y no hay errores en consola.
+
+**Puntos abiertos de esta fase:**
+- **Artific:** si quieres la fuente de verdad, hay que comprar la licencia web y pasarme los `.woff2` (solo pesos 400 y 500).
+- **Texto de `about.ts`:** es mío; cámbialo por el tuyo.
+- **Presupuesto de LCP:** decidir entre aceptar 2,3–2,8 s en laboratorio, o abrir una fase de prerenderizado.
+- **Menciones históricas de npm** en los docs de las fases anteriores: se pueden purgar del todo si lo prefieres.

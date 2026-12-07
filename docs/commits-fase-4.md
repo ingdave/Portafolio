@@ -11,7 +11,7 @@ Las cuatro secciones del landing en React, con paridad respecto a la versión va
    - Borrados (` D`): todo lo que había en `public/projects/`, `public/technologies/` y `public/social/` (24 archivos).
    - Modificados: `src/App.tsx`, `src/content/navigation.ts`, `src/styles/globals.css` y varios docs.
    - Sin versionar: `src/assets/projects/`, `src/assets/technologies/`, `src/assets/social/`, `src/components/{projects,sections,skills,ui}/`, `src/content/{projects,roles,skills,social}.ts`, `src/hooks/usePrefersReducedMotion.ts` y `docs/commits-fase-4.md`.
-3. **Comprueba:** `npm run lint`, `npm run typecheck` y `npm run build` pasan sin errores.
+3. **Comprueba:** `pnpm lint`, `pnpm typecheck` y `pnpm build` pasan sin errores.
 
 **Sobre las imágenes:** las moví con un `mv` normal y no con `git mv`, para no dejar nada en el área de preparación sin que tú lo hayas pedido. Da igual: Git no guarda los movimientos, los detecta al comparar el contenido. Con el `git add -A` del primer commit aparecen como renombrados (`git status` los muestra como `R`).
 
@@ -83,8 +83,8 @@ git push
 
 ## Qué verifiqué
 
-- `npm run lint`, `npm run typecheck` y `npm run build`, sin errores. Probé también **cada estado intermedio** (después de cada uno de los siete primeros commits) en una copia limpia: los siete compilan y pasan lint y tipos.
-- En Chrome real con `npm run dev`:
+- `pnpm lint`, `pnpm typecheck` y `pnpm build`, sin errores. Probé también **cada estado intermedio** (después de cada uno de los siete primeros commits) en una copia limpia: los siete compilan y pasan lint y tipos.
+- En Chrome real con `pnpm dev`:
   - **Estructura:** 4 secciones con su `aria-labelledby`, un solo `<h1>` (el nombre), 9 botones de tecnología, 3 tarjetas de proyecto y un solo `<dialog>`.
   - **Enlaces e imágenes:** los 7 enlaces externos tienen `target="_blank"` y `rel="noopener noreferrer"`. Las 22 imágenes tienen `alt` y medidas, ninguna está rota, y 21 son `lazy` (la foto del hero no).
   - **Typewriter:** rota los 5 roles y conserva el prefijo común («Programador »). Con `prefers-reduced-motion` se queda en «Ingeniero de Software» y el scroll deja de ser suave.
@@ -103,9 +103,9 @@ git push
 
 ## Qué mirar tú
 
-- `npm run dev`, recorre la página y abre varios modales. Prueba Escape y el clic fuera.
+- `pnpm dev`, recorre la página y abre varios modales. Prueba Escape y el clic fuera.
 - Mira el typewriter unos segundos: debe escribir y borrar solo la parte que cambia.
-- Para comparar con el vanilla lado a lado: `git worktree add ../portfolio-vanilla master`, `npm install` allí y `npm run dev -- --port 5174`.
+- Para comparar con el vanilla lado a lado: `git worktree add ../portfolio-vanilla master`, `pnpm install` allí y `pnpm dev --port 5174`.
 
 ## Si algo sale mal
 

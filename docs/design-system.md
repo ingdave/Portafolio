@@ -1,49 +1,23 @@
 # Sistema de diseño
 
-Fuente de verdad en código: bloque `@theme` de [`src/styles/globals.css`](../src/styles/globals.css). Este documento explica **para qué** sirve cada token; el CSS define **cuánto** vale.
+Fuente de verdad en código: bloque `@theme static` de [`src/styles/globals.css`](../src/styles/globals.css). Este documento explica **para qué** sirve cada token; el CSS define **cuánto** vale.
+
+La estructura, la tipografía a gran escala y el catálogo de movimientos se inspiran en el sitio de Patrick Tischendorf ([patricktischendorf.de](https://www.patricktischendorf.de/)), por decisión del autor. Todo el código, los textos y las imágenes son propios: del sitio de referencia no se copió ningún archivo, ni su JavaScript, ni sus imágenes, ni sus textos, ni sus analíticas.
 
 ## Paleta
 
-Siete colores base (primitivos). No se agregan colores nuevos sin actualizar esta tabla.
+Seis grises neutros. **No hay ningún color de marca**: el sitio es monocromo a propósito (ver [decisiones del rediseño](migration-plan.md#fase-7--rediseño-del-sitio)). No se agregan colores nuevos sin actualizar esta tabla.
 
 | Token | Hex | Rol |
 |---|---|---|
-| `--color-bg` | `#032167` | Fondo principal de la página |
-| `--color-surface` | `#D9D9D9` | Fondos secundarios: tarjetas y paneles |
-| `--color-text` | `#FFFFFF` | Texto y botones sobre fondo oscuro |
-| `--color-shadow-deep` | `#10151B` | Sombra principal (la más oscura). También es el color de texto sobre `surface` |
-| `--color-shadow-mid` | `#364754` | Sombra de tono medio: hover, bordes suaves, separadores |
-| `--color-shadow-secondary` | `#06326D` | Sombra secundaria: resplandor del fondo, estado activo del menú |
-| `--color-action` | `#D91013` | Botones de acción importante |
+| `--color-canvas` | `#FFFFFF` | Hero, panel del modal y botón sobre fondo oscuro |
+| `--color-paper` | `#F7F7F7` | Fondo de la página |
+| `--color-ink` | `#212121` | Texto, botones, pie de página, menú y pantalla de carga |
+| `--color-muted` | `#666666` | Texto secundario (etiquetas, descripciones) |
+| `--color-line` | `#DCDCDC` | Filetes, números en contorno y fondo del retrato mientras carga |
+| `--color-on-ink-muted` | `#B0B0B0` | Texto secundario sobre `ink` |
 
-> La paleta original pedía `FFFFF` (5 efes) para texto y botones; se interpretó como `#FFFFFF`. Si era otro valor, se corrige aquí y en `globals.css`.
-
-Los dos colores de "sombras" (`#10151B` y `#364754`) se nombran por **tono** (`deep` / `mid`) y no por jerarquía, para no asumir cuál es el principal. Si aparece una regla clara de cuándo usar cada uno, se documenta aquí.
-
-### Tokens semánticos
-
-Los componentes no usan los primitivos directamente cuando existe un alias con intención. Así cambiar el aspecto de, por ejemplo, el menú activo es un cambio en un solo lugar.
-
-| Semántico | Apunta a | Uso |
-|---|---|---|
-| `--color-on-surface` | `shadow-deep` | Texto sobre `surface` |
-| `--color-nav-bg` | `shadow-deep` (con alpha) | Barra del menú |
-| `--color-nav-hover` | `shadow-mid` | Hover de un ítem del menú |
-| `--color-nav-active` | `shadow-secondary` | Ítem activo del menú |
-| `--color-action-hover` | `action` mezclado con negro | Hover/active de botones de acción |
-
-Los estados derivados (hover, active, disabled) se calculan con `color-mix()` a partir de un primitivo; no se introducen hex nuevos.
-
-## Reglas de uso
-
-- **Fondo de página:** `bg`, con un resplandor radial de `shadow-secondary` arriba para dar profundidad. Sin degradados lineales de otros colores.
-- **Superficies (`surface`):** llevan texto `on-surface`. Nunca texto blanco.
-- **Texto blanco** sobre `bg`, `shadow-*` y `action`.
-- **Botón de acción** (`.btn-action`): fondo `action`, texto `text`, sombra inferior `shadow-deep`. Máximo **un** CTA principal visible por sección.
-- **Botón secundario y enlaces:** fondo `shadow-secondary`, texto `text`. Nunca rojo. Hoy el landing no tiene ninguno.
-- **Sombras** (utilidades `shadow-card`, `shadow-raised`): se construyen con `shadow-deep` y `shadow-secondary`. No se escribe un `box-shadow` con color suelto.
-- **Colores de marca de terceros** (HTML5 naranja, LinkedIn azul, etc.): solo dentro de los modales de tecnología y de los hover de iconos sociales. Son datos de la tecnología, no parte de la paleta; viven en `--color-brand-*` y `--color-modal-*`.
-- **Color de acento por proyecto** (cabecera de cada tarjeta de proyecto): identifica al proyecto, no a la marca. Se mantiene como `data-accent` y no puede usarse para botones.
+Los estados derivados (hover, activo, overlay) se calculan con `color-mix()` a partir de un primitivo; no se escriben hex nuevos.
 
 ## Contraste
 
@@ -51,49 +25,103 @@ Ratios calculados con la fórmula WCAG 2.x. AA exige 4.5:1 en texto normal, 3:1 
 
 | Combinación | Ratio | Veredicto |
 |---|---|---|
-| Blanco sobre `bg` | 14.82 | ✅ AAA |
-| Blanco sobre `shadow-deep` | 18.34 | ✅ AAA |
-| Blanco sobre `shadow-secondary` | 12.46 | ✅ AAA |
-| Blanco sobre `shadow-mid` | 9.61 | ✅ AAA |
-| Blanco sobre `action` | 5.21 | ✅ AA (texto normal) |
-| `shadow-deep` sobre `surface` | 12.99 | ✅ AAA |
-| **Blanco sobre `surface`** | **1.41** | ❌ **Prohibido** |
-| `action` sobre `bg` (borde del botón) | 2.85 | ⚠️ Bajo 3:1 |
-| `action` sobre `surface` | 3.69 | ✅ Componente UI |
+| `ink` sobre `canvas` | 16.10 | ✅ AAA |
+| `ink` sobre `paper` | 15.03 | ✅ AAA |
+| `muted` sobre `canvas` | 5.74 | ✅ AA |
+| `muted` sobre `paper` | 5.36 | ✅ AA |
+| `canvas` sobre `ink` (botones, pie, menú) | 16.10 | ✅ AAA |
+| `on-ink-muted` sobre `ink` | 7.42 | ✅ AAA |
+| Botón `ink` en hover (`#494949`) con texto `canvas` | 9.00 | ✅ AAA |
+| Botón `canvas` en hover (`#D7D7D7`) con texto `ink` | 11.19 | ✅ AAA |
+| `line` sobre `paper` | 1.28 | ⚠️ Solo decorativo |
 
-**Consecuencia práctica:** un botón rojo sobre el fondo azul no se distingue lo suficiente por color solo (2.85). Todo `.btn-action` sobre `bg` lleva además sombra inferior (`shadow-deep`) y el texto blanco es lo que lo hace legible. No quitar la sombra.
+**Consecuencia práctica:** `line` nunca lleva texto que importe (los números en contorno de los proyectos son decoración con `aria-hidden`; el contenido accesible va en `ink` o `muted`). Para texto secundario usa `muted`, no `line`.
+
+## Reglas de uso
+
+- **Fondo de página:** `paper`. El hero y el panel del modal van en `canvas`, para que el título destaque.
+- **Zonas oscuras** (pie, menú abierto, pantalla de carga): fondo `ink` y texto `canvas` / `on-ink-muted`. Dentro de ellas el anillo de foco pasa a `canvas` (variable `--focus`).
+- **Botón** (`.btn`): píldora `ink` con texto `canvas`. Sobre fondo oscuro, `.btn--light` invierte los colores. No hay un botón «de acción» de otro color.
+- **Imágenes:** los íconos de tecnologías y el retrato se muestran en escala de grises (`filter: grayscale(1)`) y recuperan su color al pasar el cursor o al enfocarlos. Es la única fuente de color de la página y solo aparece como respuesta del usuario.
+- **Sombras:** no hay sombras difusas. La jerarquía se logra con filetes (`line`), tamaño y espacio; las tarjetas flotantes (pantalla de carga y vista previa de proyectos) llevan solo un anillo de 1 px en `line` (`box-shadow: 0 0 0 1px`).
 
 ## Tipografía
 
-Las fuentes que se cargan (cuatro archivos `.woff2`, unos 42 KB, subconjunto latino):
+Una sola familia, en dos pesos (dos archivos `.woff2`, 44.6 KB, subconjunto latino):
 
 | Rol | Fuente | Dónde se usa |
 |---|---|---|
-| Texto base | Poppins 400 y 700 | Todo el texto corrido y los botones |
-| Menú | Poppins 700 | Navegación |
-| Nombre | Righteous 400 | `<h1>` del hero |
-| Títulos | Genos 400 | Títulos de sección y de tarjeta de habilidades |
-| Saludo | Genos 400 | «hola, soy» |
-| Tarjetas de proyecto | Poppins 700 | Nombre de cada proyecto |
-| Typewriter | Monoespaciada del sistema (`font-mono`) | No se descarga nada |
+| Todo el texto | **Inter Tight** 400 | Texto corrido, títulos, números |
+| Énfasis | **Inter Tight** 500 | Botones, menú, nombre de cada tecnología, marca «david tejada.» |
 
-Escala responsiva: clases `fs-xs … fs-xxl` (crecen en `768 / 992 / 1200 px`). Se usan estas clases, no `text-[..px]` sueltos.
+### Relevo de Artific
 
+El sitio de referencia usa **Artific** (Power Type Foundry), una fuente **de pago**: no se puede incluir sin comprar su licencia web. Mientras tanto se usa Inter Tight (licencia SIL OFL, redistribuible), de proporciones parecidas, como relevo. Para cambiarla:
+
+1. Compra la licencia web de Artific (peso Regular y Medium: son los únicos que se usan) y exporta los `.woff2` del subconjunto latino que incluya el proveedor.
+2. Cópialos a `src/assets/fonts/` junto con el texto de la licencia en `licenses/` (si el proveedor no pide incluirlo, guarda al menos el comprobante de compra fuera del repositorio).
+3. En `globals.css` cambia `src` y `font-family` de los dos `@font-face` y el valor de `--font-sans` en `@theme`.
+4. Borra los dos archivos de Inter Tight y `licenses/inter-tight-OFL.txt`. La plantilla de precarga (`vite.config.ts`) detecta sola los `.woff2` que haya.
+5. Revisa el título del hero: Artific es más ancha que Inter Tight y `.type-display` podría necesitar un `clamp()` algo menor.
+
+### Escala
+
+Clases fluidas (`clamp()`): crecen con el ancho de la pantalla, sin saltos. Se usan estas clases, no `text-[..px]` sueltos.
+
+| Clase | Tamaño | Dónde |
+|---|---|---|
+| `.type-display` | 52 → 160 px | Título del hero |
+| `.type-title` | 40 → 128 px (mayúsculas) | Nombre de cada proyecto |
+| `.type-heading` | 28 → 44 px | Saludo, títulos de modal |
+| `.type-lead` | 20 → 28 px | Resumen, rol que se escribe |
+| `.type-body` | 16 px | Texto corrido |
+| `.type-label` | 14 px, `muted` | Etiquetas de sección |
+| `.outline-number` | 56 → 160 px, solo contorno `line` | Número de cada proyecto (decorativo) |
+
+El «david tejada.» gigante del pie tiene su propio tamaño (`.footer-giant`, hasta 15.2 vw) porque debe ocupar el ancho exacto de la pantalla.
 ### Autoalojamiento (regla)
 
 Las fuentes **no se piden a ningún proveedor**: ni Google Fonts, ni CDN, ni `@import` externos. Se descargan una vez como `.woff2`, se guardan en `src/assets/fonts/` con su licencia en `licenses/` y se declaran con `@font-face` y `font-display: swap`. Motivo: cada petición a un proveedor le entrega la IP del visitante (ver [Privacidad](security.md#privacidad-cero-terceros-al-cargar)), y además controlamos el presupuesto de carga.
 
 **Cómo agregar una fuente**
-1. Conseguir el `.woff2` del subconjunto latino de una fuente cuya licencia permita redistribuirla (las de Google Fonts son SIL OFL). Los paquetes `@fontsource/<familia>` de npm traen los archivos y la licencia: `npm pack @fontsource/<familia>`, extraer y copiar el archivo `files/<familia>-latin-<peso>-normal.woff2` sin instalar el paquete.
+1. Conseguir el `.woff2` del subconjunto latino de una fuente cuya licencia permita redistribuirla (las de Google Fonts son SIL OFL). Los paquetes `@fontsource/<familia>` del registro público traen los archivos y la licencia: `pnpm pack @fontsource/<familia>`, extraer y copiar el archivo `files/<familia>-latin-<peso>-normal.woff2` sin instalar el paquete.
 2. Copiarlo a `src/assets/fonts/` y su `LICENSE` a `src/assets/fonts/licenses/<familia>-OFL.txt`.
 3. Declarar el `@font-face` en `globals.css` y la variable `--font-…` en `@theme`.
 4. Solo el subconjunto `latin` (cubre acentos, ñ, ¿ y ¡). Agregar `latin-ext` solo si el contenido lo necesita.
 
-**Presupuesto:** son 4 archivos desde la Fase 2 del [plan](migration-plan.md#fase-2--consolidar-las-fuentes) (antes 7: Lexend, Gluten y Noto Serif cada una para un solo texto). Antes de sumar una familia, comprueba si Poppins, Righteous o Genos ya resuelven ese texto. Righteous y Genos solo existen en peso 400: no les pidas negrita (el navegador la inventaría).
+**Presupuesto:** dos archivos. Antes de sumar una familia o un peso, comprueba si Inter Tight 400/500 ya resuelve ese texto. No pidas negrita (`font-bold`): no está cargada y el navegador la inventaría.
 
-## Espaciado, radios y movimiento
+## Espaciado y radios
 
-- **Radios:** `--radius-brand` (14px, contenedores), `--radius-card` (25px), `--radius-card-inner` (15px), `--radius-nav` (10px), `--radius-nav-pill` (25px). No inventar radios.
-- **Espaciado:** escala de Tailwind (`gap-4`, `py-8`, …). Sin márgenes en `px` arbitrarios.
-- **Movimiento:** transiciones de 200–400 ms con `ease`; toda animación no esencial se desactiva con `prefers-reduced-motion: reduce`.
-- **Foco:** `outline` visible de 2 px en `text` con offset de 2 px sobre fondos oscuros; en `surface` el contorno va en `shadow-secondary`.
+- **Ancho de página:** `.page-width` (hasta 1160 px de contenido, con 20 px de margen mínimo). `--edge` es el margen de lo que va pegado al borde de la pantalla (marca, menú, botón del hero).
+- **Secciones:** `.section-pad` (64 → 128 px de relleno vertical) y `.section-head` (etiqueta pequeña con un filete debajo).
+- **Radios:** `--radius-pill` (botones y menú), `--radius-panel` (panel del modal). El retrato es un círculo. No inventar radios.
+- **Espaciado:** escala de Tailwind (`gap-4`, `mt-10`, …) o los `clamp()` de las clases de arriba. Sin márgenes en `px` arbitrarios.
+
+## Movimiento
+
+Todo el movimiento se hace con GSAP (y Lenis para el scroll). Reglas generales:
+
+- Solo se animan `transform` y `opacity` (y `grid-template-columns` en los paneles de habilidades). Nunca `visibility`: lo que aún no se reveló sigue en el árbol de accesibilidad y se puede leer y enfocar sin hacer scroll.
+- Cada efecto vive en su propio hook (`src/hooks/`) dentro de `gsap.matchMedia()`, que lo crea y lo deshace solo si cambia la preferencia del usuario con la página abierta.
+- **Con `prefers-reduced-motion: reduce` no corre ninguno:** sin pantalla de carga, sin scroll suave, sin título partido, sin cursor, sin reveals. La página se ve completa desde el principio y cada fila de proyecto muestra su logo en línea.
+- Los efectos de puntero (letras y botones magnéticos, vista previa de proyectos, cursor) solo corren con ratón (`(hover: hover) and (pointer: fine)`) y en pantalla ancha. En táctil no se activan.
+- Los efectos que no hacen falta para el primer pintado esperan a que se pinte el primer fotograma ([`useMotionReady`](../src/hooks/useMotionReady.ts)): la pantalla de carga y el título van primero.
+
+| Efecto | Hook / componente | Condición | Detalle |
+|---|---|---|---|
+| Pantalla de carga | `IntroLoader` | Primera visita de la sesión, sin movimiento reducido | Pila de tarjetas (logos y foto), caída y telón que sube; ~1.2 s; bloquea el scroll mientras corre |
+| Scroll suave | `useSmoothScroll` | Movimiento permitido | Lenis (`duration 1.2`), enganchado al reloj de GSAP; resuelve las anclas `#id` |
+| Título del hero | `useHeroTitle` | Movimiento permitido | SplitText en letras que suben una a una cuando termina la carga |
+| Letras magnéticas | `lib/magneticLetters` | Ratón | Las letras cercanas al cursor se acercan, se estiran y se inclinan |
+| Aparición al hacer scroll | `useReveal` | Movimiento permitido | Todo `[data-reveal]` sube 36 px y aparece (ScrollTrigger, una sola vez) |
+| Botones magnéticos | `useMagneticButtons` | Ratón | Todo `[data-magnetic]` se acerca al cursor (máx. 18 px) y vuelve con rebote |
+| Parallax del retrato | `useParallax` | Pantalla ancha y movimiento | ±10 % de desplazamiento mientras cruza la pantalla |
+| Paneles de habilidades | `useSkillPanels` | Pantalla ancha | El panel activo ocupa el doble; se activa con hover, toque o foco de teclado |
+| Vista previa de proyectos | `useProjectFollower` | Ratón, pantalla ancha y movimiento | Una caja sigue al cursor y desliza la imagen de cada fila |
+| Punto del cursor | `CursorDot` | Ratón y movimiento | Punto con retraso; se convierte en anillo sobre enlaces y se esconde sobre la lista de proyectos |
+| Menú que se despliega | `MorphMenu` | Siempre (transición CSS) | Píldora que se ensancha; con movimiento reducido la transición se acorta a cero |
+
+## Foco
+
+`outline` visible de 2 px y 3 px de separación. El color lo da `--focus`: `ink` por defecto y `canvas` dentro de las zonas oscuras (menú abierto, pie, pantalla de carga).

@@ -4,23 +4,23 @@ Qué patrones se usan, dónde, y cuáles se evitan a propósito. El criterio: es
 
 ## Patrones de UI
 
-### Tokens en capas (primitivo → semántico → componente)
+### Tokens + clases por rol
 ```
---color-surface (primitivo)  →  --color-on-surface (semántico)  →  .project-card (componente)
+--color-ink (token en @theme)  →  .btn, .morph-menu, .site-footer (clases de componente)
 ```
-Los componentes consumen tokens semánticos; los semánticos apuntan a primitivos. Un rediseño toca la capa de tokens, no cada componente. Ver [design-system.md](design-system.md).
+Seis tokens de color en `@theme static`; las clases de componente los consumen con `var(--color-…)` y derivan los estados (hover, overlay) con `color-mix()`. Con una paleta monocroma no hacen falta tokens semánticos intermedios: si algún día hay temas, se agregan entonces. Un rediseño toca los tokens y las clases, no cada componente. Ver [design-system.md](design-system.md).
 
 ### Landing de scroll con anclas
 Una página, secciones con `id`, menú de enlaces y *scrollspy* con `IntersectionObserver`. El estado "sección actual" vive en `aria-current`, no en una clase. Ver [landing.md](landing.md).
 
-### Variantes por atributo, no por clase por instancia
-Las tarjetas de proyecto se diferencian con `data-accent="cluck|encrypt|ghost"` que fija una custom property (`--accent`); el CSS de la tarjeta es único. Agregar un proyecto no exige CSS nuevo.
+### Marcadores `data-*` para enganchar comportamiento
+El marcado declara qué es cada cosa (`data-reveal`, `data-magnetic`, `data-skill-panel`, `data-project-row`, `data-parallax`) y cada hook busca esos marcadores dentro de su alcance. Agregar un proyecto o una habilidad no toca ningún hook, y el hook no necesita conocer la estructura de las secciones.
 
 ### Estado vacío explícito
 Cuando falta contenido (p. ej. muestras de código), se muestra un bloque vacío diseñado, no se oculta la sección ni se rellena con texto inventado.
 
 ### Mejora progresiva (acotada)
-Al ser React en el cliente, el HTML llega vacío y el contenido depende de JavaScript. Lo que sí se conserva: el menú navega por anclas nativas, el scroll suave es CSS, el modal es `<dialog>` nativo y el primer rol del typewriter es el valor inicial. `index.html` lleva `<title>`, descripción y un `<noscript>` estáticos.
+Al ser React en el cliente, el HTML llega vacío y el contenido depende de JavaScript. Lo que sí se conserva: el menú navega por anclas nativas (Lenis solo suaviza el recorrido), el modal es `<dialog>` nativo y el primer rol del typewriter es el valor inicial. `index.html` lleva `<title>`, descripción y un `<noscript>` estáticos.
 
 ## Patrones de código
 
@@ -36,8 +36,11 @@ Roles, redes, tecnologías y proyectos viven como datos tipados en `src/content/
 ### Una sola fuente por dato
 Un dato (una URL, un nombre de proyecto) se escribe una vez en `src/content/` y se reutiliza. Si aparece copiado en dos sitios, se extrae.
 
-### Contexto de animación con limpieza (GSAP)
-Toda animación se crea con `useGSAP` (que envuelve `gsap.context`) y se revierte al desmontar el componente. Evita ScrollTriggers duplicados cuando React remonta en desarrollo.
+### Un efecto = un hook, con limpieza (GSAP)
+Cada efecto de movimiento es un hook con `useGSAP` (que envuelve `gsap.context`) y `gsap.matchMedia`: se revierte al desmontar y se crea o se deshace solo si cambia la preferencia del usuario. Evita ScrollTriggers y letras duplicadas cuando React remonta en desarrollo. Los efectos de toda la página se enganchan desde `App` (`useSmoothScroll`, `useReveal`, `useMagneticButtons`) y los de una sección, desde su componente (`useHeroTitle`, `useParallax`, `useSkillPanels`, `useProjectFollower`). Los que no hacen falta para el primer pintado esperan a `useMotionReady`.
+
+### Una condición, dos lugares
+Qué efectos corren según el dispositivo (`MOTION_OK`, `FINE_POINTER`, `DESKTOP`, `POINTER_EFFECTS`) está en [`src/lib/media.ts`](../src/lib/media.ts). Cuando el CSS necesita la misma condición (por ejemplo, ocultar el logo en línea de cada proyecto cuando hay vista previa), se copia con un comentario que lo avisa: si una cambia, cambia la otra.
 
 ## Se evitan a propósito
 
@@ -48,5 +51,6 @@ Toda animación se crea con `useGSAP` (que envuelve `gsap.context`) y se reviert
 | Estado global / store (Redux, etc.) | No hay estado compartido complejo; el estado vive en el componente |
 | Herencia de clases | Sin jerarquías que lo justifiquen; composición basta |
 | Frameworks CSS de componentes (Bootstrap) | Ya se migró fuera; Tailwind + tokens cubre el caso |
+| Librerías que reemplazan el scroll nativo (ScrollSmoother) | Chocan con el menú fijo, las anclas y el scrollspy. Lenis solo suaviza la posición del scroll nativo |
 | CSS-in-JS | Duplica la fuente de tokens y suma JS al bundle |
 | Abstracciones "por si acaso" | Se generaliza al segundo caso real, no al primero |

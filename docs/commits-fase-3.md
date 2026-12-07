@@ -10,7 +10,7 @@ El header con el menú anclado y el scrollspy, ya en React: un hook, la lista de
 2. **Estado esperado** de `git status --short`:
    - Modificados: `src/App.tsx` y los docs (`docs/README.md`, `docs/conventions.md`, `docs/migration-plan.md`).
    - Sin versionar: `src/hooks/`, `src/content/`, `src/components/` y `docs/commits-fase-3.md`.
-3. **Comprueba:** `npm run lint`, `npm run typecheck` y `npm run build` pasan sin errores.
+3. **Comprueba:** `pnpm lint`, `pnpm typecheck` y `pnpm build` pasan sin errores.
 
 ## Los 3 commits
 
@@ -47,8 +47,8 @@ git push
 
 ## Qué verifiqué
 
-- `npm run lint`, `npm run typecheck` y `npm run build`, sin errores.
-- En Chrome real con `npm run dev`:
+- `pnpm lint`, `pnpm typecheck` y `pnpm build`, sin errores.
+- En Chrome real con `pnpm dev`:
   - Al cargar, el ítem activo es «Acerca de mí», y solo hay uno a la vez.
   - Al hacer clic en cada enlace la página baja con scroll suave y se activa la sección correcta. Con «Hablemos» también, aunque esa sección no llega a quedar arriba del todo por ser la última.
   - Al recorrer la página a mano, el ítem cambia al cruzar cada sección por el centro de la pantalla.
@@ -59,7 +59,7 @@ git push
 
 ## Qué mirar tú
 
-- `npm run dev`, abre el sitio y haz scroll: el menú debe marcar cada sección al pasar por el centro.
+- `pnpm dev`, abre el sitio y haz scroll: el menú debe marcar cada sección al pasar por el centro.
 - Pulsa cada enlace del menú, y también con el teclado (Tab y Enter): el foco se ve con el contorno blanco de siempre.
 - Compara con la versión vanilla si quieres: `git show master:index.html` tiene su marcado.
 

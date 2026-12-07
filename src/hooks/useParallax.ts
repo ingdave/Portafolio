@@ -4,10 +4,9 @@ import { DESKTOP, MOTION_OK } from '../lib/media.ts';
 import { useMotionReady } from './useMotionReady.ts';
 
 /**
- * Parallax de las imágenes: cada `[data-parallax]` dentro de `scope` se desplaza entre -10 % y +10 % de su
- * alto mientras su marco (`[data-parallax-frame]`) cruza la pantalla, sin pasar de lo que el marco recorta.
- * Solo en pantalla ancha y con movimiento permitido. La imagen ya viene ampliada por CSS (`.portrait img`)
- * para que el marco siempre quede lleno.
+ * Parallax: cada `[data-parallax]` dentro de `scope` flota entre -10 % y +10 % de su alto mientras su marco
+ * (`[data-parallax-frame]`) cruza la pantalla. Se mueve el elemento entero, no una imagen dentro de un
+ * recorte, así la foto del retrato se ve completa. Solo en pantalla ancha y con movimiento permitido.
  */
 export function useParallax(scope: RefObject<HTMLElement | null>) {
   const ready = useMotionReady();

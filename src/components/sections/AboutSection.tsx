@@ -1,20 +1,26 @@
 import { Fragment, useRef } from 'react';
-import { ExternalLink } from '../ui/ExternalLink.tsx';
+import { ScrollCue } from '../ui/ScrollCue.tsx';
 import { Typewriter } from '../ui/Typewriter.tsx';
 import { ABOUT } from '../../content/about.ts';
 import { SECTION_ID } from '../../content/navigation.ts';
 import { ROLES } from '../../content/roles.ts';
-import { PROFILE, RESUME_URL } from '../../content/social.ts';
+import { PROFILE } from '../../content/social.ts';
 import { useHeroTitle } from '../../hooks/useHeroTitle.ts';
 import { useParallax } from '../../hooks/useParallax.ts';
+import { usePortraitMorph } from '../../hooks/usePortraitMorph.ts';
+import { useScrollCue } from '../../hooks/useScrollCue.ts';
 
 const TITLE_ID = `${SECTION_ID.about}-titulo`;
+/** Destino de la señal de scroll: la presentación, justo debajo del hero (no es una sección del menú). */
+const INTRO_ID = 'presentacion';
 
 /** El hero con el título a pantalla completa y, debajo, la presentación con el retrato. */
 export function AboutSection({ introReady }: { introReady: boolean }) {
   const sectionRef = useRef<HTMLElement>(null);
   useHeroTitle(sectionRef, introReady);
   useParallax(sectionRef);
+  usePortraitMorph(sectionRef);
+  useScrollCue(sectionRef, introReady);
 
   return (
     <section id={SECTION_ID.about} ref={sectionRef} aria-labelledby={TITLE_ID}>
@@ -30,28 +36,37 @@ export function AboutSection({ introReady }: { introReady: boolean }) {
         <a href={`#${SECTION_ID.contact}`} className="btn hero-cta" data-magnetic>
           Hablemos
         </a>
+        <ScrollCue href={`#${INTRO_ID}`} />
       </div>
 
-      <div className="intro">
+      <div id={INTRO_ID} className="intro">
         <div className="page-width intro-grid">
           <div data-reveal>
             <p className="type-heading">{ABOUT.greeting}</p>
             <Typewriter roles={ROLES} className="type-lead mt-2 min-h-[1.4em] text-muted" />
             <p className="type-lead mt-10 max-w-xl">{ABOUT.summary}</p>
-            <ExternalLink href={RESUME_URL} className="btn mt-10" data-magnetic>
-              Ver currículum
-            </ExternalLink>
+            {/* Todavía sin enlace: cuando haya un archivo, se vuelve un <a href download>. */}
+            <button type="button" className="btn mt-10" data-magnetic>
+              Descargar Currículum
+            </button>
           </div>
-          <div className="portrait" data-parallax-frame data-reveal>
-            <img
-              data-parallax
-              src={PROFILE.src}
-              alt={PROFILE.alt}
-              width={PROFILE.width}
-              height={PROFILE.height}
-              loading="lazy"
-              decoding="async"
-            />
+          {/* Cuatro capas para que sus efectos no se pisen: la celda (marco del parallax), la que flota con el
+              scroll, el retrato que aparece (reveal) y la forma que cambia (morph). La foto se muestra entera. */}
+          <div data-parallax-frame>
+            <div data-parallax>
+              <div className="portrait" data-reveal>
+                <div className="portrait-shape" data-portrait-shape>
+                  <img
+                    src={PROFILE.src}
+                    alt={PROFILE.alt}
+                    width={PROFILE.width}
+                    height={PROFILE.height}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>

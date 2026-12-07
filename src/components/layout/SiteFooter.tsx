@@ -3,10 +3,12 @@ import { NAV_ITEMS, SECTION_ID } from '../../content/navigation.ts';
 import { LINKEDIN_URL, RESUME_URL, SOCIAL_LINKS } from '../../content/social.ts';
 
 const TITLE_ID = `${SECTION_ID.contact}-titulo`;
+/** El año del aviso de derechos: se calcula una vez al cargar la página, no en cada render. */
+const YEAR = new Date().getFullYear();
 
 /**
  * La sección «Hablemos» es el pie de la página: invitación a escribir, tres columnas de enlaces y el
- * nombre en grande. Sin formulario: el sitio no tiene servidor y LinkedIn no permite enviar un mensaje
+ * nombre en grande y la línea de derechos de autor. Sin formulario: el sitio no tiene servidor y LinkedIn no permite enviar un mensaje
  * a una bandeja desde una página web, así que la acción es abrir el perfil. Tampoco se publica el
  * correo ni el teléfono (ver docs/security.md).
  */
@@ -62,9 +64,10 @@ export function SiteFooter() {
             </ul>
           </div>
         </div>
-        <p className="footer-giant" aria-hidden="true">
-          david tejada.
-        </p>
+        <div className="footer-giant-wrap" aria-hidden="true">
+          <p className="footer-giant">David Tejada.</p>
+        </div>
+        <p className="footer-legal">© {YEAR} Todos los derechos reservados.</p>
       </div>
     </footer>
   );

@@ -643,20 +643,22 @@ html.is-loading { overflow: hidden; }
     background-color: var(--color-ink);
     color: var(--color-canvas);
   }
-  .loader-stack { position: relative; width: 9rem; height: 11.5rem; }
+  /* Cuadrada, como el retrato, para que las formas se vean igual. Se encoge en pantallas estrechas o bajas
+     para que los logos que se abren alrededor no se salgan. */
+  .loader-stack { position: relative; width: min(11.5rem, 42vw, 30vh); aspect-ratio: 1; }
+  /* La forma A de src/lib/shapes.ts; IntroLoader la va cambiando */
   .loader-card {
     position: absolute;
     inset: 0;
     overflow: hidden;
-    border-radius: 0.75rem;
+    border-radius: 30% 42% 50% 50% / 32% 36% 60% 60%;
     background-color: var(--color-canvas);
     box-shadow: 0 0 0 1px var(--color-line);
   }
   .loader-card img { width: 100%; height: 100%; object-fit: cover; }
-  /* El retrato es un círculo con la cabeza casi pegada al borde: se muestra entero (sin recortar ni ampliar) sobre un fondo del color de la pantalla de carga */
+  /* La foto va sobre el color de la pantalla de carga, que es el del borde de su propio círculo: así no se nota */
   .loader-card:not(.loader-card--logo) { background-color: var(--color-ink); }
-  .loader-card:not(.loader-card--logo) img { object-fit: contain; }
-  .loader-card--logo img { object-fit: contain; padding: 1.75rem; }
+  .loader-card--logo img { object-fit: contain; padding: 20%; }
   .loader-wordmark {
     position: absolute;
     bottom: 2.5rem;

@@ -113,7 +113,7 @@ Las fuentes **no se piden a ningún proveedor**: ni Google Fonts, ni CDN, ni `@i
 
 Todo el movimiento se hace con GSAP (y Lenis para el scroll). Reglas generales:
 
-- Solo se animan `transform` y `opacity` (y, por excepción, `grid-template-columns` en los paneles de habilidades, los radios de las esquinas en la forma del retrato y el trazo SVG de la señal de scroll). Nunca `visibility`: lo que aún no se reveló sigue en el árbol de accesibilidad y se puede leer y enfocar sin hacer scroll.
+- Solo se animan `transform` y `opacity` (y, por excepción, `grid-template-columns` en los paneles de habilidades, los radios de las esquinas en las formas del retrato y de la pantalla de carga, y el trazo SVG de la señal de scroll). Nunca `visibility`: lo que aún no se reveló sigue en el árbol de accesibilidad y se puede leer y enfocar sin hacer scroll.
 - Cada efecto vive en su propio hook (`src/hooks/`) dentro de `gsap.matchMedia()`, que lo crea y lo deshace solo si cambia la preferencia del usuario con la página abierta.
 - **Con `prefers-reduced-motion: reduce` no corre ninguno:** sin pantalla de carga, sin scroll suave, sin título partido, sin cursor, sin reveals. La página se ve completa desde el principio y cada fila de proyecto muestra su logo en línea.
 - Los efectos de puntero (letras y botones magnéticos, vista previa de proyectos, cursor) solo corren con ratón (`(hover: hover) and (pointer: fine)`) y en pantalla ancha. En táctil no se activan.
@@ -121,7 +121,7 @@ Todo el movimiento se hace con GSAP (y Lenis para el scroll). Reglas generales:
 
 | Efecto | Hook / componente | Condición | Detalle |
 |---|---|---|---|
-| Pantalla de carga | `IntroLoader` | Primera visita de la sesión, sin movimiento reducido | Pila de tarjetas (logos y foto), caída y telón que sube; ~1.2 s; bloquea el scroll mientras corre |
+| Pantalla de carga | `IntroLoader` | Primera visita de la sesión, sin movimiento reducido | La pila (logos y foto) se abre alrededor de la foto, se recoge, cae y sube el telón; cada pieza hace morph entre las formas del retrato (`lib/shapes.ts`); ~3 s; bloquea el scroll mientras corre |
 | Scroll suave | `useSmoothScroll` | Movimiento permitido | Lenis (`duration 1.2`), enganchado al reloj de GSAP; resuelve las anclas `#id` |
 | Título del hero | `useHeroTitle` | Movimiento permitido | SplitText en las dos líneas fijas: sus letras suben una a una cuando termina la carga y detrás sube entera la tercera |
 | Rol que se escribe | `Typewriter` | Movimiento permitido (si no, queda el primer rol) | La tercera línea del título escribe y borra los roles de [`content/roles.ts`](../src/content/roles.ts). Si un rol no cabe en una línea, la letra se reduce lo justo (`--role-em`) sin que el título se mueva. El nombre accesible del título no cambia |

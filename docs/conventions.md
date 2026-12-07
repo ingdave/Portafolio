@@ -24,7 +24,7 @@
 │   │   ├── projects/        # ProjectRow
 │   │   └── ui/              # piezas sueltas: Typewriter, PhaseRotator, BackToTop, ExternalLink, CursorDot
 │   ├── hooks/               # un hook por efecto (useHeroTitle, useReveal, useSkillPanels…), useScrollSpy, useMotionReady
-│   ├── lib/                 # gsap.ts (registro único de GSAP), media.ts (condiciones), intro.ts, magneticLetters.ts, magneticButtons.ts
+│   ├── lib/                 # gsap.ts (registro único de GSAP), media.ts (condiciones), shapes.ts (formas orgánicas), intro.ts, magneticLetters.ts, magneticButtons.ts
 │   ├── content/             # navigation, about, roles, social, skills, projects (datos tipados)
 │   ├── assets/              # imágenes (WebP) y fuentes: Vite las procesa
 │   └── styles/globals.css   # @theme (tokens) + capas base/components

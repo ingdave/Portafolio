@@ -21,9 +21,7 @@ export interface Technology {
 }
 
 /**
- * Todas las tecnologías, por `id`. El `id` es también el valor de `data-tech`
- * del modal, que es lo que engancha su color de marca en CSS: no lo cambies
- * sin cambiar `.modal-panel[data-tech="…"]`.
+ * Todas las tecnologías, por `id`.
  */
 export const TECHNOLOGIES = {
   html5: {
@@ -95,16 +93,12 @@ export interface SkillCategory {
   id: string;
   title: string;
   techs: readonly TechId[];
-  /** Tamaño de los íconos: `sm` (64 px) o `lg` (120 px). */
-  iconSize: 'sm' | 'lg';
-  /** Cuántas tecnologías caben por fila; las que sobran se centran en la fila de abajo. */
-  perRow: 1 | 2 | 3;
 }
 
-/** Las categorías, en el orden en que se leen. La página las reparte en dos columnas. */
+/** Las categorías, en el orden en que se leen. Cada una es un panel de la sección Habilidades. */
 export const SKILL_CATEGORIES: readonly SkillCategory[] = [
-  { id: 'desarrollo-web', title: 'Desarrollo Web', techs: ['html5', 'css3', 'js', 'php'], iconSize: 'sm', perRow: 3 },
-  { id: 'frameworks', title: 'Frameworks', techs: ['bootstrap', 'laravel'], iconSize: 'lg', perRow: 2 },
-  { id: 'programacion-basica', title: 'Programación Básica', techs: ['python'], iconSize: 'lg', perRow: 1 },
-  { id: 'herramientas', title: 'Herramientas', techs: ['vscode', 'github'], iconSize: 'sm', perRow: 2 },
+  { id: 'desarrollo-web', title: 'Desarrollo Web', techs: ['html5', 'css3', 'js', 'php'] },
+  { id: 'frameworks', title: 'Frameworks', techs: ['bootstrap', 'laravel'] },
+  { id: 'programacion-basica', title: 'Programación Básica', techs: ['python'] },
+  { id: 'herramientas', title: 'Herramientas', techs: ['vscode', 'github'] },
 ];

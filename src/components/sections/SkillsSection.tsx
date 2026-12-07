@@ -1,32 +1,31 @@
-import { useState } from 'react';
-import { SkillCard } from '../skills/SkillCard.tsx';
+import { useRef, useState } from 'react';
+import { SkillPanel } from '../skills/SkillPanel.tsx';
 import { TechModal } from '../skills/TechModal.tsx';
 import { SECTION_ID } from '../../content/navigation.ts';
 import { SKILL_CATEGORIES, type TechId } from '../../content/skills.ts';
+import { useSkillPanels } from '../../hooks/useSkillPanels.ts';
 
 const TITLE_ID = `${SECTION_ID.skills}-titulo`;
 
-// Dos columnas: la primera mitad de las categorías a la izquierda y el resto a la derecha.
-const HALF = Math.ceil(SKILL_CATEGORIES.length / 2);
-const COLUMNS = [SKILL_CATEGORIES.slice(0, HALF), SKILL_CATEGORIES.slice(HALF)];
-
 export function SkillsSection() {
   const [selected, setSelected] = useState<TechId | null>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
+  useSkillPanels(gridRef);
 
   return (
-    <section id={SECTION_ID.skills} aria-labelledby={TITLE_ID} className="landing-section">
-      <h2 id={TITLE_ID} className="section-title">
-        Habilidades
-      </h2>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {COLUMNS.map((categories) => (
-          <div key={categories[0].id} className="flex flex-col gap-4">
-            {categories.map((category) => (
-              <SkillCard key={category.id} category={category} onSelect={setSelected} />
+    <section id={SECTION_ID.skills} aria-labelledby={TITLE_ID} className="section-pad">
+      <div className="page-width">
+        <h2 id={TITLE_ID} className="section-head type-label" data-reveal>
+          Habilidades
+        </h2>
+        {/* La aparición va en el envoltorio y el ensanchado de los paneles en la rejilla: así sus animaciones no se pisan */}
+        <div data-reveal>
+          <div ref={gridRef} className="skill-grid">
+            {SKILL_CATEGORIES.map((category, index) => (
+              <SkillPanel key={category.id} category={category} index={index} onSelect={setSelected} />
             ))}
           </div>
-        ))}
+        </div>
       </div>
 
       <TechModal techId={selected} onClose={() => setSelected(null)} />

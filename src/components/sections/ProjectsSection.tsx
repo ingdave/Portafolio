@@ -1,26 +1,44 @@
-import { ProjectCard } from '../projects/ProjectCard.tsx';
+import { useRef } from 'react';
+import { ProjectRow } from '../projects/ProjectRow.tsx';
 import { SECTION_ID } from '../../content/navigation.ts';
 import { PROJECTS } from '../../content/projects.ts';
+import { getTechnology } from '../../content/skills.ts';
+import { useProjectFollower } from '../../hooks/useProjectFollower.ts';
 
 const TITLE_ID = `${SECTION_ID.projects}-titulo`;
 
 export function ProjectsSection() {
-  return (
-    <section id={SECTION_ID.projects} aria-labelledby={TITLE_ID} className="landing-section">
-      <h2 id={TITLE_ID} className="section-title">
-        Proyectos
-      </h2>
+  const listRef = useRef<HTMLUListElement>(null);
+  const followerRef = useRef<HTMLDivElement>(null);
+  useProjectFollower(listRef, followerRef);
 
-      <h3 className="fs-md fs-cs-2 text-center mb-4">Proyectos hechos</h3>
-      <div className="flex flex-wrap gap-6 justify-center items-stretch">
-        {PROJECTS.map((project) => (
-          <ProjectCard key={project.id} project={project} />
-        ))}
+  return (
+    <section id={SECTION_ID.projects} aria-labelledby={TITLE_ID} className="section-pad">
+      <div className="page-width">
+        <h2 id={TITLE_ID} className="section-head type-label" data-reveal>
+          Proyectos
+        </h2>
+        <ul ref={listRef} className="project-list" data-cursor-hide>
+          {PROJECTS.map((project, index) => (
+            <ProjectRow key={project.id} project={project} index={index} />
+          ))}
+        </ul>
+
+        <div className="empty-state" data-reveal>
+          <h3 className="type-label">Muestras de código</h3>
+          <p className="type-body mt-2">Aquí irán fragmentos de código representativos, con una explicación breve de cada decisión.</p>
+        </div>
       </div>
 
-      <h3 className="fs-md fs-cs-2 text-center mt-12 mb-4">Muestras de código</h3>
-      <div className="empty-state">
-        <p className="fs-sm">Aquí irán fragmentos de código representativos, con una explicación breve de cada decisión.</p>
+      {/* Vista previa que sigue al cursor: una imagen por proyecto, en el mismo orden que las filas. */}
+      <div ref={followerRef} className="project-follower" aria-hidden="true">
+        {PROJECTS.map((project) => (
+          <div key={project.id} data-follower-visual className="follower-visual">
+            <img src={project.logo.src} alt="" width={project.logo.width} height={project.logo.height} />
+            <span>{project.kind}</span>
+            <span className="follower-techs">{project.technologies.map((id) => getTechnology(id).name).join(' · ')}</span>
+          </div>
+        ))}
       </div>
     </section>
   );

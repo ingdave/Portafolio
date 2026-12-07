@@ -1,20 +1,49 @@
+import { useRef, useState } from 'react';
+import { IntroLoader } from './components/layout/IntroLoader.tsx';
+import { SiteFooter } from './components/layout/SiteFooter.tsx';
 import { SiteHeader } from './components/layout/SiteHeader.tsx';
 import { AboutSection } from './components/sections/AboutSection.tsx';
-import { ContactSection } from './components/sections/ContactSection.tsx';
 import { ProjectsSection } from './components/sections/ProjectsSection.tsx';
 import { SkillsSection } from './components/sections/SkillsSection.tsx';
+import { CursorDot } from './components/ui/CursorDot.tsx';
+import { useMagneticButtons } from './hooks/useMagneticButtons.ts';
+import { MotionReadyContext, useAfterFirstPaint } from './hooks/useMotionReady.ts';
+import { useReveal } from './hooks/useReveal.ts';
+import { useSmoothScroll } from './hooks/useSmoothScroll.ts';
+import { shouldPlayIntro, type IntroPhase } from './lib/intro.ts';
 
-// El orden de las secciones es el del menú (ver content/navigation.ts).
+/** Los efectos que no hacen falta para el primer pintado esperan a `useAfterFirstPaint` (ver useMotionReady.ts). */
 export default function App() {
+  const motionReady = useAfterFirstPaint();
+  return (
+    <MotionReadyContext value={motionReady}>
+      <Page />
+    </MotionReadyContext>
+  );
+}
+
+// El orden de las secciones es el del menú (ver content/navigation.ts); «Hablemos» es el pie.
+function Page() {
+  const pageRef = useRef<HTMLDivElement>(null);
+  const [phase, setPhase] = useState<IntroPhase>(() => (shouldPlayIntro() ? 'loading' : 'done'));
+
+  useSmoothScroll();
+  useReveal(pageRef);
+  useMagneticButtons(pageRef);
+
   return (
     <>
-      <SiteHeader />
-      <main className="max-w-7xl mx-auto px-4">
-        <AboutSection />
-        <SkillsSection />
-        <ProjectsSection />
-        <ContactSection />
-      </main>
+      {phase !== 'done' && <IntroLoader onReveal={() => setPhase('revealing')} onDone={() => setPhase('done')} />}
+      <div ref={pageRef}>
+        <SiteHeader />
+        <main>
+          <AboutSection introReady={phase !== 'loading'} />
+          <SkillsSection />
+          <ProjectsSection />
+        </main>
+        <SiteFooter />
+      </div>
+      <CursorDot />
     </>
   );
 }

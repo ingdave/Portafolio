@@ -8,8 +8,8 @@ const CENTER_BAND = '-45% 0px -50% 0px';
 
 /**
  * Devuelve el `id` de la sección que cruza el centro de la pantalla.
- * Solo refleja el estado: la navegación es nativa (anclas + scroll-behavior
- * en CSS) y este hook no mueve el scroll.
+ * Solo refleja el estado: la navegación son anclas nativas (Lenis solo suaviza
+ * el recorrido) y este hook no mueve el scroll.
  *
  * Los `id` se comparan por valor, así que no importa si el llamador pasa un
  * arreglo nuevo en cada render.

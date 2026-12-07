@@ -16,10 +16,11 @@ export function SiteFooter() {
   return (
     <footer id={SECTION_ID.contact} aria-labelledby={TITLE_ID} className="site-footer">
       <div className="page-width footer-top">
-        <h2 id={TITLE_ID} className="footer-cta-title" data-reveal>
-          ¡Hablemos!
+        {/* El título no se ve, pero da nombre a esta zona: el menú y el botón del hero llevan aquí. */}
+        <h2 id={TITLE_ID} className="sr-only">
+          Hablemos
         </h2>
-        <p className="type-lead mt-5 max-w-xl text-on-ink-muted" data-reveal>
+        <p className="footer-cta-text max-w-3xl text-on-ink-muted" data-reveal>
           Construyamos soluciones tecnológicas juntos.
         </p>
         <ExternalLink href={LINKEDIN_URL} className="btn btn--light mt-9" data-magnetic>

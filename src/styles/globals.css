@@ -571,7 +571,7 @@ html.is-loading { overflow: hidden; }
     border-radius: var(--radius-section) var(--radius-section) 0 0;
   }
   .footer-top { padding-block: clamp(5rem, 9vw, 8rem) 3rem; }
-  .footer-cta-title { font-size: clamp(2.25rem, 5vw, 4rem); line-height: 1.1; text-transform: uppercase; letter-spacing: -0.02em; }
+  .footer-cta-text { font-size: clamp(2.25rem, 5vw, 4rem); line-height: 1.1; letter-spacing: -0.02em; }
   .footer-columns {
     display: grid;
     gap: 2.5rem;

@@ -347,19 +347,38 @@ html.is-loading { overflow: hidden; }
 
   /* ── Intro: texto y retrato ── */
   .intro { padding-block: clamp(4rem, 10vw, 9rem); }
+  /* En móvil y tablet: una columna centrada (saludo, foto, texto). */
   .intro-grid {
     display: grid;
-    align-items: center;
-    gap: 3rem;
+    row-gap: 2.5rem;
+    text-align: center;
   }
+  .intro-summary { margin-inline: auto; }
+  /* En escritorio: texto a la izquierda y foto a la derecha. Las dos filas `1fr` centran el texto cuando la foto
+     es más alta que él. */
   @media (min-width: 992px) {
-    .intro-grid { grid-template-columns: 1fr 1fr; gap: 5rem; }
+    .intro-grid {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr auto auto 1fr;
+      grid-template-areas: ". portrait" "greeting portrait" "body portrait" ". portrait";
+      column-gap: 5rem;
+      row-gap: 0;
+      text-align: left;
+    }
+    .intro-greeting { grid-area: greeting; }
+    .intro-portrait { grid-area: portrait; align-self: center; }
+    .intro-body { grid-area: body; margin-top: 2.5rem; }
+    .intro-summary { margin-inline: 0; }
   }
+  /* Más pequeño en móvil y tablet, para que no se coma la pantalla entre el saludo y el texto */
   .portrait {
     position: relative;
-    width: min(100%, 28rem);
+    width: min(75%, 21rem);
     aspect-ratio: 1;
     margin-inline: auto;
+  }
+  @media (min-width: 992px) {
+    .portrait { width: min(100%, 28rem); }
   }
   /* La forma del retrato: menos redonda que un círculo (arriba más cuadrada, abajo redondeada). usePortraitMorph la
      anima entre tres formas parecidas; esta es la A, que es la que ve quien no tiene animaciones (si cambias una, cambia la otra).

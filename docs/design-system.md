@@ -74,10 +74,11 @@ Clases fluidas (`clamp()`): crecen con el ancho de la pantalla, sin saltos. Se u
 
 | Clase | Tamaño | Dónde |
 |---|---|---|
-| `.type-display` | 52 → 160 px | Título del hero |
+| `.type-display` | 52 → 160 px | Título del hero (en la línea que se escribe, un rol largo se reduce lo justo para caber) |
 | `.type-title` | 40 → 128 px (mayúsculas) | Nombre de cada proyecto |
 | `.type-heading` | 28 → 44 px | Saludo, títulos de modal |
-| `.type-lead` | 20 → 28 px | Resumen, rol que se escribe |
+| `.type-lead` | 20 → 28 px | Resumen |
+| `.phase-list` | según su columna, hasta 72 px (misma letra que `.type-display`) | Fases bajo el botón del currículum |
 | `.type-body` | 16 px | Texto corrido |
 | `.type-label` | 14 px, `muted` | Etiquetas de sección |
 | `.outline-number` | 56 → 160 px, solo contorno `line` | Número de cada proyecto (decorativo) |
@@ -122,8 +123,11 @@ Todo el movimiento se hace con GSAP (y Lenis para el scroll). Reglas generales:
 |---|---|---|---|
 | Pantalla de carga | `IntroLoader` | Primera visita de la sesión, sin movimiento reducido | Pila de tarjetas (logos y foto), caída y telón que sube; ~1.2 s; bloquea el scroll mientras corre |
 | Scroll suave | `useSmoothScroll` | Movimiento permitido | Lenis (`duration 1.2`), enganchado al reloj de GSAP; resuelve las anclas `#id` |
-| Título del hero | `useHeroTitle` | Movimiento permitido | SplitText en letras que suben una a una cuando termina la carga |
-| Letras magnéticas | `lib/magneticLetters` | Ratón | Las letras cercanas al cursor se acercan, se estiran y se inclinan |
+| Título del hero | `useHeroTitle` | Movimiento permitido | SplitText en las dos líneas fijas: sus letras suben una a una cuando termina la carga y detrás sube entera la tercera |
+| Rol que se escribe | `Typewriter` | Movimiento permitido (si no, queda el primer rol) | La tercera línea del título escribe y borra los roles de [`content/roles.ts`](../src/content/roles.ts). Si un rol no cabe en una línea, la letra se reduce lo justo (`--role-em`) sin que el título se mueva. El nombre accesible del título no cambia |
+| Relevo de fases | `usePhaseRotator` | Movimiento permitido (si no, se ven las cuatro en lista) | Las letras de una fase suben y se voltean y las de la siguiente entran desde abajo; en bucle y solo en pantalla |
+| Volver al inicio | `BackToTop` (CSS) | Movimiento permitido (si no, queda quieto) | Doble flecha que brinca y se enciende de abajo hacia arriba; lleva al inicio |
+| Letras magnéticas | `lib/magneticLetters` | Ratón | Las letras de las líneas fijas del título cercanas al cursor se acercan, se estiran y se inclinan |
 | Aparición al hacer scroll | `useReveal` | Movimiento permitido | Todo `[data-reveal]` sube 36 px y aparece (ScrollTrigger, una sola vez) |
 | Botones magnéticos | `useMagneticButtons` | Ratón | Todo `[data-magnetic]` se acerca al cursor (máx. 18 px) y vuelve con rebote |
 | Parallax del retrato | `useParallax` | Pantalla ancha y movimiento | El retrato entero flota ±10 % de su alto mientras cruza la pantalla (la foto no se amplía: se ve completa) |

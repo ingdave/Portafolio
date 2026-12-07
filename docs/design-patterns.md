@@ -20,7 +20,7 @@ El marcado declara qué es cada cosa (`data-reveal`, `data-magnetic`, `data-skil
 Cuando falta contenido (p. ej. muestras de código), se muestra un bloque vacío diseñado, no se oculta la sección ni se rellena con texto inventado.
 
 ### Mejora progresiva (acotada)
-Al ser React en el cliente, el HTML llega vacío y el contenido depende de JavaScript. Lo que sí se conserva: el menú navega por anclas nativas (Lenis solo suaviza el recorrido), el modal es `<dialog>` nativo y el primer rol del typewriter es el valor inicial. `index.html` lleva `<title>`, descripción y un `<noscript>` estáticos.
+Al ser React en el cliente, el HTML llega vacío y el contenido depende de JavaScript. Lo que sí se conserva: el menú navega por anclas nativas (Lenis solo suaviza el recorrido), el modal es `<dialog>` nativo, el primer rol del typewriter es el valor inicial y las fases están en el marcado como texto, sin depender de la animación. `index.html` lleva `<title>`, descripción y un `<noscript>` estáticos.
 
 ## Patrones de código
 
@@ -28,10 +28,10 @@ Al ser React en el cliente, el HTML llega vacío y el contenido depende de JavaS
 Cada componente guarda su propio estado y lo comparte hacia abajo con props. No hay store global ni router: es una página con anclas. Si dos componentes necesitan el mismo dato, se sube al padre más cercano.
 
 ### Un comportamiento = un hook o un componente pequeño
-Cada comportamiento vive aislado (`useScrollSpy`, `Typewriter`, `TechModal`) y no toca el DOM fuera de su alcance.
+Cada comportamiento vive aislado (`useScrollSpy`, `usePhaseRotator`, `TechModal`) y no toca el DOM fuera de su alcance.
 
 ### Contenido separado de la presentación
-Roles, redes, tecnologías y proyectos viven como datos tipados en `src/content/` y los componentes los recorren. Agregar un proyecto es sumar un objeto a una lista; no se toca ningún componente. Es el sustituto, sin base de datos, de un panel de administración.
+Textos, redes, tecnologías y proyectos viven como datos tipados en `src/content/` y los componentes los recorren. Agregar un proyecto es sumar un objeto a una lista; no se toca ningún componente. Es el sustituto, sin base de datos, de un panel de administración.
 
 ### Una sola fuente por dato
 Un dato (una URL, un nombre de proyecto) se escribe una vez en `src/content/` y se reutiliza. Si aparece copiado en dos sitios, se extrae.

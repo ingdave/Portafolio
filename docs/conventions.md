@@ -22,7 +22,7 @@
 │   │   ├── sections/        # About, Skills, Projects (el pie es SiteFooter)
 │   │   ├── skills/          # SkillPanel, TechModal
 │   │   ├── projects/        # ProjectRow
-│   │   └── ui/              # piezas sueltas: Typewriter, ExternalLink, CursorDot
+│   │   └── ui/              # piezas sueltas: Typewriter, PhaseRotator, BackToTop, ExternalLink, CursorDot
 │   ├── hooks/               # un hook por efecto (useHeroTitle, useReveal, useSkillPanels…), useScrollSpy, useMotionReady
 │   ├── lib/                 # gsap.ts (registro único de GSAP), media.ts (condiciones), intro.ts, magneticLetters.ts, magneticButtons.ts
 │   ├── content/             # navigation, about, roles, social, skills, projects (datos tipados)
@@ -43,7 +43,7 @@
 |---|---|---|
 | Archivos que no son componentes ni hooks (`content/`, CSS) | kebab-case | `navigation.ts`, `globals.css` |
 | Funciones y variables | camelCase | `getTechnology` |
-| Constantes de módulo | UPPER_SNAKE | `ROLES` |
+| Constantes de módulo | UPPER_SNAKE | `ABOUT` |
 | Componentes y hooks (React) | PascalCase / `use…` | `ProjectRow.tsx`, `useScrollSpy.ts` |
 | Clases CSS propias | kebab-case, por rol | `.btn`, `.menu-link`, `.skill-panel` |
 | Atributos que enganchan CSS o un hook con el marcado | `data-*` | `data-reveal`, `data-magnetic`, `data-skill-panel`, `data-project-row` |
@@ -82,7 +82,7 @@
 - Sin librerías para lo que el navegador ya resuelve (visibilidad → `IntersectionObserver`, `<dialog>` en vez de un modal casero (como `TechModal`)). La excepción justificada es el scroll suave: **Lenis** solo suaviza la posición del scroll nativo (no lo reemplaza) y se apaga con `prefers-reduced-motion`.
 - Toda animación respeta `prefers-reduced-motion`: las de GSAP van dentro de `gsap.matchMedia` con `MOTION_OK` de `src/lib/media.ts` (con `reduce` no se crea nada y la página se ve completa); las demás, con el hook `usePrefersReducedMotion` o con la regla global del CSS. Los efectos de puntero usan `POINTER_EFFECTS`: solo con ratón y en pantalla ancha.
 - **GSAP:** se importa solo desde `src/lib/gsap.ts`. Cada efecto es un hook de `src/hooks/` con `useGSAP`, que se llama desde `App` (efectos de toda la página) o desde el componente de su sección; los hooks buscan marcadores `data-*` dentro de su alcance y los componentes no llevan lógica de animación. Se anima `opacity` y la posición, **nunca `visibility` ni `display`** (lo que aún no se reveló debe seguir en el árbol de accesibilidad), se limpian los estilos en línea al terminar (`clearProps`) para no pisar los `transform` de otros efectos, y la foto de la pantalla de carga no se mueve al entrar (es el LCP). Lo que no hace falta para el primer pintado espera a `useMotionReady`.
-- Los datos (roles del typewriter, tecnologías, proyectos) van en constantes al inicio del módulo o en un archivo de contenido; no incrustados en la lógica.
+- Los datos (roles del typewriter, fases, tecnologías, proyectos) van en constantes al inicio del módulo o en un archivo de contenido; no incrustados en la lógica.
 - TypeScript en modo estricto (`strict: true`), sin `any`. `import type` para los tipos (`verbatimModuleSyntax`) y sin `enum` (`erasableSyntaxOnly`).
 - Calidad: `pnpm lint` (oxlint) y `pnpm typecheck` (`tsc -b`) deben pasar antes de cada commit; el `build` no revisa tipos.
 

@@ -513,6 +513,34 @@ html.is-loading { overflow: hidden; }
   /* ── Muestras de código: estado vacío ── */
   .empty-state { padding: 2.5rem 1rem 0; max-width: 40rem; color: var(--color-muted); }
 
+  /* ── Volver al inicio: centrado entre el contenido y el pie ──
+     Sube media sección para no dejar un hueco doble. El área clicable (48 px) es mayor que el dibujo (25 px). */
+  .back-to-top {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    margin: calc(-1 * clamp(2rem, 4.5vw, 4rem)) auto 2.5rem;
+    border-radius: 50%;
+    color: var(--color-ink);
+  }
+  .back-to-top svg { display: block; overflow: visible; }
+  /* El dibujo da un brinco y las flechas se encienden de abajo hacia arriba (la primera del SVG es la de arriba) */
+  @media (prefers-reduced-motion: no-preference) {
+    .back-to-top svg { animation: back-to-top-hop 1.8s ease-in-out infinite; }
+    .back-to-top path { animation: back-to-top-light 1.8s ease-in-out infinite backwards; }
+    .back-to-top path:first-child { animation-delay: 0.2s; }
+  }
+  @keyframes back-to-top-hop {
+    0%, 70%, 100% { translate: 0 0; }
+    35% { translate: 0 -7px; }
+  }
+  @keyframes back-to-top-light {
+    0%, 70%, 100% { opacity: 0.3; translate: 0 0; }
+    35% { opacity: 1; translate: 0 -2px; }
+  }
+
   /* ── Pie: contacto, enlaces y el nombre enorme ── */
   .site-footer {
     --focus: var(--color-canvas);

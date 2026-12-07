@@ -5,7 +5,9 @@ import { SiteHeader } from './components/layout/SiteHeader.tsx';
 import { AboutSection } from './components/sections/AboutSection.tsx';
 import { ProjectsSection } from './components/sections/ProjectsSection.tsx';
 import { SkillsSection } from './components/sections/SkillsSection.tsx';
+import { BackToTop } from './components/ui/BackToTop.tsx';
 import { CursorDot } from './components/ui/CursorDot.tsx';
+import { SECTION_ID } from './content/navigation.ts';
 import { useMagneticButtons } from './hooks/useMagneticButtons.ts';
 import { MotionReadyContext, useAfterFirstPaint } from './hooks/useMotionReady.ts';
 import { useReveal } from './hooks/useReveal.ts';
@@ -42,6 +44,7 @@ function Page() {
           <AboutSection introReady={phase !== 'loading'} />
           <SkillsSection />
           <ProjectsSection />
+          <BackToTop href={`#${SECTION_ID.about}`} />
         </main>
         <SiteFooter />
       </div>

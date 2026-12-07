@@ -6,5 +6,5 @@ export const ABOUT = {
   summary:
     'Materializo ideas en aplicaciones de alto impacto, acompañando todo el ciclo de desarrollo de software desde el análisis de requisitos, el diseño y su nivel arquitectónico mediante stacks tecnológicos de vanguardia, para así transformar necesidades reales en soluciones escalables, funcionales y listas para evolucionar.',
   /** Fases que se relevan bajo el botón del currículum, en este orden. */
-  phases: ['Planificación', 'Análisis de requisitos', 'Diseño', 'Implementación'],
+  phases: ['Análisis de requisitos', 'Planificación', 'Diseño', 'Implementación'],
 } as const;

@@ -9,6 +9,7 @@ import { CursorDot } from './components/ui/CursorDot.tsx';
 import { useMagneticButtons } from './hooks/useMagneticButtons.ts';
 import { MotionReadyContext, useAfterFirstPaint } from './hooks/useMotionReady.ts';
 import { useReveal } from './hooks/useReveal.ts';
+import { useScrollbarActivity } from './hooks/useScrollbarActivity.ts';
 import { useSmoothScroll } from './hooks/useSmoothScroll.ts';
 import { shouldPlayIntro, type IntroPhase } from './lib/intro.ts';
 
@@ -27,6 +28,7 @@ function Page() {
   const pageRef = useRef<HTMLDivElement>(null);
   const [phase, setPhase] = useState<IntroPhase>(() => (shouldPlayIntro() ? 'loading' : 'done'));
 
+  useScrollbarActivity();
   useSmoothScroll();
   useReveal(pageRef);
   useMagneticButtons(pageRef);

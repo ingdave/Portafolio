@@ -4,5 +4,5 @@ export const ABOUT = {
   headline: ['Ingeniero', 'de Software &', 'Web Developer'],
   greeting: 'Hola, soy David.',
   summary:
-    'Soy Ingeniero de Software y desarrollo sitios y aplicaciones web de punta a punta: desde la interfaz hasta la lógica del servidor, con HTML, CSS, JavaScript, PHP y Python.',
+    'Materializo ideas en aplicaciones de alto impacto, acompañando todo el ciclo de desarrollo de software desde el análisis de requisitos, el diseño y su nivel arquitectónico mediante stacks tecnológicos de vanguardia, para así transformar necesidades reales en soluciones escalables, funcionales y listas para evolucionar.',
 } as const;
